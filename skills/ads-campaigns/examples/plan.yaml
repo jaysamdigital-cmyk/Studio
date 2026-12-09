@@ -1,0 +1,43 @@
+# Ad plan: one file per client campaign. Headline "text|1" pins to position 1 (use pins sparingly).
+campaigns:
+  - name: Northfield | Search | Coffee Subscription | UK
+    platform: google
+    daily_budget: 25
+    bidding: Maximize conversions
+    locations: [United Kingdom]
+    negatives: [free, jobs, "\"coffee machine\"", "[starbucks]"]
+    ad_groups:
+      - name: Coffee subscription
+        max_cpc: 1.20
+        keywords: ["[coffee subscription]", "\"coffee subscription uk\"", "fresh coffee delivery"]
+        ads:
+          - final_url: https://northfield.coffee/subscribe
+            paths: [coffee, subscription]
+            headlines:
+              - Fresh Coffee Subscription|1
+              - Roasted This Week in Bristol
+              - Delivered in 48 Hours
+              - Single-Origin Coffee Beans
+              - First Bag Free
+              - Pause or Cancel Any Time
+              - Small-Batch Roasted Coffee
+              - From £9 a Bag
+              - Whole Bean or Ground
+              - Rated 4.9 by Subscribers
+              - UK Coffee Subscription
+            descriptions:
+              - Single-origin beans roasted every Monday and Thursday, at your door within 48 hours.
+              - Choose your roast and grind. Pause, skip or cancel online whenever you like.
+              - Traceable farms paid above Fairtrade minimums. Try your first bag free.
+  - name: Northfield | Meta | Prospecting
+    platform: meta
+    ad_groups:
+      - name: Coffee lovers 25-54
+        ads:
+          - final_url: https://northfield.coffee/subscribe
+            cta: SHOP_NOW
+            primary_texts:
+              - "Your coffee was probably roasted months ago. Ours was roasted this week, and it's at your door in 48 hours."
+              - "Single-origin, small-batch, roasted in Bristol. First bag free when you subscribe."
+            headlines: ["First bag free", "Roasted this week, delivered in 48h"]
+            descriptions: ["Pause any time"]

@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><title>{{ cfg.client }} · {{ cfg.period_label }}</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{font-family:'{{ font }}',Inter,system-ui,sans-serif;color:{{ colors.ink }};margin:0;font-size:10.5pt;line-height:1.5}
+h1{font-size:26pt;letter-spacing:-.02em;line-height:1.05;margin:0 0 4pt}
+h2{font-size:13pt;margin:22pt 0 8pt;letter-spacing:-.01em}
+.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3pt solid {{ colors.accent }};padding-bottom:10pt}
+.meta{color:#666;font-size:9.5pt}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8pt;margin-top:14pt}
+.kpi{border:1px solid #e4e4e4;border-radius:8pt;padding:10pt 12pt;break-inside:avoid}
+.kpi .l{font-size:8.5pt;color:#666;font-weight:600}
+.kpi .v{font-size:19pt;font-weight:800;letter-spacing:-.02em;margin:2pt 0}
+.kpi .c{font-size:9pt;font-weight:700}.good{color:#1a7f37}.bad{color:#b42318}.neutral{color:#666}
+.kpi .p{font-size:8.5pt;color:#888;font-weight:400}
+.chart{margin:6pt 0;break-inside:avoid}.chart img{width:100%}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;break-inside:auto}
+th{text-align:left;border-bottom:2px solid {{ colors.ink }};padding:5pt 6pt;font-size:8.5pt}
+td{border-bottom:1px solid #eee;padding:5pt 6pt}td:not(:first-child),th:not(:first-child){text-align:right}
+ul{padding-left:14pt;margin:0}li{margin:0 0 5pt}
+.summary{background:{{ colors.bg }};border-left:4pt solid {{ colors.accent }};padding:10pt 14pt;margin-top:14pt;border-radius:0 6pt 6pt 0}
+.foot{margin-top:24pt;color:#888;font-size:8pt;border-top:1px solid #eee;padding-top:6pt}
+</style></head><body>
+<div class="top"><div><div class="meta">{{ cfg.agency or 'Agency' }} · Performance report</div><h1>{{ cfg.client }}</h1>
+<div class="meta">{{ cfg.period_label }} · compared with {{ cfg.previous_label or 'previous period' }}</div></div>
+{% if logo %}<img src="{{ logo }}" style="height:34pt">{% endif %}</div>
+{% if cfg.summary %}<div class="summary">{{ cfg.summary }}</div>{% endif %}
+<div class="kpis">{% for k in kpis %}<div class="kpi"><div class="l">{{ k.label }}</div><div class="v">{{ k.value }}</div>
+<div class="c {{ 'good' if k.good else ('bad' if k.good == False else 'neutral') }}">{{ k.change }} <span class="p">vs {{ k.prev }}</span></div></div>{% endfor %}</div>
+{% if charts %}<h2>Trends</h2>{% for c in charts %}<div class="chart"><img src="{{ c }}"></div>{% endfor %}{% endif %}
+{% if table %}<h2>{{ cfg.breakdown.title or 'Breakdown' }}</h2><table><tr>{% for c in table.cols %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for r in table.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>{% endif %}
+{% if cfg.insights %}<h2>What happened</h2><ul>{% for i in cfg.insights %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+{% if cfg.next_steps %}<h2>Next month</h2><ul>{% for i in cfg.next_steps %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+<div class="foot">Sources: {{ cfg.sources or 'platform exports' }}. Generated {{ generated }}. Figures are as reported by each platform; attribution models differ between platforms.</div>
+</body></html>

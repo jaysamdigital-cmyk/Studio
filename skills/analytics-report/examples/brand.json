@@ -1,0 +1,80 @@
+{
+  "name": "Northfield Coffee",
+  "tagline": "",
+  "voice": {
+    "adjectives": [
+      "clear",
+      "confident",
+      "warm"
+    ],
+    "avoid": [
+      "jargon",
+      "exclamation marks in headlines",
+      "unverifiable superlatives"
+    ]
+  },
+  "colors": {
+    "bg": "#F3EDE4",
+    "ink": "#1E1916",
+    "accent": "#C6533B",
+    "alt": "#2F4A3A",
+    "text": "#1E1916",
+    "on_accent": "#FFFFFF",
+    "accent_strong": "#C2513A",
+    "accent_text": "#B24B35"
+  },
+  "scales": {
+    "accent": {
+      "50": "#FCF6F5",
+      "100": "#F8EAE7",
+      "200": "#F0D2CC",
+      "300": "#E5B2A7",
+      "400": "#D78776",
+      "500": "#C6533B",
+      "600": "#AA4834",
+      "700": "#8A3C2C",
+      "800": "#682F24",
+      "900": "#4B231C"
+    },
+    "alt": {
+      "50": "#F5F6F5",
+      "100": "#E6E9E7",
+      "200": "#C9D0CC",
+      "300": "#A1AEA6",
+      "400": "#6D8075",
+      "500": "#2F4A3A",
+      "600": "#2A4133",
+      "700": "#23362B",
+      "800": "#1D2A23",
+      "900": "#17201C"
+    }
+  },
+  "fonts": {
+    "display": "Inter",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "source": "Google Fonts / OFL unless noted - check licence before use"
+  },
+  "type_scale": {
+    "ratio": 1.25,
+    "base_px": 16,
+    "steps": {
+      "xs": 10.2,
+      "sm": 12.8,
+      "base": 16.0,
+      "lg": 20.0,
+      "xl": 25.0,
+      "2xl": 31.2,
+      "3xl": 39.1,
+      "4xl": 48.8,
+      "5xl": 61.0
+    }
+  },
+  "logo": {
+    "primary": "logo.png",
+    "clearspace": "height of the logo's x-height on all sides",
+    "min_px": 24
+  },
+  "radius": 12,
+  "spacing_unit": 8
+}
