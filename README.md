@@ -7,10 +7,13 @@ Each skill is a folder under `skills/` with a `SKILL.md` (what it does and when 
 ## Install
 **As a plugin marketplace** (inside Claude Code; needs GitHub access to this private repo):
 ```
-/plugin marketplace add jaysamdigital-cmyk/Studio
-/plugin install studio-creative@studio
+/plugin install studio-creative --marketplace jaysamdigital-cmyk/studio
+/plugin install studio-design --marketplace jaysamdigital-cmyk/studio
+/plugin install studio-web --marketplace jaysamdigital-cmyk/studio
+/plugin install studio-marketing --marketplace jaysamdigital-cmyk/studio
+/plugin install studio-business --marketplace jaysamdigital-cmyk/studio
 ```
-Plugins: `studio-creative`, `studio-design`, `studio-web`, `studio-marketing`, `studio-business`.
+On older Claude Code: `/plugin marketplace add jaysamdigital-cmyk/studio` first, then `/plugin install studio-creative@studio`.
 
 **Or symlink into your skills folder** after cloning:
 ```bash
