@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp@0.0.86", "--headless", "--isolated"] },
+    "blender": {
+      "command": "uvx", "args": ["mcp-for-blender==2.5.2"],
+      "env": { "DISABLE_TELEMETRY": "true", "BLENDER_MCP_SAFE_MODE": "1" }
+    },
+    "cloudflare": { "type": "http", "url": "https://bindings.mcp.cloudflare.com/mcp" },
+    "cloudflare-docs": { "type": "http", "url": "https://docs.mcp.cloudflare.com/mcp" },
+    "n8n": {
+      "command": "npx", "args": ["-y", "n8n-mcp@2.106.0"],
+      "env": { "MCP_MODE": "stdio", "N8N_API_URL": "${N8N_API_URL}", "N8N_API_KEY": "${N8N_API_KEY}" }
+    },
+    "figma": {
+      "command": "npx", "args": ["-y", "figma-developer-mcp@0.13.2", "--stdio"],
+      "env": { "FIGMA_API_KEY": "${FIGMA_API_KEY}" }
+    },
+    "google-ads": {
+      "command": "uvx", "args": ["google-ads-mcp==0.0.6"],
+      "env": { "GOOGLE_ADS_DEVELOPER_TOKEN": "${GOOGLE_ADS_DEVELOPER_TOKEN}", "GOOGLE_ADS_LOGIN_CUSTOMER_ID": "${GOOGLE_ADS_LOGIN_CUSTOMER_ID}" }
+    },
+    "meta-ads": { "type": "http", "url": "https://mcp.facebook.com/ads" },
+    "notion": {
+      "command": "npx", "args": ["-y", "@notionhq/notion-mcp-server@2.6.1"],
+      "env": { "NOTION_TOKEN": "${NOTION_TOKEN}" }
+    }
+  }
+}

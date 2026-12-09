@@ -1,0 +1,70 @@
+{
+  "name": "studio",
+  "owner": {
+    "name": "Studio agency"
+  },
+  "metadata": {
+    "description": "Full-service creative and marketing agency skills for Claude Code",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "studio-creative",
+      "description": "3D, motion, video, captions and audio production",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/blender-3d",
+        "./skills/motion-graphics",
+        "./skills/motion-craft",
+        "./skills/video-edit",
+        "./skills/captions",
+        "./skills/audio-post"
+      ]
+    },
+    {
+      "name": "studio-design",
+      "description": "Brand kits and on-brand graphics in every platform size",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/brand-kit",
+        "./skills/social-graphics"
+      ]
+    },
+    {
+      "name": "studio-web",
+      "description": "Websites on Cloudflare with QA and SEO",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/web-build",
+        "./skills/web-qa",
+        "./skills/seo-audit",
+        "./skills/cloudflare-deploy"
+      ]
+    },
+    {
+      "name": "studio-marketing",
+      "description": "Paid ads, reporting, social publishing and lead generation",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ads-campaigns",
+        "./skills/analytics-report",
+        "./skills/social-publishing",
+        "./skills/lead-gen"
+      ]
+    },
+    {
+      "name": "studio-business",
+      "description": "Quotes, invoices, proposals, client onboarding and MCP setup",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/business-ops",
+        "./skills/mcp-setup"
+      ]
+    }
+  ]
+}

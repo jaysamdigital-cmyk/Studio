@@ -1,0 +1,28 @@
+# media and renders never go in git (deliver directly to clients)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.psd
+*.blend1
+renders/
+out/
+work/
+# secrets
+.env
+.env.*
+.dev.vars
+*.pem
+agency.local.yaml
+.mcp.json
+# build/deps
+node_modules/
+dist/
+.astro/
+.wrangler/
+__pycache__/
+*.pyc
+.venv/

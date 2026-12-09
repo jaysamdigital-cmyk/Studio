@@ -1,0 +1,39 @@
+# Skills catalogue
+
+Status: ✅ tested and ready · 🟡 works, part untested (needs accounts/hardware) · 🔍 research only.
+Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ffmpeg 6.1, Chromium, no GPU) on 2026-12-09. `bash tests/run_all.sh` re-checks.
+
+| Skill | Plugin | What it does | Status | Tested | Needs | Limitations |
+|---|---|---|---|---|---|---|
+| [blender-3d](skills/blender-3d/SKILL.md) | creative | Headless 3D: logo stings, product turntables, packshot stills, model conversion (GLB/Draco); live control via Blender MCP | ✅ | Still, logo animation, turntable rendered (Cycles CPU, OIDN) | Blender 4.2+/5.x or `pip install bpy` (Py 3.11), ffmpeg | No GPU in build env (EEVEE untested); MCP needs desktop Blender |
+| [motion-graphics](skills/motion-graphics/SKILL.md) | creative | Remotion promo template driven by JSON: hook/points/stat/CTA scenes in 9:16, 16:9, 1:1, 4:5 | ✅ | Rendered all aspects; self-scored 7.5/10 after fixes | Node, Remotion 4 (licence: free ≤3 staff) | Bigger jobs → Motion-Studio |
+| [motion-craft](skills/motion-craft/SKILL.md) | creative | Agency craft rules: timing, type, rhythm, safe zones, captions, sound, review scoring, learning loop | ✅ | n/a (guidance) | none | |
+| [video-edit](skills/video-edit/SKILL.md) | creative | ffmpeg toolkit: reformat, trim, concat+xfade, slideshow, text, logo, subs, music ducking, loudnorm, platform export, end card, thumbs, GIF, speed | ✅ | `tests/test_video_edit.sh` all pass | ffmpeg | CPU encode only; no LUT wrapper yet |
+| [captions](skills/captions/SKILL.md) | creative | Word-timed transcription → styled ASS (pop, karaoke, clean, word), SRT, VTT, fixes | 🟡 | Styling/grouping tested on fixture | faster-whisper / whisper.cpp / openai-whisper | Models couldn't download in build env; transcription untested here |
+| [audio-post](skills/audio-post/SKILL.md) | creative | Voice clean-up, mastering to delivery LUFS, silence cutting, beat detection, SFX placement, ducking | ✅ | BPM 120.05/98.03 on test tracks, loudness targets met | ffmpeg, numpy | Stem separation (Demucs) backlog |
+| [brand-kit](skills/brand-kit/SKILL.md) | design | brand.json from logo/hex: palette extraction, roles, WCAG checks, CSS/Tailwind/tokens export, HTML guide | ✅ | Extraction, contrast-safe roles, exports | Pillow, numpy | Fonts picked manually |
+| [social-graphics](skills/social-graphics/SKILL.md) | design | HTML templates → PNG/JPG in every social and IAB ad size with auto-fit text; image crop/optimise/favicons | ✅ | 4 templates × many sizes, visual check | Node + Playwright | |
+| [web-build](skills/web-build/SKILL.md) | web | Astro marketing site template: SEO meta, JSON-LD, sitemap, contact form function (honeypot, Turnstile, D1, webhook) | ✅ | Built, QA'd and SEO-audited | Node, Astro 7 | Production deploy needs Cloudflare account |
+| [web-qa](skills/web-qa/SKILL.md) | web | Playwright crawler: axe accessibility, console/network errors, LCP/CLS, broken links, 3-viewport screenshots, overflow | ✅ | Found and verified fixes for real contrast issues | Node + Playwright, axe-core | |
+| [seo-audit](skills/seo-audit/SKILL.md) | web | Technical/on-page SEO crawl with health score, CSV issue lists, local-build mode | ✅ | Found all 19 planted issues | Python, requests, bs4 | No Core Web Vitals field data (PSI API backlog) |
+| [cloudflare-deploy](skills/cloudflare-deploy/SKILL.md) | web | Pages deploy, R2 media gateway Worker (range, caching, auth uploads), D1 leads, Turnstile | 🟡 | Worker + R2 tested locally with wrangler dev | Cloudflare account, wrangler | Live deploy untested (no account) |
+| [ads-campaigns](skills/ads-campaigns/SKILL.md) | marketing | Google/Meta campaign plans in YAML: validation (limits, policy flags), Google Ads Editor CSV, Meta bulk CSV, keyword clustering, UTMs, budget maths | 🟡 | Validator + exports tested on good and bad plans | Python | API pushing via MCP needs dev token / Business account |
+| [analytics-report](skills/analytics-report/SKILL.md) | marketing | Branded KPI report (HTML+PDF) from CSV exports: cards, charts, commentary | 🟡 | Report rendered from sample data | matplotlib, Jinja2, Playwright | `ga4_pull.py` untested (needs GA4 access) |
+| [social-publishing](skills/social-publishing/SKILL.md) | marketing | Content calendar (CSV+ICS), caption linter, push approved posts to Postiz as drafts | 🟡 | Calendar, lint, dry-run payload | Postiz instance + API key | Not run against live Postiz |
+| [lead-gen](skills/lead-gen/SKILL.md) | marketing | Prospect website audits → scored leads.csv; outreach drafts; compliance and freelance-platform guides | ✅ | Audit on bad/clean/unreachable sites; drafts | Python, requests, bs4 | No JS rendering; not run on live third-party sites |
+| [business-ops](skills/business-ops/SKILL.md) | business | Quotes, invoices (numbering, VAT, ledger), proposals → PDF; client folder scaffold; SOW/terms/pricing references | ✅ | PDFs checked visually, totals verified | Python, Jinja2, Playwright | No accounting sync / e-sign |
+| [mcp-setup](skills/mcp-setup/SKILL.md) | business | Pinned secret-free `.mcp.json` template, config linter, vetting checklist | ✅ | Linter catches inline secrets, unpinned packages, plain HTTP | Python | Servers need their apps/accounts |
+
+## Coverage map (brief → skills)
+- Blender/3D/animation/rendering/VFX → blender-3d (+ Blender MCP), motion-graphics. VFX compositing beyond ffmpeg: backlog.
+- Motion graphics & ads → motion-graphics, motion-craft, video-edit, social-graphics (static ads).
+- Video & audio editing → video-edit, captions, audio-post.
+- Adobe → evaluated (docs/ecosystem.md); free equivalents in the pipelines; Adobe MCP backlog (needs CC subscription).
+- Graphic design & branding → brand-kit, social-graphics.
+- Web & full-stack → web-build, web-qa, seo-audit, cloudflare-deploy.
+- Cloudflare, hosting, media storage → cloudflare-deploy (Pages, Workers, R2, D1, Turnstile).
+- Social media & automated publishing → social-publishing (Postiz), social-graphics, captions.
+- Google Ads, Meta Ads, SEO, analytics → ads-campaigns, seo-audit, analytics-report, mcp-setup.
+- Lead generation & freelance platforms → lead-gen.
+- Business management & automation → business-ops; n8n via mcp-setup (workflows backlog).
+- AI agents, MCP, APIs → mcp-setup, docs/ecosystem.md.
