@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+/* Headline + supporting line + CTA, optional photo. Data: eyebrow?, headline, sub?, cta?, image?, url? */
+.wrap{position:absolute;inset:0;display:grid}
+.portrait .wrap{grid-template-rows:var(--img-rows,minmax(0,44%)) minmax(0,1fr)}
+.square .wrap{grid-template-rows:var(--img-rows,minmax(0,36%)) minmax(0,1fr)}
+.square .copy{padding:calc(var(--u)*6) calc(var(--u)*7);gap:calc(var(--u)*2.4)}
+.square .sub{font-size:calc(var(--u)*3.8)}
+.landscape .wrap{grid-template-columns:var(--img-cols,minmax(0,45%)) minmax(0,1fr)}
+.photo{background-size:cover;background-position:center;min-height:0}
+.copy{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3.2);padding:calc(var(--u)*7);min-height:0;overflow:hidden}
+.eyebrow{font-weight:700;color:var(--accent);font-size:calc(var(--u)*3.4)}
+h1{font-size:calc(var(--u)*10);min-height:0}
+.landscape h1{font-size:calc(var(--u)*11)}
+.sub{font-size:calc(var(--u)*4.2);line-height:1.35;opacity:.82;max-width:30ch}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*3)}
+.noimg .wrap{grid-template-rows:1fr;grid-template-columns:1fr}
+.noimg h1{font-size:calc(var(--u)*13)}
+</style></head><body class="{{#if image}}img{{/if}}{{#if noimage}}noimg{{/if}}">
+<div class="wrap">
+  {{#if image}}<div class="photo" style="background-image:url('{{image}}')"></div>{{/if}}
+  <div class="copy">
+    {{#if eyebrow}}<div class="eyebrow">{{eyebrow}}</div>{{/if}}
+    <h1 class="display fit">{{{headline}}}</h1>
+    {{#if sub}}<p class="sub">{{sub}}</p>{{/if}}
+    <div class="foot">{{#if cta}}<span class="btn">{{cta}}</span>{{/if}}<span class="brand">{{brand_name}}</span></div>
+  </div>
+</div></body></html>

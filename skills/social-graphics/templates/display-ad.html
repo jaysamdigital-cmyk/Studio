@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+/* IAB display ads: one design that reflows from 970x250 down to 320x50. Data: headline, cta, logo_text? */
+body{background:var(--accent);color:var(--on-accent);border:1px solid rgba(0,0,0,.15)}
+.ad{position:absolute;inset:0;display:flex;align-items:center;gap:6%;padding:5%}
+.portrait .ad{flex-direction:column;justify-content:space-between;padding:10% 8%}
+h1.fit{font-family:var(--font-display);font-weight:800;letter-spacing:-0.02em;line-height:1.05;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;font-size:calc(var(--h)*0.26)}
+.btn,.logo{flex:none}
+.portrait h1{font-size:calc(var(--w)*0.15);display:flex;align-items:center}
+.square h1{font-size:calc(var(--w)*0.1);width:100%}
+.btn{background:var(--ink);color:var(--bg);white-space:nowrap;font-size:calc(var(--h)*0.1);padding:.55em 1em}
+.portrait .btn,.square .btn{font-size:calc(var(--w)*0.06)}
+.logo{font-weight:800;white-space:nowrap;font-size:calc(var(--h)*0.085)}
+.portrait .logo,.square .logo{font-size:calc(var(--w)*0.07)}
+.square .ad{flex-direction:column;align-items:flex-start;justify-content:space-between}
+.size-mobile-banner .logo,.size-leaderboard .logo{display:none}
+.size-mobile-banner .btn,.size-leaderboard .btn{font-size:calc(var(--h)*0.22)}
+</style></head><body><div class="ad">
+<div class="logo">{{brand_name}}</div><h1 class="fit">{{headline}}</h1><span class="btn">{{cta}}</span>
+</div></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+/* Big number + label + source. Data: value, label, source?, kicker? */
+.pad{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3)}
+.kicker{font-weight:700;font-size:calc(var(--u)*3.6);color:var(--alt)}
+.v{font-family:var(--font-display);font-weight:900;color:var(--accent);font-size:calc(var(--u)*38);line-height:.85;letter-spacing:-0.05em;white-space:nowrap}
+.l{font-size:calc(var(--u)*6.4);font-weight:700;line-height:1.15;max-width:18ch;letter-spacing:-0.015em}
+.src{position:absolute;left:calc(var(--u)*7);bottom:calc(var(--u)*5);font-size:calc(var(--u)*2.6);opacity:.6}
+.brand{position:absolute;right:calc(var(--u)*7);bottom:calc(var(--u)*5)}
+.landscape .v{font-size:calc(var(--u)*45)}
+</style></head><body><div class="pad">
+{{#if kicker}}<div class="kicker">{{kicker}}</div>{{/if}}
+<div class="v fit">{{value}}</div><div class="l">{{label}}</div></div>
+{{#if source}}<div class="src">Source: {{source}}</div>{{/if}}<div class="brand">{{brand_name}}</div>
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css">
+<style>
+/* One carousel slide. Render once per slide (see SKILL.md loop). Data: n, total, title, body?, cover? */
+.pad{display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;font-weight:700;font-size:calc(var(--u)*3.2)}
+.n{color:var(--accent)}
+h1{font-size:calc(var(--u)*9.5)}
+.cover h1{font-size:calc(var(--u)*13)}
+.cover{background:var(--accent);color:var(--on-accent)} .cover .n{color:var(--on-accent)}
+p{font-size:calc(var(--u)*4.6);line-height:1.4;opacity:.85;max-width:32ch}
+.bar{height:calc(var(--u)*1);background:rgba(0,0,0,.08);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:{{pct}}%}
+.swipe{font-weight:700;font-size:calc(var(--u)*3.4)}
+</style></head><body class="{{#if cover}}cover{{/if}}"><div class="pad">
+<div class="top"><span class="brand">{{brand_name}}</span><span class="n">{{n}}/{{total}}</span></div>
+<div><h1 class="display fit">{{title}}</h1>{{#if body}}<p style="margin-top:calc(var(--u)*4)">{{body}}</p>{{/if}}</div>
+<div>{{#if swipe}}<div class="swipe" style="margin-bottom:calc(var(--u)*3)">{{swipe}} &rarr;</div>{{/if}}<div class="bar"><i></i></div></div>
+</div></body></html>
