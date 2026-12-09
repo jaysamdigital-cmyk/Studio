@@ -2,13 +2,12 @@
 
 ## Status at a glance (2026-12-09)
 - 18 skills built; 14 smoke tests pass (`bash tests/run_all.sh`).
-- **Blocked: pushing to GitHub.** The Claude GitHub App isn't installed on `jaysamdigital-cmyk/Studio` (push returns 403). Commits are local in the session until it is installed: https://github.com/apps/claude/installations/select_target
+- Pushed to GitHub `main` on 2026-12-09 after the Claude GitHub App was installed.
 - **Not yet studied: samxosa/Studio** (private or not accessible from this session). Start a session with that repo attached.
 
 ## Needs a human (authentication / installs / accounts)
 | Item | Why | Unblocks |
 |---|---|---|
-| Install Claude GitHub App on the Studio repo | push access | everything being saved |
 | Access to samxosa/Studio | private repo | learning its skills |
 | Cloudflare account + API token (Pages, R2, D1, Workers edit) | live deploys | cloudflare-deploy, web-build go-live |
 | Google Ads developer token + manager account; GA4 property access | API access | ads MCP, ga4_pull.py |
@@ -27,6 +26,5 @@
 - Wrote catalogue, backlog, ecosystem registry, agency rules, marketplace, installer, dependency check, test runner.
 
 ## Next session: start here
-1. Confirm push worked (or install the GitHub App, then `git push -u origin main`).
-2. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).
-3. Top of BACKLOG.md: n8n workflow pack, email marketing (MJML), TTS voiceover, background removal, PageSpeed per lead.
+1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).
+2. Top of BACKLOG.md: n8n workflow pack, email marketing (MJML), TTS voiceover, background removal, PageSpeed per lead.
