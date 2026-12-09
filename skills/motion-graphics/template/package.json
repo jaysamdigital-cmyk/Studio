@@ -1,0 +1,20 @@
+{
+  "name": "studio-motion-template",
+  "private": true,
+  "description": "Data-driven Remotion promo template (brand + script JSON -> MP4)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Promo",
+    "still": "remotion still src/index.ts Promo"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.542",
+    "remotion": "4.0.542",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
