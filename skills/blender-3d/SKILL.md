@@ -63,3 +63,13 @@ ffmpeg -i out.mp4 -vf "select='not(mod(n\,30))',scale=480:-1,tile=4x2" -frames:v
 ## Limits
 - No GPU here, so heavy scenes (volumetrics, hair, 4K) are slow on CPU; render those on a partner workstation or a render farm.
 - Text uses Blender's built-in font unless `--font` points to a .ttf/.otf.
+
+## PBR materials (CC0)
+```bash
+python3 scripts/fetch_ambientcg.py search "brick"            # needs network access to ambientcg.com
+python3 scripts/fetch_ambientcg.py get Bricks076C --res 2K --out textures/
+$B $S pbr --maps textures/Bricks076C_2K-JPG --out bricks_preview_v1.png      # sphere preview
+$B $S pbr --maps textures/Bricks076C_2K-JPG --model product.glb --out product_bricks_v1.png
+```
+Detects colour, OpenGL or DirectX normal (green channel flipped automatically), roughness, metalness and height maps by filename (ambientCG, Poly Haven and most libraries). Tested on a generated set; `fetch_ambientcg.py` untested from the sandbox (site blocked). Shot and light choices: `references/camera-lighting.md`.
+

@@ -202,7 +202,16 @@ def peak_offset(path):
 
 
 def c_sfx(a):
-    cues = json.load(open(a.cues))  # [{"t": 1.20, "file": "sfx/whoosh.wav", "gain_db": -3}, ...]
+    cues = json.load(open(a.cues))  # [{"t": 1.20, "file": "sfx/whoosh.wav", "gain_db": -3}, {"t": 2.0, "sfx": "pop"}, ...]
+    lib = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sfx")
+    sounds = json.load(open(os.path.join(lib, "library.json")))["sounds"] if os.path.exists(os.path.join(lib, "library.json")) else []
+    for c in cues:   # "sfx": category or file name from the bundled CC0 library; kit/ file preferred
+        if "file" not in c and "sfx" in c:
+            hits = [s for s in sounds if s["category"] == c["sfx"] or os.path.basename(s["file"]).startswith(c["sfx"])]
+            hits.sort(key=lambda s: not s["file"].startswith("kit/"))
+            if not hits:
+                raise SystemExit(f"no library sound for '{c['sfx']}'; categories: {sorted({s['category'] for s in sounds})}")
+            c["file"] = os.path.join(lib, hits[0]["file"])
     inputs = ["-i", a.bed] if a.bed else []
     fc, labels = [], []
     base = 1 if a.bed else 0

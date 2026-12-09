@@ -1,14 +1,14 @@
 # Progress tracker
 
 ## Status at a glance (2026-12-09)
-- 18 skills built; 14 smoke tests pass (`bash tests/run_all.sh`).
+- 20 own skills + 31 vetted MIT third-party skills; `bash tests/run_all.sh --full` passes 20/20.
 - Pushed to GitHub `main` on 2026-12-09 after the Claude GitHub App was installed.
-- **Not yet studied: samxosa/Studio** (private or not accessible from this session). Start a session with that repo attached.
+- **Not yet studied: samxosa/Studio.** GitHub access check fails for it (private / not in the Claude GitHub App's repo selection). Fix access, then start a new session with only that repo selected.
 
 ## Needs a human (authentication / installs / accounts)
 | Item | Why | Unblocks |
 |---|---|---|
-| Access to samxosa/Studio | private repo | learning its skills |
+| Access to samxosa/Studio (GitHub App repo selection or collaborator invite) | private repo | learning its skills |
 | Cloudflare account + API token (Pages, R2, D1, Workers edit) | live deploys | cloudflare-deploy, web-build go-live |
 | Google Ads developer token + manager account; GA4 property access | API access | ads MCP, ga4_pull.py |
 | Meta Business account | Ads MCP OAuth | Meta campaign pushes |
@@ -24,6 +24,12 @@
 - Built and tested: blender-3d, video-edit, captions, audio-post, motion-graphics, motion-craft, brand-kit, social-graphics, web-build, web-qa, seo-audit, cloudflare-deploy, ads-campaigns, analytics-report, social-publishing, lead-gen, business-ops, mcp-setup.
 - Fixes found by testing (examples): slideshow duration, caption line breaking, BPM accuracy/phase, palette extraction, text auto-fit, WCAG contrast of buttons (added `accent_strong`/`accent_text` roles), sitemap leaking /thanks, ads keyword clustering, report pp changes, VAT formatting.
 - Wrote catalogue, backlog, ecosystem registry, agency rules, marketplace, installer, dependency check, test runner.
+
+### Session 1, part 2 (2026-12-09)
+- Pushed to GitHub. samxosa/Studio still inaccessible (access check failed).
+- Motion-Studio deep pass: imported 31 MIT skills from their upstream repos (pinned, licences kept) into third_party/skills; bundled its 109 CC0 SFX into audio-post (category cues); learned from its unlicensed skills without copying.
+- New: studio-router, longform-to-shorts, blender-3d `pbr` + `fetch_ambientcg.py` + camera/lighting reference.
+- Testing caught a 50 ms caption-group overlap in captions (fixed) and filler/sign-off clips in shorts ranking (fixed).
 
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).

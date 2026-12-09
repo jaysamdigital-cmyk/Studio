@@ -1,0 +1,877 @@
+{
+ "about": "CC0 sound effects. Paths relative to this file. 'kit' files are the default pick per category.",
+ "sounds": [
+  {
+   "file": "kit/whoosh.ogg",
+   "category": "whoosh",
+   "seconds": "kit",
+   "author": "qubodup",
+   "source": "https://freesound.org/people/qubodup/sounds/60013/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "kit/click.ogg",
+   "category": "click",
+   "seconds": "kit",
+   "author": "adh.dreaming",
+   "source": "https://freesound.org/people/adh.dreaming/sounds/671105/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "kit/pop.ogg",
+   "category": "pop",
+   "seconds": "kit",
+   "author": "ethernel0",
+   "source": "https://freesound.org/people/ethernel0/sounds/776016/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "kit/riser.ogg",
+   "category": "riser",
+   "seconds": "kit",
+   "author": "BeaconStudio",
+   "source": "https://freesound.org/people/BeaconStudio/sounds/859482/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "kit/impact.ogg",
+   "category": "impact",
+   "seconds": "kit",
+   "author": "peoplearehappy",
+   "source": "https://freesound.org/people/peoplearehappy/sounds/841274/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "kit/tick.ogg",
+   "category": "tick",
+   "seconds": "kit",
+   "author": "Squirrel_404",
+   "source": "https://freesound.org/people/Squirrel_404/sounds/683048/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh/fs830856.ogg",
+   "category": "whoosh",
+   "seconds": "0.35",
+   "author": "MeanRaccoon via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/MeanRaccoon/sounds/830856/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh/fs810485.ogg",
+   "category": "whoosh",
+   "seconds": "0.58",
+   "author": "CVLTIV8R via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/CVLTIV8R/sounds/810485/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh/fs393811.ogg",
+   "category": "whoosh",
+   "seconds": "0.2",
+   "author": "deleted_user_6479820 via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/deleted_user_6479820/sounds/393811/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/fs788933.ogg",
+   "category": "click",
+   "seconds": "0.13",
+   "author": "Mediasaur via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/Mediasaur/sounds/788933/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs527522.ogg",
+   "category": "pop",
+   "seconds": "0.08",
+   "author": "Narjara via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/Narjara/sounds/527522/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs323738.ogg",
+   "category": "pop",
+   "seconds": "0.08",
+   "author": "Reitanna via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/Reitanna/sounds/323738/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs202230.ogg",
+   "category": "pop",
+   "seconds": "0.22",
+   "author": "deraj via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/deraj/sounds/202230/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/fs867126.ogg",
+   "category": "riser",
+   "seconds": "2.01",
+   "author": "Diim_1 via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/Diim_1/sounds/867126/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/fs524817.ogg",
+   "category": "impact",
+   "seconds": "0.66",
+   "author": "DeVern via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/DeVern/sounds/524817/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/fs745291.ogg",
+   "category": "impact",
+   "seconds": "0.29",
+   "author": "SamsterBirdies via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/SamsterBirdies/sounds/745291/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "tick/fs528561.ogg",
+   "category": "tick",
+   "seconds": "0.11",
+   "author": "Jummit via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/Jummit/sounds/528561/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "tick/fs384187.ogg",
+   "category": "tick",
+   "seconds": "0.13",
+   "author": "malle99 via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/malle99/sounds/384187/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "tick/fs721514.ogg",
+   "category": "tick",
+   "seconds": "0.04",
+   "author": "BaggoNotes via Freesound (CC0; credit given voluntarily)",
+   "source": "https://freesound.org/people/BaggoNotes/sounds/721514/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh/fs-264777-swoosh.ogg",
+   "category": "whoosh",
+   "seconds": "4.0",
+   "author": "Shinplaster via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Shinplaster/sounds/264777/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh/fs-169867-swoosh.ogg",
+   "category": "whoosh",
+   "seconds": "2.21",
+   "author": "Halgrimm via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Halgrimm/sounds/169867/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh/fs-127197-fast-simple-chop-5-aif.ogg",
+   "category": "whoosh",
+   "seconds": "0.48",
+   "author": "dave.des via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/dave.des/sounds/127197/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "whoosh/fs-683101-quick-woosh.ogg",
+   "category": "whoosh",
+   "seconds": "1.86",
+   "author": "florianreichelt via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/florianreichelt/sounds/683101/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs-447910-plop.ogg",
+   "category": "pop",
+   "seconds": "0.24",
+   "author": "Breviceps via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Breviceps/sounds/447910/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs-467951-ui-button-click.ogg",
+   "category": "pop",
+   "seconds": "0.12",
+   "author": "benzix2 via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/benzix2/sounds/467951/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs-258269-mouth-pop.ogg",
+   "category": "pop",
+   "seconds": "0.32",
+   "author": "jcallison via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/jcallison/sounds/258269/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs-514833-user-interface-menu-sounds-wav.ogg",
+   "category": "pop",
+   "seconds": "4.0",
+   "author": "oussamaben via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/oussamaben/sounds/514833/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/fs-824189-pop-in-sfx.ogg",
+   "category": "pop",
+   "seconds": "0.45",
+   "author": "Sadiquecat via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Sadiquecat/sounds/824189/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "typing/fs-323432-typing.ogg",
+   "category": "typing",
+   "seconds": "4.0",
+   "author": "Alivvie via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Alivvie/sounds/323432/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "typing/fs-79388-keyboard-typing-wav.ogg",
+   "category": "typing",
+   "seconds": "4.0",
+   "author": "j1987 via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/j1987/sounds/79388/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "typing/fs-416777-digital-typing-wav.ogg",
+   "category": "typing",
+   "seconds": "1.0",
+   "author": "Sky_Motion via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Sky_Motion/sounds/416777/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "typing/fs-511418-data-reveal-sound.ogg",
+   "category": "typing",
+   "seconds": "2.03",
+   "author": "Sky_Motion via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Sky_Motion/sounds/511418/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "typing/fs-447909-keyboard-typing.ogg",
+   "category": "typing",
+   "seconds": "3.8",
+   "author": "Breviceps via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Breviceps/sounds/447909/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/fs-685256-riser-sound-effect-short-wav.ogg",
+   "category": "riser",
+   "seconds": "2.46",
+   "author": "syntheffects via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/syntheffects/sounds/685256/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/fs-396161-scary-hits-risers-001.ogg",
+   "category": "riser",
+   "seconds": "6.0",
+   "author": "Xinematix via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Xinematix/sounds/396161/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/fs-396160-scary-hits-risers-002.ogg",
+   "category": "riser",
+   "seconds": "6.0",
+   "author": "Xinematix via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Xinematix/sounds/396160/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/fs-174363-rewind.ogg",
+   "category": "riser",
+   "seconds": "6.0",
+   "author": "kasa90 via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/kasa90/sounds/174363/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/fs-464250-echo-chromatic-riser-wav.ogg",
+   "category": "riser",
+   "seconds": "6.0",
+   "author": "DylanTheFish via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/DylanTheFish/sounds/464250/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/fs-177242-cinematic-impact.ogg",
+   "category": "impact",
+   "seconds": "4.0",
+   "author": "deleted_user_3277771 via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/deleted_user_3277771/sounds/177242/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/fs-222517-dramatic-hit.ogg",
+   "category": "impact",
+   "seconds": "4.0",
+   "author": "qubodup via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/qubodup/sounds/222517/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/fs-347561-micheal-bay-hit.ogg",
+   "category": "impact",
+   "seconds": "4.0",
+   "author": "Kinoton via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Kinoton/sounds/347561/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/fs-349504-triangle-open-04.ogg",
+   "category": "ding",
+   "seconds": "4.0",
+   "author": "cabled_mess via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/cabled_mess/sounds/349504/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/fs-634690-lil-pip.ogg",
+   "category": "ding",
+   "seconds": "0.07",
+   "author": "adh.dreaming via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/adh.dreaming/sounds/634690/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "category": "ding",
+   "seconds": "0.76",
+   "author": "LegitCheese via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/LegitCheese/sounds/571513/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/fs-702773-swipe-wav.ogg",
+   "category": "transition",
+   "seconds": "0.84",
+   "author": "LilMati via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/LilMati/sounds/702773/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/fs-786514-swoosh-v2.ogg",
+   "category": "transition",
+   "seconds": "0.3",
+   "author": "migoreng1 via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/migoreng1/sounds/786514/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/fs-856168-cyberpunk-glitch-hologram-tran.ogg",
+   "category": "transition",
+   "seconds": "2.99",
+   "author": "brktkrgll via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/brktkrgll/sounds/856168/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg",
+   "category": "transition",
+   "seconds": "0.41",
+   "author": "Sadiquecat via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Sadiquecat/sounds/816262/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/fs-850347-swipe-various.ogg",
+   "category": "transition",
+   "seconds": "4.0",
+   "author": "Gravy42 via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Gravy42/sounds/850347/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/fs-683096-woosh.ogg",
+   "category": "transition",
+   "seconds": "1.59",
+   "author": "florianreichelt via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/florianreichelt/sounds/683096/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "glitch/fs-402451-fast-forward.ogg",
+   "category": "glitch",
+   "seconds": "4.0",
+   "author": "plasterbrain via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/plasterbrain/sounds/402451/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "glitch/fs-339521-vhs-rewind-forward-and-eject.ogg",
+   "category": "glitch",
+   "seconds": "4.0",
+   "author": "lucaslima via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/lucaslima/sounds/339521/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "glitch/fs-144546-touchs-wav.ogg",
+   "category": "glitch",
+   "seconds": "4.0",
+   "author": "garogourou via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/garogourou/sounds/144546/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ambience/fs-329533-room-tone-in-an-apartment-livi.ogg",
+   "category": "ambience",
+   "seconds": "17.31",
+   "author": "leonelmail via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/leonelmail/sounds/329533/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ambience/fs-426767-apartment-room-tone-wav.ogg",
+   "category": "ambience",
+   "seconds": "20.0",
+   "author": "cMilan via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/cMilan/sounds/426767/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ambience/fs-329569-roomtone-bedroom-yew.ogg",
+   "category": "ambience",
+   "seconds": "20.0",
+   "author": "leonelmail via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/leonelmail/sounds/329569/",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/kenney-interface-click-001.ogg",
+   "category": "click",
+   "seconds": "0.1",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/kenney-interface-select-001.ogg",
+   "category": "click",
+   "seconds": "0.04",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/kenney-interface-select-002.ogg",
+   "category": "click",
+   "seconds": "0.04",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/kenney-interface-select-003.ogg",
+   "category": "click",
+   "seconds": "0.37",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/kenney-interface-tick-001.ogg",
+   "category": "click",
+   "seconds": "0.04",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/kenney-interface-toggle-001.ogg",
+   "category": "click",
+   "seconds": "0.14",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "click/kenney-interface-toggle-002.ogg",
+   "category": "click",
+   "seconds": "0.14",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-ui-rollover1.ogg",
+   "category": "ui-blip",
+   "seconds": "0.22",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-ui-rollover2.ogg",
+   "category": "ui-blip",
+   "seconds": "0.05",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-ui-rollover3.ogg",
+   "category": "ui-blip",
+   "seconds": "0.07",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-ui-rollover4.ogg",
+   "category": "ui-blip",
+   "seconds": "0.07",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-digital-twotone1.ogg",
+   "category": "ui-blip",
+   "seconds": "0.61",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-digital-twotone2.ogg",
+   "category": "ui-blip",
+   "seconds": "0.63",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-digital-threetone1.ogg",
+   "category": "ui-blip",
+   "seconds": "0.76",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-digital-threetone2.ogg",
+   "category": "ui-blip",
+   "seconds": "0.76",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-digital-pepsound1.ogg",
+   "category": "ui-blip",
+   "seconds": "0.4",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-digital-pepsound2.ogg",
+   "category": "ui-blip",
+   "seconds": "0.45",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ui-blip/kenney-digital-pepsound3.ogg",
+   "category": "ui-blip",
+   "seconds": "0.36",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "glitch/kenney-interface-glitch-002.ogg",
+   "category": "glitch",
+   "seconds": "0.03",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "glitch/kenney-sci-computernoise-000.ogg",
+   "category": "glitch",
+   "seconds": "4.0",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "glitch/kenney-sci-computernoise-001.ogg",
+   "category": "glitch",
+   "seconds": "4.0",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "glitch/kenney-sci-computernoise-002.ogg",
+   "category": "glitch",
+   "seconds": "4.0",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/kenney-impact-impactpunch-heavy-000.ogg",
+   "category": "impact",
+   "seconds": "0.65",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/kenney-impact-impactpunch-heavy-001.ogg",
+   "category": "impact",
+   "seconds": "0.54",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/kenney-impact-impactsoft-heavy-000.ogg",
+   "category": "impact",
+   "seconds": "0.53",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/kenney-impact-impactsoft-heavy-001.ogg",
+   "category": "impact",
+   "seconds": "0.57",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/kenney-sci-lowfrequency-explosion-000.ogg",
+   "category": "impact",
+   "seconds": "1.99",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "impact/kenney-sci-lowfrequency-explosion-001.ogg",
+   "category": "impact",
+   "seconds": "0.99",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/sci-fi-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/kenney-interface-confirmation-001.ogg",
+   "category": "ding",
+   "seconds": "0.29",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/kenney-interface-confirmation-002.ogg",
+   "category": "ding",
+   "seconds": "0.54",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/kenney-interface-confirmation-003.ogg",
+   "category": "ding",
+   "seconds": "0.32",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/kenney-interface-bong-001.ogg",
+   "category": "ding",
+   "seconds": "0.12",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/kenney-interface-glass-001.ogg",
+   "category": "ding",
+   "seconds": "0.28",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "ding/kenney-interface-glass-002.ogg",
+   "category": "ding",
+   "seconds": "0.12",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/kenney-interface-drop-001.ogg",
+   "category": "pop",
+   "seconds": "0.13",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/kenney-interface-drop-002.ogg",
+   "category": "pop",
+   "seconds": "0.19",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/kenney-interface-drop-003.ogg",
+   "category": "pop",
+   "seconds": "0.19",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/kenney-interface-pluck-001.ogg",
+   "category": "pop",
+   "seconds": "0.1",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/kenney-interface-pluck-002.ogg",
+   "category": "pop",
+   "seconds": "0.16",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/kenney-interface-maximize-001.ogg",
+   "category": "pop",
+   "seconds": "0.25",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "pop/kenney-interface-maximize-002.ogg",
+   "category": "pop",
+   "seconds": "0.25",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/kenney-interface-maximize-005.ogg",
+   "category": "transition",
+   "seconds": "0.5",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/kenney-interface-maximize-006.ogg",
+   "category": "transition",
+   "seconds": "0.38",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/kenney-interface-minimize-001.ogg",
+   "category": "transition",
+   "seconds": "0.26",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/kenney-interface-minimize-002.ogg",
+   "category": "transition",
+   "seconds": "0.26",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/kenney-interface-scroll-001.ogg",
+   "category": "transition",
+   "seconds": "1.0",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "transition/kenney-interface-scroll-002.ogg",
+   "category": "transition",
+   "seconds": "1.0",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/interface-sounds",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/kenney-digital-phaserup1.ogg",
+   "category": "riser",
+   "seconds": "0.42",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/kenney-digital-phaserup2.ogg",
+   "category": "riser",
+   "seconds": "0.33",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/kenney-digital-phaserup3.ogg",
+   "category": "riser",
+   "seconds": "0.46",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/kenney-digital-powerup1.ogg",
+   "category": "riser",
+   "seconds": "1.11",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/kenney-digital-powerup2.ogg",
+   "category": "riser",
+   "seconds": "0.35",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  },
+  {
+   "file": "riser/kenney-digital-powerup3.ogg",
+   "category": "riser",
+   "seconds": "1.01",
+   "author": "Kenney (kenney.nl), CC0; credit optional",
+   "source": "https://kenney.nl/assets/digital-audio",
+   "licence": "CC0-1.0"
+  }
+ ]
+}

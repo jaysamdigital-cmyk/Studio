@@ -5,12 +5,14 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 
 | Skill | Plugin | What it does | Status | Tested | Needs | Limitations |
 |---|---|---|---|---|---|---|
-| [blender-3d](skills/blender-3d/SKILL.md) | creative | Headless 3D: logo stings, product turntables, packshot stills, model conversion (GLB/Draco); live control via Blender MCP | ✅ | Still, logo animation, turntable rendered (Cycles CPU, OIDN) | Blender 4.2+/5.x or `pip install bpy` (Py 3.11), ffmpeg | No GPU in build env (EEVEE untested); MCP needs desktop Blender |
+| [blender-3d](skills/blender-3d/SKILL.md) | creative | Headless 3D: logo stings, product turntables, packshot stills, CC0 PBR materials (ambientCG), model conversion (GLB/Draco); camera and lighting reference; live control via Blender MCP | ✅ | Still, logo animation, turntable, PBR set (DirectX normal flip) rendered (Cycles CPU, OIDN) | Blender 4.2+/5.x or `pip install bpy` (Py 3.11), ffmpeg | No GPU in build env (EEVEE untested); MCP needs desktop Blender |
+| [studio-router](skills/studio-router/SKILL.md) | business | Start here: maps a brief and its assets to a stack of skills in layer order, approvals and quality gates | ✅ | n/a (routing guidance) | none | |
+| [longform-to-shorts](skills/longform-to-shorts/SKILL.md) | creative | Rank clip moments from a transcript (hooks, no filler/sign-offs), then trim, 9:16, captions, loudness, review sheets | ✅ | Synthetic talk: right clips chosen, 1080x1920 -14 LUFS output, sheet checked | ffmpeg, words.json from captions | Centre crop only; text-only ranking |
 | [motion-graphics](skills/motion-graphics/SKILL.md) | creative | Remotion promo template driven by JSON: hook/points/stat/CTA scenes in 9:16, 16:9, 1:1, 4:5 | ✅ | Rendered all aspects; self-scored 7.5/10 after fixes | Node, Remotion 4 (licence: free ≤3 staff) | Bigger jobs → Motion-Studio |
 | [motion-craft](skills/motion-craft/SKILL.md) | creative | Agency craft rules: timing, type, rhythm, safe zones, captions, sound, review scoring, learning loop | ✅ | n/a (guidance) | none | |
 | [video-edit](skills/video-edit/SKILL.md) | creative | ffmpeg toolkit: reformat, trim, concat+xfade, slideshow, text, logo, subs, music ducking, loudnorm, platform export, end card, thumbs, GIF, speed | ✅ | `tests/test_video_edit.sh` all pass | ffmpeg | CPU encode only; no LUT wrapper yet |
 | [captions](skills/captions/SKILL.md) | creative | Word-timed transcription → styled ASS (pop, karaoke, clean, word), SRT, VTT, fixes | 🟡 | Styling/grouping tested on fixture | faster-whisper / whisper.cpp / openai-whisper | Models couldn't download in build env; transcription untested here |
-| [audio-post](skills/audio-post/SKILL.md) | creative | Voice clean-up, mastering to delivery LUFS, silence cutting, beat detection, SFX placement, ducking | ✅ | BPM 120.05/98.03 on test tracks, loudness targets met | ffmpeg, numpy | Stem separation (Demucs) backlog |
+| [audio-post](skills/audio-post/SKILL.md) | creative | Voice clean-up, mastering to delivery LUFS, silence cutting, beat detection, SFX placement by category from a bundled 109-sound CC0 library, ducking | ✅ | BPM 120.05/98.03 on test tracks, loudness targets met | ffmpeg, numpy | Stem separation (Demucs) backlog |
 | [brand-kit](skills/brand-kit/SKILL.md) | design | brand.json from logo/hex: palette extraction, roles, WCAG checks, CSS/Tailwind/tokens export, HTML guide | ✅ | Extraction, contrast-safe roles, exports | Pillow, numpy | Fonts picked manually |
 | [social-graphics](skills/social-graphics/SKILL.md) | design | HTML templates → PNG/JPG in every social and IAB ad size with auto-fit text; image crop/optimise/favicons | ✅ | 4 templates × many sizes, visual check | Node + Playwright | |
 | [web-build](skills/web-build/SKILL.md) | web | Astro marketing site template: SEO meta, JSON-LD, sitemap, contact form function (honeypot, Turnstile, D1, webhook) | ✅ | Built, QA'd and SEO-audited | Node, Astro 7 | Production deploy needs Cloudflare account |
@@ -24,11 +26,20 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 | [business-ops](skills/business-ops/SKILL.md) | business | Quotes, invoices (numbering, VAT, ledger), proposals → PDF; client folder scaffold; SOW/terms/pricing references | ✅ | PDFs checked visually, totals verified | Python, Jinja2, Playwright | No accounting sync / e-sign |
 | [mcp-setup](skills/mcp-setup/SKILL.md) | business | Pinned secret-free `.mcp.json` template, config linter, vetting checklist | ✅ | Linter catches inline secrets, unpinned packages, plain HTTP | Python | Servers need their apps/accounts |
 
+## Third-party library (`third_party/skills/`, plugin `studio-motion-library`)
+31 MIT skills imported unmodified from upstream with LICENSE and UPSTREAM.md (commit pinned); vetted, reference-only. See [third_party/README.md](third_party/README.md).
+- Short-form and broadcast graphics: short-form-video, caption-animation, lower-thirds, countdown-video (iart-ai)
+- Motion design: motion-art-direction, animation-principles, shot-composition, beat-sync-editing, color-motion, logo-animation, motion-background, remotion-video, kinetic-typography (iart-ai); remotion-transitions (ashad001)
+- Adobe: after-effects (expressions, MOGRTs, export recipes, performance, ExtendScript) (iart-ai)
+- WebGL and shaders: threejs-animation, particle-system, shader-glsl (iart-ai); shader-art-coding (gokayfem)
+- Interactive 3D for the web: 12 threejs-* skills (CloudAI-X)
+
 ## Coverage map (brief → skills)
 - Blender/3D/animation/rendering/VFX → blender-3d (+ Blender MCP), motion-graphics. VFX compositing beyond ffmpeg: backlog.
 - Motion graphics & ads → motion-graphics, motion-craft, video-edit, social-graphics (static ads).
-- Video & audio editing → video-edit, captions, audio-post.
-- Adobe → evaluated (docs/ecosystem.md); free equivalents in the pipelines; Adobe MCP backlog (needs CC subscription).
+- Video & audio editing → video-edit, captions, audio-post, longform-to-shorts.
+- Not sure which? → studio-router.
+- Adobe → after-effects (third_party) for expressions/MOGRT/export/ExtendScript; Adobe MCP evaluated (docs/ecosystem.md), backlog (needs CC subscription).
 - Graphic design & branding → brand-kit, social-graphics.
 - Web & full-stack → web-build, web-qa, seo-audit, cloudflare-deploy.
 - Cloudflare, hosting, media storage → cloudflare-deploy (Pages, Workers, R2, D1, Turnstile).

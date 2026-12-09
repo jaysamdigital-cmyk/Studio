@@ -8,7 +8,10 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P1 | Automation | n8n workflow pack: lead form → CRM → Slack/email; weekly report email; social approval flow | n8n self-host (Sustainable Use Licence), n8n-mcp (MIT) |
 | P1 | Email | Email marketing skill: MJML templates (MIT), brand-kit theming, Litmus-free checks, Listmonk (AGPL) self-hosted sender | deliverability: SPF/DKIM/DMARC checker |
 | P1 | Audio | TTS voiceover drafts | Piper (MIT; check voice licences), Kokoro (Apache-2.0) |
-| P1 | Images | Background removal / segmentation for product shots | rembg (MIT; model download), SAM 2 (Apache-2.0) |
+| P1 | Images/Video | Background removal / subject separation (stills and video) | rembg (MIT), SAM 2 (Apache-2.0); models download, so run locally |
+| P1 | Video | Speaker tracking / auto-reframe for longform-to-shorts | MediaPipe face detection (Apache-2.0; model download) |
+| P2 | 3D | Image-to-3D for props | TripoSR (MIT; weights on Hugging Face, blocked in sandbox) |
+| P2 | Video | Product-demo explainer template (UI rebuilt in code, camera pushes) | motion-graphics + Remotion |
 | P2 | Leads | PageSpeed Insights API per lead; Playwright mode for JS sites | free Google API key |
 | P2 | Image gen | Image generation APIs (paid): when/how, licensing, client disclosure | Flux, Imagen, GPT-image; ComfyUI local (GPL) |
 | P2 | Adobe | Test Adobe MCP / adb-mcp with Photoshop + Premiere | needs CC subscription + desktop |

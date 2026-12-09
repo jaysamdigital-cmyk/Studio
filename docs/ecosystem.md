@@ -7,8 +7,13 @@ Last reviewed: 2026-12-09. Versions are those checked on that date.
 | Repo | Licence | Status | Notes |
 |---|---|---|---|
 | JasonLP1994/Motion-Studio | mixed | 🟡 | Remotion production workspace with ~47 skills: the agency's **motion department** for larger jobs. Its MIT imports (iart-ai/*, ashad001/remotion-transitions, gokayfem/shader-skills, CloudAI-X/threejs-skills) can be reused with attribution. **`mia-motion-graphics/` and its templates are NO-REDISTRIBUTION: never copy into Studio.** Its studio rules (no media in git, versioned renders, score ≥8/10, checks.md, real CC0 SFX, 9:16 safe zones, ask before installs/paid generation) are adopted agency-wide (CLAUDE.md, motion-craft). |
-| samxosa/Studio | ? | 🔍 | Could not be read: needs a session with that repo attached (private). |
+| samxosa/Studio | ? | 🔍 | Not readable: private, and the session-creation access check failed (2026-12-09). Needs the Claude GitHub App to cover it or a collaborator invite, then a session started with it selected (it can't share a session with jaysamdigital-cmyk/Studio: same name). |
 | anthropics/skills | Apache-2.0 (most) | ✅ | Format reference for SKILL.md and marketplace.json. Document skills (docx/pdf/pptx/xlsx) are source-available: use, don't copy. |
+| iart-ai/tiktok-video-skills, motion-design-skills, kinetic-typography-skills, webgl-animation-skills | MIT | ✅ | Imported to third_party/skills (pinned commits). Repo-root `seek-shot.sh` not imported (downloads its own Chromium). |
+| gokayfem/shader-skills | MIT | ✅ | `shader-art-coding` imported; `worlds/` game engine not. |
+| CloudAI-X/threejs-skills | MIT | ✅ | 12 skills imported; its `threejs-animation` skipped (name clash; iart's frame-driven version kept). |
+| ashad001/remotion-transitions | MIT | ✅ | Imported. |
+| Motion-Studio custom skills (camera-cinematography, lighting, material-search, image-to-3d, object-separation, motion-stack, longform-to-shorts, explainer-*, sound-effects, eye-contact-correction, blender-farm-render) | no licence (all rights reserved) | 🟡 learn only | Not copied. Ideas re-implemented in our own words/code: camera-lighting reference + PBR loader (blender-3d), studio-router, longform-to-shorts. Its CC0 SFX files (Kenney/Freesound, every file checked against its CC0 list) are bundled in audio-post/sfx with credits. |
 | HyperFrames motion guidance | Apache-2.0 | ✅ | Craft rules distilled into `motion-craft` with credit. |
 
 ## MCP servers

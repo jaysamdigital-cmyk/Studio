@@ -19,7 +19,8 @@
         "./skills/motion-craft",
         "./skills/video-edit",
         "./skills/captions",
-        "./skills/audio-post"
+        "./skills/audio-post",
+        "./skills/longform-to-shorts"
       ]
     },
     {
@@ -62,8 +63,48 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/studio-router",
         "./skills/business-ops",
         "./skills/mcp-setup"
+      ]
+    },
+    {
+      "name": "studio-motion-library",
+      "description": "31 vetted MIT motion, After Effects, shader and three.js reference skills",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./third_party/skills/after-effects",
+        "./third_party/skills/animation-principles",
+        "./third_party/skills/beat-sync-editing",
+        "./third_party/skills/caption-animation",
+        "./third_party/skills/color-motion",
+        "./third_party/skills/countdown-video",
+        "./third_party/skills/kinetic-typography",
+        "./third_party/skills/logo-animation",
+        "./third_party/skills/lower-thirds",
+        "./third_party/skills/motion-art-direction",
+        "./third_party/skills/motion-background",
+        "./third_party/skills/particle-system",
+        "./third_party/skills/remotion-transitions",
+        "./third_party/skills/remotion-video",
+        "./third_party/skills/shader-art-coding",
+        "./third_party/skills/shader-glsl",
+        "./third_party/skills/short-form-video",
+        "./third_party/skills/shot-composition",
+        "./third_party/skills/threejs-animation",
+        "./third_party/skills/threejs-asset-pipeline",
+        "./third_party/skills/threejs-fundamentals",
+        "./third_party/skills/threejs-geometry",
+        "./third_party/skills/threejs-interaction",
+        "./third_party/skills/threejs-lighting",
+        "./third_party/skills/threejs-loaders",
+        "./third_party/skills/threejs-materials",
+        "./third_party/skills/threejs-performance",
+        "./third_party/skills/threejs-postprocessing",
+        "./third_party/skills/threejs-react-three-fiber",
+        "./third_party/skills/threejs-shaders",
+        "./third_party/skills/threejs-textures"
       ]
     }
   ]

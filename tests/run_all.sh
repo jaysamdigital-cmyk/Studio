@@ -22,6 +22,28 @@ t seo-audit bash -c "python3 '$S/seo-audit/scripts/seo_audit.py' '$S/seo-audit/f
 t ads-campaigns python3 "$S/ads-campaigns/scripts/ads.py" validate "$S/ads-campaigns/examples/plan.yaml"
 t ads-editor python3 "$S/ads-campaigns/scripts/ads.py" editor "$S/ads-campaigns/examples/plan.yaml" --outdir editor
 t social-calendar python3 "$S/social-publishing/scripts/social.py" calendar "$S/social-publishing/examples/plan.yaml" --out cal.csv --ics cal.ics
+t skill-frontmatter python3 - "$ROOT" <<'PY'
+import sys, pathlib, re
+root = pathlib.Path(sys.argv[1]); bad = []
+for f in sorted(list(root.glob("skills/*/SKILL.md")) + list(root.glob("third_party/skills/*/SKILL.md"))):
+    m = re.match(r"---\n(.*?)\n---", f.read_text(), re.S)
+    name = re.search(r"^name:\s*(\S+)", m.group(1), re.M) if m else None
+    desc = re.search(r"^description:\s*(.+)", m.group(1), re.M) if m else None
+    if not (name and desc and name.group(1) == f.parent.name): bad.append(str(f))
+missing = [d for d in list(root.glob("skills/*/")) + list(root.glob("third_party/skills/*/")) if not (d / "SKILL.md").exists()]
+print("checked", len(list(root.glob("skills/*/SKILL.md"))) + len(list(root.glob("third_party/skills/*/SKILL.md"))), "bad", bad, "missing", missing)
+sys.exit(1 if bad or missing else 0)
+PY
+python3 - <<'PY'
+import json
+w=[]; t=1.0
+for s in ["So welcome back.", "Why do most brands waste half their budget?", "It comes down to three mistakes.", "Target one customer, not everyone.", "Send traffic to a page that matches the ad.", "Judge ads after fifty conversions, not two days.", "Thanks for watching."]:
+    for x in s.split(): w.append({"text": x, "start": round(t, 2), "end": round(t + 0.3, 2)}); t += 0.37
+    t += 0.5
+json.dump({"words": w}, open("lts_words.json", "w"))
+PY
+t shorts-find bash -c "python3 '$S/longform-to-shorts/scripts/shorts.py' find lts_words.json --count 2 --min 5 --max 12 --out moments.json && python3 -c \"import json; m=json.load(open('moments.json')); assert m and not any('Thanks' in x['text'] or 'welcome' in x['text'] for x in m), m\""
+t sfx-library python3 -c "import json; d=json.load(open('$S/audio-post/sfx/library.json')); import os; assert len(d['sounds'])>=100 and all(os.path.exists(os.path.join('$S/audio-post/sfx', s['file'])) for s in d['sounds'])"
 t mcp-config python3 "$S/mcp-setup/scripts/check_mcp.py" "$S/mcp-setup/mcp.json.example"
 if have node && node -e "require('playwright')" 2>/dev/null; then
   cp "$S/business-ops/examples/"*.yaml .
@@ -37,8 +59,12 @@ kill $SRV 2>/dev/null
 
 if [[ "${1:-}" == "--full" ]]; then
   PY=$(bash "$S/blender-3d/scripts/find_blender.sh" 2>/dev/null | tail -1)
-  [[ -n "$PY" ]] && t blender-still $PY "$S/blender-3d/scripts/blender_studio.py" still --text TEST --out still.png --samples 8 || skip blender "no Blender/bpy"
-  have npx && t motion-graphics bash "$S/motion-graphics/scripts/render_promo.sh" || skip motion-graphics "no node"
+  [[ -n "$PY" ]] && t blender-still $PY "$S/blender-3d/scripts/blender_studio.py" still --out still.png --samples 4 --width 320 --height 240 || skip blender "no Blender/bpy"
+  if [[ -n "$PY" ]]; then
+    mkdir -p pbrset && python3 -c "from PIL import Image; import numpy as n; [Image.fromarray((n.random.rand(256,256,3)*255).astype('uint8')).save(f'pbrset/T_{k}.jpg') for k in ('Color','NormalGL','Roughness')]"
+    t blender-pbr $PY "$S/blender-3d/scripts/blender_studio.py" pbr --maps pbrset --out pbr.png --width 320 --height 240 --samples 4
+  fi
+  have npx && t motion-graphics bash "$S/motion-graphics/scripts/render_promo.sh" "$S/motion-graphics/template/src/promo.json" promo.mp4 --frames=0-20 || skip motion-graphics "no node"
 fi
 echo; echo "passed $PASS, failed $FAIL, skipped $SKIP  (work dir $T)"
 [[ $FAIL -eq 0 ]] || { printf '  %s\n' "${FAILED[@]}"; exit 1; }

@@ -12,6 +12,7 @@ Each skill is a folder under `skills/` with a `SKILL.md` (what it does and when 
 /plugin install studio-web --marketplace jaysamdigital-cmyk/studio
 /plugin install studio-marketing --marketplace jaysamdigital-cmyk/studio
 /plugin install studio-business --marketplace jaysamdigital-cmyk/studio
+/plugin install studio-motion-library --marketplace jaysamdigital-cmyk/studio
 ```
 On older Claude Code: `/plugin marketplace add jaysamdigital-cmyk/studio` first, then `/plugin install studio-creative@studio`.
 
@@ -31,6 +32,7 @@ bash tests/run_all.sh                   # smoke-test every skill (add --full for
 | [PROGRESS.md](PROGRESS.md) | Session log and tracker: what was done, what's next |
 | [BACKLOG.md](BACKLOG.md) | Research backlog, prioritised |
 | [CLAUDE.md](CLAUDE.md) | Agency rules Claude follows in every session |
+| [third_party/README.md](third_party/README.md) | 31 vetted MIT motion, After Effects, shader and three.js skills |
 | [docs/ecosystem.md](docs/ecosystem.md) | External repos, MCP servers and tools with licence/security evaluation |
 | `.claude-plugin/marketplace.json` | Plugin grouping |
 

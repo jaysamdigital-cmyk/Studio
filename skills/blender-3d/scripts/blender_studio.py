@@ -154,6 +154,25 @@ def cmd_logo(args):
     common_render(scene, args, frames)
 
 
+def cmd_pbr(args):
+    """Preview a downloaded PBR texture set (ambientCG / Poly Haven folder) on a sphere, or apply it to a model."""
+    scene = C.reset_scene()
+    C.world_color(args.bg, 0.6)
+    C.floor(args.floor, shadow_catcher=args.transparent)
+    mat = C.pbr_material(os.path.basename(os.path.normpath(args.maps)), args.maps, args.scale, args.displacement)
+    if args.model:
+        objs = C.import_model(args.model); C.normalize_objects(objs, 2.0)
+        targets = [o for o in objs if o.type == "MESH"]
+    else:
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=64, radius=0.9, location=(0, 0, 0.9))
+        bpy.ops.object.shade_smooth(); targets = [bpy.context.active_object]
+    for o in targets:
+        o.data.materials.clear(); o.data.materials.append(mat)
+    C.three_point_lights(args.light, key_color="#fff4e6", rim_color=args.accent)
+    C.add_camera((3.2, -5.2, 2.4), (0, 0, 0.9), lens=args.lens)
+    common_render(scene, args, 1)
+
+
 def cmd_convert(args):
     C.reset_scene()
     objs = C.import_model(args.model)
@@ -201,6 +220,8 @@ def main():
     s.set_defaults(fn=cmd_logo)
     s = sub.add_parser("turntable"); render_opts(s, "turntable.mp4"); s.add_argument("--model"); s.set_defaults(fn=cmd_turntable)
     s = sub.add_parser("still"); render_opts(s, "still.png"); s.add_argument("--model"); s.set_defaults(fn=cmd_still)
+    s = sub.add_parser("pbr"); render_opts(s, "pbr.png"); s.add_argument("--maps", required=True, help="folder with Color/NormalGL/Roughness/... maps")
+    s.add_argument("--model"); s.add_argument("--scale", type=float, default=1.0); s.add_argument("--displacement", type=float, default=0.02); s.set_defaults(fn=cmd_pbr)
     s = sub.add_parser("convert"); s.add_argument("--model", required=True); s.add_argument("--out", default="model.glb")
     s.add_argument("--decimate", type=float, default=1.0); s.add_argument("--draco", action="store_true"); s.set_defaults(fn=cmd_convert)
     s = sub.add_parser("info"); s.set_defaults(fn=cmd_info)

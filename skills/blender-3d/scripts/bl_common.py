@@ -2,6 +2,7 @@
 import math
 import sys
 
+import os
 import bpy
 
 
@@ -200,3 +201,70 @@ def render(scene, animation=False):
         bpy.ops.render.render(animation=True)
     else:
         bpy.ops.render.render(write_still=True)
+
+
+PBR_KEYS = [  # (role, filename keywords in priority order); ambientCG, Poly Haven and most CC0 libraries match
+    ("color", ["basecolor", "base_color", "albedo", "diffuse", "_color", "_col", "diff"]),
+    ("normal_gl", ["normalgl", "normal_gl", "nor_gl"]),
+    ("normal_dx", ["normaldx", "normal_dx", "nor_dx", "normal", "_nrm"]),
+    ("roughness", ["roughness", "rough", "_rgh"]),
+    ("metal", ["metalness", "metallic", "metal"]),
+    ("height", ["displacement", "height", "disp"]),
+]
+
+
+def find_pbr_maps(folder):
+    """Return {role: path} for image maps in a texture folder (zip already extracted)."""
+    import os
+    files = [f for f in sorted(os.listdir(folder)) if f.lower().endswith((".png", ".jpg", ".jpeg", ".exr", ".tif", ".tiff"))]
+    found = {}
+    for role, keys in PBR_KEYS:
+        for k in keys:
+            hit = next((f for f in files if k in f.lower().replace("-", "_") and f not in found.values()), None)
+            if hit:
+                found[role] = os.path.join(folder, hit); break
+    if "normal_gl" in found:
+        found.pop("normal_dx", None)
+    return found
+
+
+def pbr_material(name, folder, scale=1.0, displacement=0.02):
+    """Principled BSDF wired to colour/normal/roughness/metal/height maps. Non-colour data for everything but colour."""
+    maps = find_pbr_maps(folder)
+    if "color" not in maps:
+        raise SystemExit(f"no colour map found in {folder}")
+    mat = bpy.data.materials.new(name); mat.use_nodes = True
+    nt = mat.node_tree; N, L = nt.nodes, nt.links
+    bsdf = N.get("Principled BSDF"); out = N.get("Material Output")
+    tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale, scale)
+    L.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    def tex(path, noncolor=True):
+        n = N.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(path, check_existing=True)
+        if noncolor:
+            n.image.colorspace_settings.name = "Non-Color"
+        L.new(mp.outputs["Vector"], n.inputs["Vector"]); return n
+
+    L.new(tex(maps["color"], False).outputs["Color"], bsdf.inputs["Base Color"])
+    if "roughness" in maps:
+        L.new(tex(maps["roughness"]).outputs["Color"], bsdf.inputs["Roughness"])
+    if "metal" in maps:
+        L.new(tex(maps["metal"]).outputs["Color"], bsdf.inputs["Metallic"])
+    nkey = "normal_gl" if "normal_gl" in maps else "normal_dx" if "normal_dx" in maps else None
+    if nkey:
+        t = tex(maps[nkey]); nm = N.new("ShaderNodeNormalMap"); src = t.outputs["Color"]
+        if nkey == "normal_dx":   # DirectX normals: flip green for Blender (OpenGL convention)
+            sep = N.new("ShaderNodeSeparateColor"); comb = N.new("ShaderNodeCombineColor"); inv = N.new("ShaderNodeMath")
+            inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+            L.new(src, sep.inputs["Color"]); L.new(sep.outputs[1], inv.inputs[1])
+            L.new(sep.outputs[0], comb.inputs[0]); L.new(inv.outputs[0], comb.inputs[1]); L.new(sep.outputs[2], comb.inputs[2])
+            src = comb.outputs["Color"]
+        L.new(src, nm.inputs["Color"]); L.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    if "height" in maps and displacement > 0:
+        d = N.new("ShaderNodeDisplacement"); d.inputs["Scale"].default_value = displacement
+        L.new(tex(maps["height"]).outputs["Color"], d.inputs["Height"]); L.new(d.outputs["Displacement"], out.inputs["Displacement"])
+        if hasattr(mat, "displacement_method"):
+            mat.displacement_method = "BOTH"
+    print("PBR maps:", {k: os.path.basename(v) for k, v in maps.items()})
+    return mat

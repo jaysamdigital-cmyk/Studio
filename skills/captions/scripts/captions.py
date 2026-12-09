@@ -97,10 +97,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev = []
     groups = group(words, max_words, max_chars={"pop": 24, "karaoke": 42, "clean": 34, "word": 99}[a.style])
     for gi, g in enumerate(groups):
-        start = max(g[0]["start"] - 0.05, 0.1 if gi == 0 else 0)
+        gstart = lambda k: max(groups[k][0]["start"] - 0.05, 0.1 if k == 0 else 0)
+        start = gstart(gi)
         end = g[-1]["end"] + 0.12
         if gi + 1 < len(groups):
-            end = min(end, groups[gi + 1][0]["start"] - 0.05 + 0.05)  # never overlap next group
+            end = min(end, gstart(gi + 1))  # never overlap the next group (it starts 0.05 s early)
         if a.style == "karaoke":
             parts, t = [], start
             for w in g:

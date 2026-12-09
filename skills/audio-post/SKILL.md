@@ -43,3 +43,8 @@ Always measure the **encoded** deliverable: AAC/MP3 add ~0.5-1 dB of peak. `mast
 - Voice cloning/TTS: ElevenLabs (paid API) or local Piper TTS (MIT; models on Hugging Face). Get written consent before cloning anyone's voice.
 - Music generation (Suno, Udio, Stable Audio): check each service's commercial licence per plan before using in client work.
 - Stem separation: Demucs (MIT, `pip install demucs`, downloads models).
+
+## Bundled CC0 sound effects (`sfx/`)
+109 CC0 sounds (Kenney + Freesound) in 12 categories: whoosh, pop, click, ding, impact, riser, transition, glitch, tick, typing, ui-blip, ambience. `sfx/kit/` holds the default pick per category; `sfx/library.json` lists every file with author and source; `sfx/CREDITS.md` is ready to paste into a client's CREDITS.md.
+Cue by category instead of path: `[{"t": 0.5, "sfx": "whoosh"}, {"t": 1.5, "sfx": "pop", "gain_db": -4}]` → `$A sfx cues.json out.wav`. Previews are compressed OGG: for hero work download the original from the source page.
+
