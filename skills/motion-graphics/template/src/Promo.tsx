@@ -94,7 +94,7 @@ const SceneView: React.FC<{s: Scene; p: PromoProps; len: number}> = ({s, p, len}
               const sp = spring({frame: f - t0, fps, config: {damping: 200}, durationInFrames: Math.round(0.5 * fps)});
               return (
                 <div key={i} style={{display: 'flex', alignItems: 'center', gap: unit * 0.035, marginBottom: unit * 0.035,
-                  opacity: sp, transform: `translateX(${(1 - sp) * unit * 0.04}px)`}}>
+                  opacity: sp, translate: `${(1 - sp) * unit * 0.04}px 0px`}}>
                   <div style={{width: unit * 0.035, height: unit * 0.035, borderRadius: '50%', background: c.accent, flex: 'none'}} />
                   <div style={{fontSize: unit * (portrait ? 0.11 : 0.085), fontWeight: 800, color: c.bg, letterSpacing: '-0.02em'}}>{it}</div>
                 </div>
@@ -110,7 +110,7 @@ const SceneView: React.FC<{s: Scene; p: PromoProps; len: number}> = ({s, p, len}
     return (
       <AbsoluteFill style={{background: c.bg}}>
         <div style={box}>
-          <div style={{fontSize: unit * (portrait ? 0.5 : 0.42), fontWeight: 900, color: c.accent, lineHeight: 0.9, letterSpacing: '-0.05em',
+          <div style={{fontSize: Math.min(unit * (portrait ? 0.5 : 0.42), (width * (portrait ? 0.72 : 0.6)) / (0.62 * `${s.prefix ?? ''}${s.value}${s.suffix ?? ''}`.length)), fontWeight: 900, color: c.accent, lineHeight: 0.9, letterSpacing: '-0.05em',
             fontVariantNumeric: 'tabular-nums'}}>{s.prefix ?? ''}{Math.round(n)}{s.suffix ?? ''}</div>
           <div style={{marginTop: unit * 0.04}}><BlurWords text={s.label} start={0.6 * fps} color={c.ink} size={unit * (portrait ? 0.09 : 0.075)} weight={700} /></div>
         </div>
@@ -120,7 +120,7 @@ const SceneView: React.FC<{s: Scene; p: PromoProps; len: number}> = ({s, p, len}
   const sc = spring({frame: f, fps, config: {damping: 14, stiffness: 120, mass: 0.8}});
   return (
     <AbsoluteFill style={{background: c.accent, justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{textAlign: 'center', padding: pad, transform: `scale(${0.85 + 0.15 * sc})`}}>
+      <div style={{textAlign: 'center', padding: pad, scale: String(0.85 + 0.15 * sc)}}>
         {p.brand.logo && <Img src={staticFile(p.brand.logo)} style={{height: unit * 0.14, marginBottom: unit * 0.05}} />}
         <div style={{fontSize: unit * 0.13, fontWeight: 900, color: c.bg, letterSpacing: '-0.03em', lineHeight: 1}}>{s.text}</div>
         {s.sub && <div style={{marginTop: unit * 0.05, fontSize: unit * 0.055, fontWeight: 600, color: c.ink,

@@ -50,7 +50,7 @@ Last reviewed: 2026-12-09. Versions are those checked on that date.
 |---|---|---|
 | AgriciDaniel/claude-ads, claude-seo, claude-video | 🔍 | Useful checklists; read fully before installing (prompt-injection review). Our `ads-campaigns`, `seo-audit` cover the core. |
 | thatrebeccarae/claude-marketing | 🔍 | Copywriting frameworks. |
-| remotion-dev skills (`npx remotion skills add`) | ✅ | Official Remotion agent skills. |
+| remotion-dev/skills (`npx remotion skills add`) | ✅ install from source | Official Remotion agent skills (commit 95b307d reviewed). No licence file: don't vendor. Best-practice rules applied to the motion-graphics template. |
 
 ## Network notes (cloud sandbox)
 Reachable: PyPI, npm, GitHub raw/clone. Blocked: Hugging Face, blender.org downloads, OpenAI model CDN, docs.postiz.com, developers.cloudflare.com. Work needing these runs on a local machine.

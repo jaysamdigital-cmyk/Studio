@@ -49,3 +49,8 @@ Remotion is free for individuals and companies with **up to 3 employees**; large
 - After every render: build a contact sheet, score layout / timing / readability / polish out of 10, fix anything under 8 (see `motion-craft` review).
 - Rendered media never goes into git; deliver files directly (see repo CLAUDE.md).
 - Transparent overlays for editors: `--codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png`.
+
+## Official Remotion agent skills
+Remotion publishes its own agent skills (remotion-dev/skills: best practices, captions, render, maps, multimedia, interactivity, SaaS, upgrade). The repo has no licence file, so they are not copied here. Inside a Remotion project, install them from the source when needed: `npx remotion skills add` (ask first, per CLAUDE.md). Rules adopted from them into this template: drive all motion with `useCurrentFrame()` + `interpolate()`/`spring()` (no CSS transitions), seconds × `fps` from `useVideoConfig()`, `translate`/`scale` style props instead of `transform` strings (editable in Studio), assets via `staticFile()`, and only render on an explicit request (otherwise preview in `npx remotion studio`).
+Template fix from review: stat numbers are sized to the frame width so they stay inside the 9:16 right-edge safe zone.
+

@@ -31,6 +31,8 @@
 - New: studio-router, longform-to-shorts, blender-3d `pbr` + `fetch_ambientcg.py` + camera/lighting reference.
 - Testing caught a 50 ms caption-group overlap in captions (fixed) and filler/sign-off clips in shorts ranking (fixed).
 
+- Uploaded Motion-Studio-main.zip: identical to the GitHub version (nothing new). Reviewed official Remotion skills; applied their markup rules to the promo template and fixed stat text crossing the 9:16 safe zone.
+
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).
 2. Top of BACKLOG.md: n8n workflow pack, email marketing (MJML), TTS voiceover, background removal, PageSpeed per lead.
