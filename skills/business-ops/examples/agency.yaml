@@ -1,0 +1,11 @@
+name: Example Studio
+legal_name: Example Studio Ltd
+address: "1 Example Street\nLondon EC1A 1AA\nUnited Kingdom"
+email: hello@example.studio
+phone: "+44 20 0000 0000"
+company_no: "00000000"
+vat_no: GB000000000
+accent: "#1f3a5f"
+invoice_prefix: "ES-"
+payment_days: 14
+bank: {Account name: Example Studio Ltd, Sort code: 00-00-00, Account: "00000000", IBAN: GB00EXMP00000000000000}

@@ -1,0 +1,10 @@
+client: {name: Northfield Coffee Ltd, contact: Sam Lee, address: "4 Mill Lane\nLeeds LS1 1AA", vat: GB111111111}
+project: January social ad pack
+po: PO-2291
+currency: GBP
+vat_rate: 20
+items:
+  - {desc: Motion ad set, detail: "3 x 15s promos in 9:16, 1:1, 16:9 with captions", qty: 1, rate: 1450}
+  - {desc: 3D product turntable, detail: "Cycles render, 1080x1080, 6s loop", qty: 2, rate: 325}
+  - {desc: Additional revisions, qty: 1.5, unit: hrs, rate: 75}
+notes: Thank you for the work. Source files are delivered via the shared drive link.

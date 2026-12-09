@@ -1,0 +1,9 @@
+client: {name: Northfield Coffee Ltd, contact: Sam Lee}
+project: Website rebuild + local SEO
+currency: GBP
+vat_rate: 20
+discount: 150
+items:
+  - {desc: Astro website (6 pages), detail: "Design from brand kit, Cloudflare Pages hosting, contact form with spam protection", qty: 1, rate: 2400}
+  - {desc: Local SEO setup, detail: "Technical audit, schema, Google Business Profile optimisation", qty: 1, rate: 650}
+  - {desc: Monthly care plan, detail: "Updates, uptime and QA checks", qty: 3, unit: months, rate: 95}

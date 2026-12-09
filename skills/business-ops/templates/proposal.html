@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Proposal: {{ d.title }}</title>{% include "_style.html" %}</head><body>
+<div class="head"><div>{% if a.logo %}<img src="{{ a.logo }}" alt="{{ a.name }}">{% else %}<strong style="font-size:15pt">{{ a.name }}</strong>{% endif %}</div>
+<div class="small muted" style="text-align:right">Proposal for <strong>{{ d.client.name }}</strong><br>{{ d.date }}{% if d.valid_days %} · valid {{ d.valid_days }} days{% endif %}</div></div>
+<h1>{{ d.title }}</h1><p class="muted">{{ d.subtitle }}</p>
+<h2>Where you are</h2><p>{{ d.situation }}</p>
+<h2>What success looks like</h2><ul>{% for g in d.goals %}<li>{{ g }}</li>{% endfor %}</ul>
+<h2>Our approach</h2>{% for ph in d.approach %}<div class="box"><strong>{{ loop.index }}. {{ ph.name }}</strong>{% if ph.weeks %} <span class="muted small">· {{ ph.weeks }}</span>{% endif %}<br>{{ ph.detail }}</div>{% endfor %}
+<h2>Investment</h2>
+{% for o in d.options %}<div class="opt{% if o.recommended %} rec{% endif %}"><strong style="font-size:12pt">{{ o.name }}</strong> {% if o.recommended %}<span class="tag">Recommended</span>{% endif %}
+<div class="muted small">{{ o.summary }}</div>
+<table><tbody>{% for l in o.lines %}<tr><td>{{ l.desc }}</td><td class="r">{{ l.amount_f }}</td></tr>{% endfor %}
+<tr><td><strong>Total{% if o.t.vat_rate|float > 0 %} ex VAT{% endif %}</strong></td><td class="r"><strong>{{ o.t.subtotal }}</strong></td></tr></tbody></table></div>{% endfor %}
+{% if d.proof %}<h2>Recent work</h2><ul>{% for p in d.proof %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+<h2>Next steps</h2><ol>{% for s in d.next_steps %}<li>{{ s }}</li>{% endfor %}</ol>
+<footer>{{ a.legal_name or a.name }} · {{ a.email }}{% if a.company_no %} · Company no. {{ a.company_no }}{% endif %}. Full terms in the statement of work issued on acceptance.</footer>
+</body></html>

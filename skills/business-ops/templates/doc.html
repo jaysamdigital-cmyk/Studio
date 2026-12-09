@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>{{ d.title }} {{ d.number }}</title>{% include "_style.html" %}</head><body>
+<div class="head">
+  <div>{% if a.logo %}<img src="{{ a.logo }}" alt="{{ a.name }}">{% else %}<strong style="font-size:15pt">{{ a.name }}</strong>{% endif %}
+    <div class="small muted">{{ a.address|replace("\n", ", ") }}<br>{{ a.email }}{% if a.phone %} · {{ a.phone }}{% endif %}</div></div>
+  <div style="text-align:right"><h1>{{ d.title }}</h1><div><strong>{{ d.number }}</strong></div>
+    <div class="small">Date: {{ d.date }}{% if d.due %}<br><strong>Due: {{ d.due }}</strong>{% endif %}{% if d.valid_until and not d.due %}<br>Valid until: {{ d.valid_until }}{% endif %}</div></div>
+</div>
+<div class="cols">
+  <div><div class="small muted">{{ "Bill to" if d.due else "Prepared for" }}</div><strong>{{ d.client.name }}</strong><br>
+    {% if d.client.contact %}{{ d.client.contact }}<br>{% endif %}<span class="small">{{ (d.client.address or "")|replace("\n", "<br>")|safe }}</span>
+    {% if d.client.vat %}<div class="small">VAT: {{ d.client.vat }}</div>{% endif %}</div>
+  <div>{% if d.project %}<div class="small muted">Project</div><strong>{{ d.project }}</strong>{% endif %}{% if d.po %}<div class="small">PO: {{ d.po }}</div>{% endif %}</div>
+</div>
+<table><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>
+{% for l in d.lines %}<tr><td><strong>{{ l.desc }}</strong>{% if l.detail %}<div class="small muted">{{ l.detail }}</div>{% endif %}</td>
+<td class="r">{{ l.qty }}{% if l.unit %} {{ l.unit }}{% endif %}</td><td class="r">{{ l.rate_f }}</td><td class="r">{{ l.amount_f }}</td></tr>{% endfor %}
+</tbody></table>
+<table class="tot" style="width:45%; margin-left:auto">
+<tr><td>Subtotal</td><td class="r">{{ d.t.subtotal }}</td></tr>
+{% if d.t.discount %}<tr><td>Discount</td><td class="r">−{{ d.t.discount }}</td></tr>{% endif %}
+{% if d.t.vat_rate|float > 0 %}<tr><td>VAT {{ d.t.vat_rate }}%</td><td class="r">{{ d.t.vat }}</td></tr>{% endif %}
+<tr class="grand"><td>Total {{ d.t.currency }}</td><td class="r">{{ d.t.total }}</td></tr></table>
+{% if d.due and a.bank %}<div class="box"><strong>Payment</strong> within {{ d.payment_days or a.payment_days or 14 }} days by bank transfer, quoting <strong>{{ d.number }}</strong>.<br>
+<span class="small">{% for k, v in a.bank.items() %}{{ k }}: {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</span></div>{% endif %}
+{% if d.notes %}<div class="small">{{ d.notes }}</div>{% endif %}
+{% if not d.due %}<div class="box small"><strong>Includes</strong> {{ d.includes or "the items above" }}. <strong>Revisions:</strong> {{ d.revisions or "2 rounds per deliverable" }}. <strong>Deposit:</strong> {{ d.deposit or "50% to book, balance on delivery" }}. Third-party costs (stock, fonts, ad spend, hosting) are billed at cost unless listed.</div>
+<div class="sign"><div>Accepted for {{ d.client.name }} (name, signature, date)</div><div>{{ a.name }}</div></div>{% endif %}
+<footer>{{ a.legal_name or a.name }}{% if a.company_no %} · Company no. {{ a.company_no }}{% endif %}{% if a.vat_no %} · VAT {{ a.vat_no }}{% endif %}{% if a.terms_url %} · Terms: {{ a.terms_url }}{% endif %}{% if d.due %}<br>{{ a.late_payment or "Late payments may incur statutory interest and compensation." }}{% endif %}</footer>
+</body></html>

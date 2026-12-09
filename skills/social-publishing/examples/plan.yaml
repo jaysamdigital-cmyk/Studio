@@ -1,0 +1,13 @@
+start: 2027-01-04
+weeks: 2
+tz: Europe/London
+pillars:
+  - {name: Behind the roast, hashtags: ["#specialtycoffee", "#coffeeroaster"]}
+  - {name: Brew tips, hashtags: ["#brewguide", "#pourover"]}
+  - {name: Customer stories, hashtags: ["#coffeelovers"]}
+  - {name: Offer, hashtags: ["#coffeesubscription"]}
+formats: [carousel, reel, single image]
+slots:
+  - {day: tue, time: "12:30", platforms: [instagram, linkedin]}
+  - {day: thu, time: "18:00", platforms: [instagram, tiktok], format: reel}
+  - {day: sat, time: "09:30", platforms: [instagram, facebook]}

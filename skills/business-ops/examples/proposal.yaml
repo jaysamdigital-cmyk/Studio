@@ -1,0 +1,17 @@
+client: {name: Northfield Coffee Ltd}
+title: Turning local coffee lovers into subscribers
+subtitle: A 90-day plan for website, content and paid social
+valid_days: 30
+currency: GBP
+vat_rate: 20
+situation: Northfield has a loyal café audience but the website is slow on mobile, has no tracking, and subscriptions are only sold in person.
+goals: ["150 new coffee subscriptions in 90 days", "Measured cost per subscriber under £25", "A site that loads in under 2s on mobile"]
+approach:
+  - {name: Foundation, weeks: "weeks 1-3", detail: "Rebuild the site on Cloudflare Pages, add GA4 + Meta pixel + conversion tracking, brand kit and templates."}
+  - {name: Content engine, weeks: "weeks 3-12", detail: "12 short videos and 24 social posts per month from one shoot day, scheduled through Postiz."}
+  - {name: Paid social, weeks: "weeks 5-12", detail: "Meta and Google campaigns with weekly reporting; budget shifted to what converts."}
+options:
+  - {name: Essentials, summary: Website + tracking only, items: [{desc: Website rebuild, rate: 2400}, {desc: Tracking setup, rate: 450}]}
+  - {name: Growth, recommended: true, summary: Everything in Essentials plus 3 months of content and ads management, items: [{desc: Website rebuild + tracking, rate: 2850}, {desc: Content engine (3 months), rate: 3600}, {desc: Ads management (3 months, ad spend extra), rate: 1800}]}
+proof: ["Café chain: 2.1x online orders in 60 days", "Bakery: cost per lead down 38%"]
+next_steps: ["Reply to choose an option", "We send the statement of work and 50% deposit invoice", "Kick-off call within 5 working days"]

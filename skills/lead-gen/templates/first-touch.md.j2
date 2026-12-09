@@ -1,0 +1,19 @@
+To: {{ lead.contact_email or "(find the right contact: owner / marketing lead)" }}
+Subject: Quick idea for {{ lead.domain }}
+
+Hi {{ "{{first name}}" }},
+
+[ONE personal line: something specific you noticed about their business, not their website.]
+
+I had a quick look at {{ lead.domain }} and spotted {{ findings|length }} things that are probably costing you enquiries:
+{% for f in findings %}
+- {{ f }}{% endfor %}
+
+These are usually quick fixes. I put together a short audit with screenshots. Want me to send it over?
+
+{{ sender.name }}
+{{ sender.title }}, {{ sender.agency }}
+{{ sender.website }}
+
+{{ sender.address }}
+If you'd rather not hear from me again, just reply "no thanks" and I won't contact you again.
