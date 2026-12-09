@@ -1,0 +1,57 @@
+---
+import site from '../site.json';
+import '../styles/brand.css';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
+const {title, description = site.description, image = site.ogImage, noindex = false} = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const a = site.contact.address;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': site.type, name: site.name, url: site.url, description: site.description,
+  email: site.contact.email, telephone: site.contact.phone, image: ogImage,
+  address: {'@type': 'PostalAddress', streetAddress: a.street, addressLocality: a.city, postalCode: a.postcode, addressCountry: a.country},
+  sameAs: Object.values(site.social).filter(Boolean),
+};
+const faqLd = site.faq?.length ? {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.map((f) => ({
+  '@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}}))} : null;
+---
+<!doctype html>
+<html lang={site.locale.split('_')[0]}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content={site.locale} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+  {site.analytics.plausibleDomain && <script defer data-domain={site.analytics.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
+  {site.turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a href="/" class="logo">{site.name}</a>
+    <nav aria-label="Main"><a href="/#features">Why us</a><a href="/#faq">FAQ</a><a class="btn btn-sm" href="/#contact">Contact</a></nav>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer wrap">
+    <p>© {new Date().getFullYear()} {site.name} · {a.city}</p>
+    <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+  </footer>
+</body>
+</html>

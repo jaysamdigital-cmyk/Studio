@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../site.json';
+const h = site.hero;
+---
+<Base>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">{h.eyebrow}</p>
+      <h1>{h.headline}</h1>
+      <p class="lede">{h.sub}</p>
+      <a class="btn" href={h.cta.href}>{h.cta.label}</a>
+    </div>
+    <img class="hero-img" src={h.image} alt="" width="1200" height="900" fetchpriority="high" />
+  </section>
+
+  <section id="features" class="wrap features" aria-labelledby="features-h">
+    <h2 id="features-h">Why {site.name}</h2>
+    <ul class="grid3">
+      {site.features.map((f) => <li><h3>{f.title}</h3><p>{f.text}</p></li>)}
+    </ul>
+  </section>
+
+  {site.testimonials.length > 0 && (
+    <section class="band"><div class="wrap">
+      {site.testimonials.map((t) => <figure><blockquote>“{t.quote}”</blockquote><figcaption><b>{t.author}</b> · {t.role}</figcaption></figure>)}
+    </div></section>
+  )}
+
+  <section id="faq" class="wrap faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    {site.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+
+  <section id="contact" class="wrap contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <form method="post" action="/api/contact" class="form">
+      <label>Name <input name="name" required autocomplete="name" /></label>
+      <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+      <label>Message <textarea name="message" rows="5" required></textarea></label>
+      <input class="hp" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>}
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </section>
+</Base>

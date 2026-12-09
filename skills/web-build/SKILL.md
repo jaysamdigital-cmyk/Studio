@@ -1,0 +1,43 @@
+---
+name: web-build
+description: Build fast, accessible, SEO-ready marketing websites and landing pages for clients with Astro (static HTML, tiny JS), driven by a content file and the client's brand kit, with a working contact form (Cloudflare Pages Function), JSON-LD schema, Open Graph, sitemap, robots and security headers. Use for brochure sites, landing pages, campaign microsites and portfolio sites.
+---
+
+# Web build
+
+```bash
+skills/web-build/scripts/new_site.sh clients/acme/site clients/acme/brand.json
+cd clients/acme/site && npm install && npm run dev        # http://localhost:4321
+# edit src/site.json (all copy, contact details, FAQ, schema type), replace images in public/
+npm run build                                               # static output in dist/
+node ../../../skills/web-qa/scripts/qa.mjs dist             # QA gate (a11y, links, layout, perf)
+python3 ../../../skills/seo-audit/scripts/seo_audit.py dist --site-url https://acme.com
+skills/cloudflare-deploy/scripts/deploy_pages.sh clients/acme/site acme-site --branch preview
+```
+
+## What the starter includes (tested: builds, QA 0 serious issues, SEO 99/100, form validated locally)
+- `src/site.json`: one content file (name, URL, tagline, hero, features, testimonials, FAQ, contact, analytics IDs, Turnstile key).
+- `src/layouts/Base.astro`: title template, description, canonical, OG/Twitter tags, `LocalBusiness`/`Organization` + `FAQPage` JSON-LD, favicons, skip link, optional Plausible analytics.
+- `src/pages/index.astro`: hero, features, testimonial band, FAQ (`<details>`), contact form with honeypot and optional Turnstile; `404.astro`, `thanks.astro` (noindex, excluded from sitemap).
+- `src/styles/brand.css` (from `brand-kit export`) + `global.css` (fluid type, responsive grid, focus states, reduced motion). Buttons use `accent_strong` and eyebrows `accent_text`, so WCAG AA holds for any brand.
+- `functions/api/contact.ts`: validation, honeypot, Turnstile check, D1 insert and webhook forward.
+- `public/_headers` (security + immutable asset caching), `robots.txt`, `@astrojs/sitemap`.
+
+## Design quality
+Follow Anthropic's `frontend-design` skill principles (install from `anthropics/skills`): give each client a distinctive direction from their subject matter; avoid templated defaults (purple gradients, generic hero stats, glass cards). The starter is a neutral skeleton: restyle per client.
+
+## Adding pages
+Create `src/pages/<slug>.astro` using `<Base title="..." description="...">`. One `<h1>` per page, descriptive title (≤60 chars) and description (70-155 chars), images with `alt`, `width`, `height`. Blogs: Astro content collections (`src/content/blog/*.md`) + `Article` JSON-LD.
+
+## Interactive / 3D
+- 3D product viewer: `<model-viewer>` web component (Apache-2.0) with a GLB from `blender-3d convert --draco`.
+- WebGL scenes/animation: Three.js / React Three Fiber (see Motion-Studio `threejs-*` skills).
+- Scroll animation: CSS scroll-driven animations first; GSAP (free incl. plugins since 2025) when needed. Respect `prefers-reduced-motion`.
+
+## Full-stack apps
+For client portals, dashboards or SaaS-like builds, use Astro/Next.js/SvelteKit with Cloudflare Workers + D1/R2, or Supabase (Postgres + auth). Scope these as separate projects with their own repo, tests and security review.
+
+## Rules
+- Run `web-qa` and `seo-audit` before every client handoff; fix all critical/serious issues.
+- Never put API keys in `site.json` or client-side code (site keys for Turnstile/analytics are public by design).
+- Compress images (`social-graphics img.py web`), keep hero images ≤ 250 KB, and set `fetchpriority="high"` on the LCP image only.

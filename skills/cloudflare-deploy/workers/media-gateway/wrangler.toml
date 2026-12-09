@@ -1,0 +1,13 @@
+# Media gateway: serves client media from an R2 bucket with long-lived caching and range support,
+# and accepts authenticated uploads. Deploy: npx wrangler deploy   (needs CLOUDFLARE_API_TOKEN)
+name = "media-gateway"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "agency-media"
+
+[vars]
+CACHE_SECONDS = "31536000"
+# UPLOAD_TOKEN is a secret: npx wrangler secret put UPLOAD_TOKEN

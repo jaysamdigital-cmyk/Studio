@@ -1,0 +1,25 @@
+{
+  "url": "https://northfield.coffee",
+  "name": "Northfield Coffee",
+  "tagline": "Fresh roasts, delivered in 48 hours",
+  "description": "Single-origin coffee roasted in Bristol and delivered within 48 hours. Subscriptions from £9 a bag.",
+  "locale": "en_GB",
+  "type": "LocalBusiness",
+  "contact": {"email": "hello@northfield.coffee", "phone": "+44 117 000 0000",
+              "address": {"street": "1 Example Yard", "city": "Bristol", "postcode": "BS1 0AA", "country": "GB"}},
+  "social": {"instagram": "https://instagram.com/northfield", "linkedin": ""},
+  "ogImage": "/og.png",
+  "hero": {"eyebrow": "Roasted this week", "headline": "Coffee that tastes like it was roasted yesterday.", "sub": "Because it was. Single-origin beans from our Bristol roastery, at your door within 48 hours.", "cta": {"label": "Start a subscription", "href": "#contact"}, "image": "/hero.jpg"},
+  "features": [
+    {"title": "Single origin", "text": "Traceable farms, paid above Fairtrade minimums."},
+    {"title": "Small batch", "text": "Roasted in 12 kg batches every Monday and Thursday."},
+    {"title": "48-hour delivery", "text": "Roaster to door in two days, not four months on a shelf."}
+  ],
+  "testimonials": [{"quote": "Every bag tastes like it was roasted yesterday, because it was.", "author": "Priya S.", "role": "Subscriber since 2025"}],
+  "faq": [
+    {"q": "Can I pause my subscription?", "a": "Yes, pause or cancel any time from your account."},
+    {"q": "Do you deliver outside the UK?", "a": "Not yet. We ship to all UK postcodes."}
+  ],
+  "analytics": {"plausibleDomain": "", "ga4": ""},
+  "turnstileSiteKey": ""
+}

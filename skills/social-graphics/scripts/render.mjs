@@ -42,6 +42,7 @@ const c = brand.colors || {};
 const vars = {
   '--bg': c.bg || '#F6F3EE', '--ink': c.ink || '#141414', '--accent': c.accent || '#E4572E', '--alt': c.alt || '#2E4057',
   '--text': c.text || c.ink || '#141414', '--on-accent': c.on_accent || '#FFFFFF',
+  '--accent-strong': c.accent_strong || c.accent || '#E4572E', '--accent-text': c.accent_text || c.accent || '#E4572E',
   '--font-display': `'${(brand.fonts || {}).display || 'Inter'}', 'Inter', system-ui, sans-serif`,
   '--font-body': `'${(brand.fonts || {}).body || 'Inter'}', 'Inter', system-ui, sans-serif`,
   '--radius': `${brand.radius ?? 12}px`,

@@ -18,7 +18,7 @@ $BK guide clients/acme/brand.json --outdir clients/acme/brand    # brand-guide.h
 ```
 
 ## Roles
-`bg` (canvas), `ink` (darkest), `text` (body text; guaranteed ≥4.5:1 on bg), `accent` (CTAs, highlights), `alt` (secondary surfaces), `on_accent` (text on accent buttons, auto black/white). Scales 50-900 are generated for `accent` and `alt`.
+`bg` (canvas), `ink` (darkest), `text` (body text; guaranteed ≥4.5:1 on bg), `accent` (CTAs, highlights), `alt` (secondary surfaces), `on_accent` (text on accent buttons, auto black/white), `accent_strong` (button fill that passes AA with `on_accent`), `accent_text` (accent usable as text on `bg`). Scales 50-900 are generated for `accent` and `alt`.
 
 ## Rules
 - Always confirm extracted colours with the client's official guidelines; extraction is a starting point (anti-aliasing and photos skew results).

@@ -104,6 +104,20 @@ def c_init(a):
             roles[k] = getattr(a, k).upper()
     roles["text"] = roles["ink"] if contrast(roles["ink"], roles["bg"]) >= 4.5 else "#000000"
     roles["on_accent"] = "#FFFFFF" if contrast("#FFFFFF", roles["accent"]) >= contrast("#111111", roles["accent"]) else "#111111"
+    # accent_strong: the accent, darkened/lightened just enough that on_accent text passes WCAG AA (4.5:1) on buttons
+    strong, t = roles["accent"], 0.0
+    toward = "#000000" if roles["on_accent"] == "#FFFFFF" else "#FFFFFF"
+    while contrast(roles["on_accent"], strong) < 4.5 and t < 0.9:
+        t += 0.02
+        strong = mix(roles["accent"], toward, t)
+    roles["accent_strong"] = strong
+    # accent_text: accent usable as text colour on bg (links, eyebrows) at 4.5:1
+    at, t = roles["accent"], 0.0
+    toward = "#000000" if lum(roles["bg"]) > 0.5 else "#FFFFFF"
+    while contrast(at, roles["bg"]) < 4.5 and t < 0.9:
+        t += 0.02
+        at = mix(roles["accent"], toward, t)
+    roles["accent_text"] = at
     brand = {
         "name": a.name,
         "tagline": a.tagline or "",
@@ -127,7 +141,7 @@ def c_init(a):
 
 def check(brand):
     c = brand["colors"]
-    pairs = [("text", "bg"), ("ink", "bg"), ("on_accent", "accent"), ("bg", "alt"), ("accent", "bg"), ("ink", "accent")]
+    pairs = [("text", "bg"), ("ink", "bg"), ("on_accent", "accent"), ("on_accent", "accent_strong"), ("bg", "alt"), ("accent", "bg"), ("accent_text", "bg"), ("ink", "accent")]
     print(f"{'pair':<22}{'ratio':>7}  AA-text AA-large AAA")
     bad = 0
     for fg, bg in pairs:
