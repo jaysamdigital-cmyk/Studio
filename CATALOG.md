@@ -8,6 +8,7 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 | [blender-3d](skills/blender-3d/SKILL.md) | creative | Headless 3D: logo stings, product turntables, packshot stills, CC0 PBR materials (ambientCG), model conversion (GLB/Draco); camera and lighting reference; live control via Blender MCP | ✅ | Still, logo animation, turntable, PBR set (DirectX normal flip) rendered (Cycles CPU, OIDN) | Blender 4.2+/5.x or `pip install bpy` (Py 3.11), ffmpeg | No GPU in build env (EEVEE untested); MCP needs desktop Blender |
 | [studio-router](skills/studio-router/SKILL.md) | business | Start here: maps a brief and its assets to a stack of skills in layer order, approvals and quality gates | ✅ | n/a (routing guidance) | none | |
 | [longform-to-shorts](skills/longform-to-shorts/SKILL.md) | creative | Rank clip moments from a transcript (hooks, no filler/sign-offs), then trim, 9:16, captions, loudness, review sheets | ✅ | Synthetic talk: right clips chosen, 1080x1920 -14 LUFS output, sheet checked | ffmpeg, words.json from captions | Centre crop only; text-only ranking |
+| [manim-explainer](skills/manim-explainer/SKILL.md) | creative | JSON → animated statement cards, bar charts with counting numbers, step timelines in brand colours (ManimCE) | ✅ | 3-scene 9:16 render, frames reviewed | Manim 0.22.1 (+ Pango/Cairo headers) | No LaTeX installed here |
 | [motion-graphics](skills/motion-graphics/SKILL.md) | creative | Remotion promo template driven by JSON: hook/points/stat/CTA scenes in 9:16, 16:9, 1:1, 4:5 | ✅ | Rendered all aspects; self-scored 7.5/10 after fixes | Node, Remotion 4 (licence: free ≤3 staff) | Bigger jobs → Motion-Studio |
 | [motion-craft](skills/motion-craft/SKILL.md) | creative | Agency craft rules: timing, type, rhythm, safe zones, captions, sound, review scoring, learning loop | ✅ | n/a (guidance) | none | |
 | [video-edit](skills/video-edit/SKILL.md) | creative | ffmpeg toolkit: reformat, trim, concat+xfade, slideshow, text, logo, subs, music ducking, loudnorm, platform export, end card, thumbs, GIF, speed | ✅ | `tests/test_video_edit.sh` all pass | ffmpeg | CPU encode only; no LUT wrapper yet |
@@ -33,6 +34,9 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 - Adobe: after-effects (expressions, MOGRTs, export recipes, performance, ExtendScript) (iart-ai)
 - WebGL and shaders: threejs-animation, particle-system, shader-glsl (iart-ai); shader-art-coding (gokayfem)
 - Interactive 3D for the web: 12 threejs-* skills (CloudAI-X)
+
+## Third-party library, wave 2 (`studio-video-library` plugin)
+42 MIT/Apache skills from the "25 repos" list: HyperFrames suite (14, CLI tested here), reel animation styles (11), OpenScreen (7), real-sound + earshot, video-shotcraft, stickman, cartoon shorts, anatomy figures, whiteboard, rea-video, pixelfx, MoneyPrinterTurbo. Details and cautions: [third_party/README.md](third_party/README.md).
 
 ## Coverage map (brief → skills)
 - Blender/3D/animation/rendering/VFX → blender-3d (+ Blender MCP), motion-graphics. VFX compositing beyond ffmpeg: backlog.

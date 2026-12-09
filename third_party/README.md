@@ -17,3 +17,22 @@ How they fit our skills: our `motion-craft` rules and client `checks.md` take pr
 
 Not imported: CloudAI-X `threejs-animation` (name clash; iart's frame-driven version kept), upstream repo-root helper scripts (`seek-shot.sh` downloads its own Chromium), gokayfem's `worlds/` game engine.
 Update: re-clone upstream, diff against the commit in `UPSTREAM.md`, re-vet, then copy.
+
+## Wave 2 (2026-12-09): 42 skills from the "25 repos" video list
+
+Same vetting. Text and code copied unmodified; **audio, video, fonts, 3D files, archives and images over 150 KB were left out** (counts in each `UPSTREAM.md`), so skills that ship demo media need it fetched from the source. Test suites and CI configs of `anatomy`, `video-shotcraft` and `directing-stickman-videos` were also left out.
+
+| Skills | Upstream (licence) | Use for | Notes |
+|---|---|---|---|
+| hyperframes, hyperframes-cli, hyperframes-registry, media-use, remotion-to-hyperframes, reverse-any-video, slideshow, style-sampling, figma, motion-doctrine, cut-the-curve, seam-craft, captions-overlay, oversized-cursor | heygen-com/hyperframes (Apache-2.0) | HTML-to-video: launch videos, explainers, overlays, ~450 registry blocks, rebuilding a reference video, Figma to video | **Telemetry:** set `DO_NOT_TRACK=1` (or `HYPERFRAMES_NO_TELEMETRY=1`) and skip the skills' "send a usage note" step. Always `init --skip-skills` (otherwise it writes to `~/.claude/skills`). Pin `npx hyperframes@0.10.29`. Examples load GSAP from a CDN: vendor it locally (`npm i gsap`, GSAP's free "standard no-charge" licence). Tested: init, check, render 1080x1920 on CPU. |
+| breakdown, graph, map-route, low-poly, minimalistic-graphics, stick-figure, dan-koe, kurzgesagt, minecraft, zach-d-films, zach-3d-films | artemnovitckii/claude-animation-skills (MIT) | Reel-style animations: exploded product views, line graphs, 3D map routes, low-poly, voxel, flat-vector explainers | **Style names refer to real creators/brands** (Dan Koe, Kurzgesagt, Minecraft, Zack D. Films). Use the techniques, never their names, characters, logos or assets in client work, and don't market work as "in the style of" them. `stick-figure` has an optional ElevenLabs TTS script (paid, needs key). |
+| real-sound, earshot | Leonxlnx/earshot (MIT) | Soundtracks from real licensed recordings with licence audits; synthesised UI sounds | Agency rule: real recordings for SFX (real-sound). `earshot` synthesises sounds: only for UI blips/prototypes, never as a substitute for real SFX in client films. |
+| video-shotcraft | Vincentwei1021/video-shotcraft (Apache-2.0) | Cinematic product videos from a website or front-end project (Remotion, page captures, shot cards) | Docs mostly Chinese. Optional `publish/upload_post.py` posts to social networks via the paid Upload-Post API: only with approval. |
+| directing-stickman-videos | kaomei/stickman-video-director (MIT) | Stickman explainer videos from a topic or script | Large asset set trimmed of media; some flows call paid image/video APIs (keys needed). |
+| cartoon-3d-short | mromidev/claude-animated-shorts (MIT) | ~60 s vertical cartoon story shorts (2D characters in a 3D world) | |
+| anatomy | wheresryan22/anatomy (MIT) | Interactive isometric SVG "how it works" figures for websites and explainers | `scripts/publish.mjs` can publish to GitHub Pages via `gh`: ask first. |
+| srt-whiteboard-animation | geeklee/srt-whiteboard-animation (MIT) | Whiteboard hand-drawn animation from an SRT | Docs in Chinese; image generation step may need an API key. |
+| rea-video | JuneYaooo/rea-video (Apache-2.0) | Reverse-engineer how a reference video was made, shot by shot | Docs in Chinese. |
+| openscreen-capture, -demo, -motion, -effects, -sound, -review, -deliver | getopenscreen/openscreen (MIT) | Polished app/product demo videos from screen recordings | Needs the OpenScreen desktop app (macOS/Windows/Linux) and its MCP tools. |
+| pixelfx | patch-gg/pixelfx (MIT) | Pixel-art effects and sprite animation | Needs the `pixelfx` library; its gallery font is not MIT (not imported). |
+| moneyprinterturbo-video | harry0703/MoneyPrinterTurbo (MIT) | Topic → finished short video pipeline | Needs a running MoneyPrinterTurbo server, an LLM API key and a stock-footage key (Pexels/Pixabay). Check stock licences per clip. |

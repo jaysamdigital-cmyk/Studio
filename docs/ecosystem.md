@@ -30,6 +30,30 @@ Last reviewed: 2026-12-09. Versions are those checked on that date.
 | Adobe (mikechambers/adb-mcp; adobe-mcp; @ajsmonty/adobe-mcp; adobe-mcp-rs) | MIT/varied | 🔍 | Community bridges to Photoshop/Premiere/Illustrator via UXP plugins; need the desktop apps + Creative Cloud subscription. Adobe announced an official MCP (unverified here). Free alternatives already covered: GIMP/Krita/Inkscape (backlog), ffmpeg, our HTML→PNG pipeline. |
 | Postiz MCP / public API | AGPL-3.0 (self-host) | ✅ | `social-publishing` uses the public API (verified from source). Running Postiz unmodified for the agency is fine; modifying and offering it as a service triggers AGPL source obligations. |
 
+## The "25 repos" video list (reviewed 2026-12-09)
+Skill repos imported to third_party (see third_party/README.md wave 2): claude-animation-skills, stickman-video-director, hyperframes, pixelfx, claude-animated-shorts, video-shotcraft, earshot, rea-video, anatomy, srt-whiteboard-animation, openscreen, MoneyPrinterTurbo (skill only).
+
+| Repo | Licence | Status | Notes |
+|---|---|---|---|
+| lemomo-ai/lemo-opuscar | Code MIT; **docs and skill text CC BY-NC 4.0**; films CC BY 4.0 | ⛔ for client work | Non-commercial docs: an agency can't use the skill without buying LemoLab's commercial licence. Not imported. |
+| joeseesun/opus-video-prompts | none | 🟡 learn only | Prompt/case collection without a licence: read for ideas, don't copy. |
+| yihui-dev/awesome-opus5-5-videos | MIT | 🔍 | Curated list of model-made video examples and prompts (reference, not a skill). |
+| JohnHeibel/ClaudeAnimationBase | MIT | 🔍 | Small Node render base (`render.mjs`, `ANIMATION_GUIDE.md`); overlaps motion-graphics/HyperFrames. |
+| fspecii/ace-step-ui | none | ⛔ | No licence: don't use the code. |
+| ahujasid/mcp-for-blender | GPL-3.0 | 🟡 | Already registered above (telemetry off, safe mode). |
+| mrdoob/three.js | MIT | ✅ | Covered by threejs-* skills. |
+| pmndrs/react-three-rapier, react-postprocessing | MIT | ✅ | Physics and post effects for React Three Fiber scenes (web 3D, Remotion `@remotion/three`). Install per project with approval. |
+| remotion-dev/remotion | Remotion licence | 🟡 | Free up to 3 employees; company licence beyond. Licence changes in Remotion 5.0 (see their LICENSE). |
+| remotion-dev/skills | none | 🟡 install from source | `npx remotion skills add`. |
+| 3b1b/manim | MIT | ✅ via ManimCE | `manimgl` needs OpenGL; our `manim-explainer` uses Manim Community 0.22.1 (MIT), tested headless. |
+| heygen-com/hyperframes CLI (`hyperframes@0.10.29`) | Apache-2.0 | ✅ | Tested here: init/check/render on CPU with system Chromium. Telemetry opt-out `DO_NOT_TRACK=1`; `--skip-skills`. Desktop app and HyperFrames Pro templates are separate products. |
+| jamiepine/voicebox | MIT | 🔍 local | Desktop voice cloning/TTS studio (macOS MLX, Windows/Linux CUDA, CPU builds). Models download on first use (blocked here). Voice cloning needs the speaker's written consent. |
+| QwenLM/Qwen3-TTS | Apache-2.0 | 🔍 local GPU | High-quality multilingual TTS; GPU recommended; weights from Hugging Face. |
+| multimodal-art-projection/YuE | Apache-2.0 | 🔍 local GPU | Full-song generation; NVIDIA 24 GB VRAM. Check model card terms and avoid imitating real artists. |
+| ACE-Music/ACE-Step-1.5 | MIT | 🔍 local | Music generation; CUDA recommended (also MPS/ROCm/CPU, slow). Good candidate for royalty-free beds; record model + prompt in CREDITS.md. |
+| harry0703/MoneyPrinterTurbo | MIT | 🔍 | Topic → stock-footage short pipeline (Docker/web UI). Needs LLM + Pexels keys. Quality is template-level: use for drafts. |
+| getopenscreen/openscreen | MIT | 🔍 local | Screen-recording studio with MCP tools; desktop only. |
+
 ## Libraries and tools used by skills
 | Tool | Licence | Used in | Notes |
 |---|---|---|---|

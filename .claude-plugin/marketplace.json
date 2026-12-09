@@ -20,7 +20,8 @@
         "./skills/video-edit",
         "./skills/captions",
         "./skills/audio-post",
-        "./skills/longform-to-shorts"
+        "./skills/longform-to-shorts",
+        "./skills/manim-explainer"
       ]
     },
     {
@@ -105,6 +106,56 @@
         "./third_party/skills/threejs-react-three-fiber",
         "./third_party/skills/threejs-shaders",
         "./third_party/skills/threejs-textures"
+      ]
+    },
+    {
+      "name": "studio-video-library",
+      "description": "42 vetted MIT/Apache skills: HyperFrames, reel animation styles, product/demo videos, stickman and cartoon shorts, real-sound soundtracks",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./third_party/skills/breakdown",
+        "./third_party/skills/dan-koe",
+        "./third_party/skills/graph",
+        "./third_party/skills/kurzgesagt",
+        "./third_party/skills/low-poly",
+        "./third_party/skills/map-route",
+        "./third_party/skills/minecraft",
+        "./third_party/skills/minimalistic-graphics",
+        "./third_party/skills/stick-figure",
+        "./third_party/skills/zach-3d-films",
+        "./third_party/skills/zach-d-films",
+        "./third_party/skills/hyperframes",
+        "./third_party/skills/hyperframes-cli",
+        "./third_party/skills/hyperframes-registry",
+        "./third_party/skills/media-use",
+        "./third_party/skills/remotion-to-hyperframes",
+        "./third_party/skills/reverse-any-video",
+        "./third_party/skills/slideshow",
+        "./third_party/skills/style-sampling",
+        "./third_party/skills/figma",
+        "./third_party/skills/motion-doctrine",
+        "./third_party/skills/cut-the-curve",
+        "./third_party/skills/seam-craft",
+        "./third_party/skills/captions-overlay",
+        "./third_party/skills/oversized-cursor",
+        "./third_party/skills/earshot",
+        "./third_party/skills/real-sound",
+        "./third_party/skills/rea-video",
+        "./third_party/skills/pixelfx",
+        "./third_party/skills/openscreen-capture",
+        "./third_party/skills/openscreen-deliver",
+        "./third_party/skills/openscreen-demo",
+        "./third_party/skills/openscreen-effects",
+        "./third_party/skills/openscreen-motion",
+        "./third_party/skills/openscreen-review",
+        "./third_party/skills/openscreen-sound",
+        "./third_party/skills/cartoon-3d-short",
+        "./third_party/skills/video-shotcraft",
+        "./third_party/skills/anatomy",
+        "./third_party/skills/srt-whiteboard-animation",
+        "./third_party/skills/directing-stickman-videos",
+        "./third_party/skills/moneyprinterturbo-video"
       ]
     }
   ]

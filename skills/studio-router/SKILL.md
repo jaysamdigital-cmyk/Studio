@@ -17,6 +17,13 @@ description: Start here for any agency job described in plain words ("make an ad
 | Product photos only | video-edit slideshow or motion-graphics → social-graphics (static ads) |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |
 | Promo / ad / explainer from scratch | motion-craft → motion-graphics (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
+| Product / SaaS launch or demo video | hyperframes (+ motion-doctrine, cut-the-curve, oversized-cursor) or video-shotcraft (from a website) or openscreen-demo (from a screen recording) |
+| Reference video to match ("make it like this") | rea-video or reverse-any-video → hyperframes / motion-graphics |
+| Stats, charts, process or maths explainer | manim-explainer; data-heavy reels: graph, map-route (third_party) |
+| Cartoon / stickman / whiteboard explainer | cartoon-3d-short, directing-stickman-videos, stick-figure, srt-whiteboard-animation |
+| 3D product exploded view / low-poly / voxel reel | breakdown, low-poly, minecraft (voxel technique only) (third_party) or blender-3d |
+| "How it works" figure for a website | anatomy |
+| Soundtrack for a code-made video | real-sound (third_party) + audio-post |
 | Interactive 3D on a website | third_party threejs-* → web-build → web-qa |
 | After Effects project or request | third_party after-effects |
 | Brand new client / rebrand | business-ops client → brand-kit → social-graphics templates |

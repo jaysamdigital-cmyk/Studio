@@ -1,0 +1,6 @@
+{"title": "Where our leads came from",
+ "scenes": [
+  {"type": "statement", "text": "Leads up 38% this quarter", "sub": "Northfield Coffee, Q4"},
+  {"type": "bars", "heading": "Leads by channel", "unit": "%", "items": [["Organic search", 42], ["Paid social", 31], ["Email", 17], ["Referral", 10]]},
+  {"type": "steps", "heading": "Next quarter", "items": ["Fix checkout speed", "Double the email list", "Test 3 new ad hooks"]}
+ ]}

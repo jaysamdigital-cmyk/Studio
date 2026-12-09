@@ -64,6 +64,8 @@ if [[ "${1:-}" == "--full" ]]; then
     mkdir -p pbrset && python3 -c "from PIL import Image; import numpy as n; [Image.fromarray((n.random.rand(256,256,3)*255).astype('uint8')).save(f'pbrset/T_{k}.jpg') for k in ('Color','NormalGL','Roughness')]"
     t blender-pbr $PY "$S/blender-3d/scripts/blender_studio.py" pbr --maps pbrset --out pbr.png --width 320 --height 240 --samples 4
   fi
+  MPY=${MANIM_PYTHON:-$HOME/.venvs/manim/bin/python}
+  [[ -x "$MPY" ]] && t manim-explainer $MPY "$S/manim-explainer/scripts/explainer.py" "$S/manim-explainer/examples/spec.json" --out manim.mp4 --quality l || skip manim-explainer "no manim venv (set MANIM_PYTHON)"
   have npx && t motion-graphics bash "$S/motion-graphics/scripts/render_promo.sh" "$S/motion-graphics/template/src/promo.json" promo.mp4 --frames=0-20 || skip motion-graphics "no node"
 fi
 echo; echo "passed $PASS, failed $FAIL, skipped $SKIP  (work dir $T)"

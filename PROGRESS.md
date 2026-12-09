@@ -1,7 +1,7 @@
 # Progress tracker
 
 ## Status at a glance (2026-12-09)
-- 20 own skills + 31 vetted MIT third-party skills; `bash tests/run_all.sh --full` passes 20/20.
+- 21 own skills + 73 vetted MIT/Apache third-party skills; `bash tests/run_all.sh --full` passes 20/20.
 - Pushed to GitHub `main` on 2026-12-09 after the Claude GitHub App was installed.
 - **Not yet studied: samxosa/Studio.** GitHub access check fails for it (private / not in the Claude GitHub App's repo selection). Fix access, then start a new session with only that repo selected.
 
@@ -14,6 +14,7 @@
 | Meta Business account | Ads MCP OAuth | Meta campaign pushes |
 | Postiz (self-host via Docker, or cloud) + API key | scheduler | social-publishing live test |
 | Local machine with Blender 4.2+/5.x (GPU) | EEVEE, Blender MCP, faster renders | blender-3d MCP workflow |
+| Local GPU machine (NVIDIA 12–24 GB or Apple Silicon) | music/voice models (ACE-Step, YuE, Qwen3-TTS, Voicebox) | AI music beds, voiceovers |
 | Local machine with faster-whisper or whisper.cpp model | model downloads blocked in cloud | captions transcription |
 | Remotion company licence if the agency grows past 3 people | licence | motion-graphics |
 | Lawyer review of terms of business | legal | business-ops SOW |
@@ -32,6 +33,12 @@
 - Testing caught a 50 ms caption-group overlap in captions (fixed) and filler/sign-off clips in shorts ranking (fixed).
 
 - Uploaded Motion-Studio-main.zip: identical to the GitHub version (nothing new). Reviewed official Remotion skills; applied their markup rules to the promo template and fixed stat text crossing the 9:16 safe zone.
+
+### Session 1, part 3 (2026-12-09)
+- samxosa/Studio: still fails GitHub's access check after access was granted (session creation refused).
+- "25 repos" video list: all 28 repos checked (exist, licence). Imported 42 skills (HyperFrames, claude-animation-skills, OpenScreen, earshot, video-shotcraft, stickman, cartoon shorts, anatomy, whiteboard, rea-video, pixelfx, MoneyPrinterTurbo) without media. Lemo-Opuscar rejected (CC BY-NC docs); unlicensed repos learn-only.
+- Tested HyperFrames CLI 0.10.29 (render 1080x1920 on CPU; found telemetry, global skill install and CDN GSAP issues, documented fixes). Built `manim-explainer` (ManimCE 0.22.1, tested).
+- GPU/model-download tools (Qwen3-TTS, YuE, ACE-Step, Voicebox) logged for a local machine.
 
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).

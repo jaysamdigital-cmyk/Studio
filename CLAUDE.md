@@ -15,6 +15,11 @@
 - Client access via platform user/partner invites, not shared passwords.
 - If something needs authentication or manual setup: document the requirement in PROGRESS.md and move on to other work.
 
+## Third-party tools
+- Telemetry off by default: `DO_NOT_TRACK=1` (HyperFrames also `HYPERFRAMES_NO_TELEMETRY=1`, Blender MCP `DISABLE_TELEMETRY=true`). Skip any skill step that "sends a usage note".
+- Pin CLI versions (`npx hyperframes@0.10.29`); pass `--skip-skills` to `hyperframes init`.
+- Skills named after real creators or brands (Kurzgesagt, Minecraft, Dan Koe, Zack D. Films): use the technique only, never their names, characters or assets.
+
 ## Media and files
 - No finished media in git (renders, audio, video, PSDs). Deliver directly to the client; keep source in the client's storage (R2/drive).
 - Never overwrite renders: `name_v1`, `name_v2`.

@@ -7,7 +7,9 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P1 | Repos | Study samxosa/Studio skills | Needs repo access in a new session |
 | P1 | Automation | n8n workflow pack: lead form → CRM → Slack/email; weekly report email; social approval flow | n8n self-host (Sustainable Use Licence), n8n-mcp (MIT) |
 | P1 | Email | Email marketing skill: MJML templates (MIT), brand-kit theming, Litmus-free checks, Listmonk (AGPL) self-hosted sender | deliverability: SPF/DKIM/DMARC checker |
-| P1 | Audio | TTS voiceover drafts | Piper (MIT; check voice licences), Kokoro (Apache-2.0) |
+| P1 | Audio | TTS voiceover drafts (local) | Piper (MIT), Kokoro (Apache-2.0), Qwen3-TTS (Apache-2.0, GPU), Voicebox app (MIT); consent for cloned voices |
+| P1 | Audio | AI music beds (local GPU) and licensing record | ACE-Step 1.5 (MIT), YuE (Apache-2.0, 24 GB) |
+| P1 | Video | HyperFrames house template with our brand.json, safe zones and local GSAP | from tested CLI |
 | P1 | Images/Video | Background removal / subject separation (stills and video) | rembg (MIT), SAM 2 (Apache-2.0); models download, so run locally |
 | P1 | Video | Speaker tracking / auto-reframe for longform-to-shorts | MediaPipe face detection (Apache-2.0; model download) |
 | P2 | 3D | Image-to-3D for props | TripoSR (MIT; weights on Hugging Face, blocked in sandbox) |
