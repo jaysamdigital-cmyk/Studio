@@ -1,0 +1,60 @@
+---
+// Interactive 3D product viewer (Google <model-viewer>, Apache-2.0): drag to rotate, pinch/scroll to zoom, AR on phones.
+// Models: GLB from `blender-3d convert --draco` (aim for < 2 MB). The poster is shown until the model loads and to no-JS
+// visitors, so render one: `blender-3d still --model product.glb --transparent`, then convert to WebP.
+interface Hotspot { position: string; normal?: string; label: string }
+interface Swatch { name: string; hex: string }
+interface Props { src: string; poster: string; alt: string; ar?: boolean; autoRotate?: boolean; cameraOrbit?: string;
+  exposure?: number; shadow?: number; height?: string; hotspots?: Hotspot[]; background?: string;
+  swatches?: Swatch[]; material?: string }   // swatches recolour `material` (name in the GLB; default: first material)
+const {src, poster, alt, ar = true, autoRotate = true, cameraOrbit = '35deg 75deg auto', exposure = 1, shadow = 0.6,
+  height = 'min(70vh, 560px)', hotspots = [], background = 'transparent', swatches = [], material = ''} = Astro.props;
+---
+<figure class="pv" style={`--pv-h:${height};--pv-bg:${background}`}>
+  <model-viewer src={src} poster={poster} alt={alt} loading="lazy" reveal="auto" camera-controls touch-action="pan-y"
+    auto-rotate={autoRotate || undefined} auto-rotate-delay="1500" rotation-per-second="18deg" interaction-prompt="auto"
+    camera-orbit={cameraOrbit} shadow-intensity={shadow} exposure={exposure} environment-image="neutral"
+    ar={ar || undefined} ar-modes="webxr scene-viewer quick-look">
+    {hotspots.map((h, i) => (
+      <button class="pv-hotspot" slot={`hotspot-${i}`} data-position={h.position} data-normal={h.normal ?? '0m 1m 0m'} data-visibility-attribute="visible">
+        <span>{h.label}</span>
+      </button>))}
+    {ar && <button slot="ar-button" class="btn btn-sm pv-ar">View in your room</button>}
+    <noscript><img src={poster} alt={alt} /></noscript>
+  </model-viewer>
+  {swatches.length > 0 && (
+    <div class="pv-swatches" role="radiogroup" aria-label="Colour" data-material={material}>
+      {swatches.map((sw, i) => <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-hex={sw.hex} title={sw.name}>
+        <span style={`background:${sw.hex}`}></span>{sw.name}</button>)}
+    </div>)}
+  <figcaption class="pv-hint">Drag to rotate · scroll or pinch to zoom</figcaption>
+</figure>
+<script>
+  import {ModelViewerElement} from '@google/model-viewer';
+  // self-hosted decoder (scripts/vendor-3d.mjs) instead of www.gstatic.com
+  (ModelViewerElement as any).dracoDecoderLocation = '/vendor/draco/';
+  // colour swatches: recolour one material through model-viewer's scene-graph API (no extra model files)
+  for (const group of document.querySelectorAll<HTMLElement>('.pv-swatches')) {
+    const mv = group.parentElement!.querySelector('model-viewer') as any;
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button'); if (!btn || !mv.model) return;
+      const mats = mv.model.materials; const m = mats.find((x: any) => x.name === group.dataset.material) ?? mats[0];
+      const h = btn.dataset.hex!.replace('#', ''); const lin = (c: number) => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      m.pbrMetallicRoughness.setBaseColorFactor([0, 2, 4].map((i) => lin(parseInt(h.slice(i, i + 2), 16))).concat(1));
+      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+    });
+  }
+</script>
+<style>
+  .pv{margin:0}.pv model-viewer{width:100%;height:var(--pv-h);background:var(--pv-bg);--poster-color:transparent;border-radius:var(--radius)}
+  .pv-hint{font-size:.85rem;opacity:.7;text-align:center;margin-top:.5rem}
+  .pv-ar{position:absolute;bottom:1rem;right:1rem}
+  .pv-hotspot{background:var(--color-bg);color:var(--color-text);border:1.5px solid var(--color-ink);border-radius:999px;padding:.3rem .7rem;font:600 .8rem/1 var(--font-body);
+    box-shadow:0 2px 8px rgb(0 0 0/.15);cursor:default}
+  .pv-hotspot:not([data-visible]){opacity:.25}
+  .pv-swatches{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.75rem}
+  .pv-swatches button{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .8rem;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--color-ink) 25%,transparent);
+    background:var(--color-bg);color:var(--color-text);font:600 .9rem/1 var(--font-body);cursor:pointer}
+  .pv-swatches button[aria-checked=true]{border-color:var(--color-ink);box-shadow:inset 0 0 0 1px var(--color-ink)}
+  .pv-swatches span{width:1rem;height:1rem;border-radius:50%;border:1px solid rgb(0 0 0/.2)}
+</style>

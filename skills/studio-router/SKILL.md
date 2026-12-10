@@ -28,7 +28,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | 3D product exploded view / low-poly / voxel reel | breakdown, low-poly, minecraft (voxel technique only) (third_party) or blender-3d |
 | "How it works" figure for a website | anatomy |
 | Soundtrack for a code-made video | real-sound (third_party) + audio-post |
-| Interactive 3D on a website | third_party threejs-* → web-build → web-qa |
+| Interactive 3D on a website | product: blender-3d convert → web-build ProductViewer (AR, swatches); custom scenes: third_party threejs-* → web-build → web-qa |
 | After Effects project or request | third_party after-effects |
 | Brand new client / rebrand | business-ops client → brand-kit → social-graphics templates |
 | Website / landing page | web-build → seo-audit → web-qa → cloudflare-deploy (preview first) |

@@ -31,7 +31,13 @@ Follow Anthropic's `frontend-design` skill principles (install from `anthropics/
 Create `src/pages/<slug>.astro` using `<Base title="..." description="...">`. One `<h1>` per page, descriptive title (≤60 chars) and description (70-155 chars), images with `alt`, `width`, `height`. Blogs: Astro content collections (`src/content/blog/*.md`) + `Article` JSON-LD.
 
 ## Interactive / 3D
-- 3D product viewer: `<model-viewer>` web component (Apache-2.0) with a GLB from `blender-3d convert --draco`.
+- 3D product viewer / configurator: `src/components/ProductViewer.astro` (Google `<model-viewer>` 4.4, Apache-2.0). Rotate/zoom, AR ("View in your room": WebXR, Android Scene Viewer, iOS Quick Look with auto-generated USDZ), hotspots, and colour swatches that recolour a named material live. The Draco decoder is self-hosted (`scripts/vendor-3d.mjs` copies it from three.js before dev/build), so there are no Google CDN requests.
+  ```astro
+  <ProductViewer src="/mug.glb" poster="/mug-poster.webp" alt="Terracotta glazed mug"
+    swatches={[{name: 'Terracotta', hex: '#C8553D'}, {name: 'Forest', hex: '#2F5D46'}]} material="Glaze"
+    hotspots={[{position: '0.05m 0.075m 0m', label: 'Comfort handle'}]} />
+  ```
+  Model: `blender-3d convert --model product.fbx --draco` (keep it under 2 MB; a demo mug is 9 KB). Poster: `blender-3d still --transparent` → WebP. The viewer script is about 1 MB raw (roughly 250 KB gzipped) and loads only on pages that use it. Tested: model loaded and decoded locally in Chromium (SwiftShader), hotspots placed, swatch click recoloured the mug.
 - WebGL scenes/animation: Three.js / React Three Fiber (see Motion-Studio `threejs-*` skills).
 - Scroll animation: CSS scroll-driven animations first; GSAP (free incl. plugins since 2025) when needed. Respect `prefers-reduced-motion`.
 

@@ -16,7 +16,7 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P2 | Adobe | Test Adobe MCP / adb-mcp with Photoshop + Premiere | needs CC subscription + desktop |
 | P2 | Design | Figma MCP workflow: pull frames → social-graphics templates | figma-developer-mcp (MIT) |
 | P2 | Video | GPU encode presets (NVENC/VideoToolbox); vid.stab stabilising on a full ffmpeg build | local machine |
-| P2 | 3D | Geometry nodes recipes, product configurator on the web (three.js/model-viewer), Gaussian splats | model-viewer (Apache-2.0) |
+| P2 | 3D | Geometry nodes recipes, Gaussian splats; multi-part configurator (KHR_materials_variants, part swaps) beyond colour swatches | model-viewer done in web-build |
 | P2 | Video | Active-speaker detection for two-person shots (mouth movement + audio), split-screen layout | follows cutout/track.py |
 | P2 | VFX | Planar/point tracking + screen replacement, Natron (GPL) vs Blender compositor (chroma key done in video-edit) | |
 | P2 | CRM | Lightweight CRM: Twenty (AGPL), EspoCRM (AGPL), or Notion/Airtable | sync with `_pipeline.csv` |

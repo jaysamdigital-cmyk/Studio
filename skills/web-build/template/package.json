@@ -7,12 +7,17 @@
     "build": "astro build",
     "preview": "wrangler pages dev dist",
     "deploy": "wrangler pages deploy dist --project-name $npm_package_config_project",
-    "check": "astro check"
+    "check": "astro check",
+    "predev": "node scripts/vendor-3d.mjs",
+    "prebuild": "node scripts/vendor-3d.mjs"
   },
-  "config": {"project": "client-site"},
+  "config": {
+    "project": "client-site"
+  },
   "dependencies": {
     "astro": "7.4.14",
-    "@astrojs/sitemap": "3.7.7"
+    "@astrojs/sitemap": "3.7.7",
+    "@google/model-viewer": "4.4.0"
   },
   "devDependencies": {
     "wrangler": "4.172.1"

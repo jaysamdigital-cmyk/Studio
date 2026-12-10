@@ -88,7 +88,7 @@ if [[ "${1:-}" == "--full" ]]; then
   if have npx; then
     mkdir -p site && tar -C "$ROOT/skills/web-build/template" --exclude node_modules --exclude dist --exclude .astro -cf - . | tar -C site -xf -
     python3 -c "import json; p='site/src/site.json'; d=json.load(open(p)); d['analytics'].update(ga4='G-TEST', metaPixel='123', plausibleDomain='example.com'); json.dump(d, open(p, 'w'))"
-    t web-consent bash -c "cd site && npm ci --no-audit --no-fund >/dev/null 2>&1 && npx astro build >/dev/null 2>&1 && test -s dist/privacy/index.html && test -s dist/cookies/index.html && NODE_PATH=\$(npm root -g) node '$ROOT/skills/web-build/scripts/consent_check.cjs' dist --port 8890"
+    t web-consent bash -c "cd site && npm ci --no-audit --no-fund >/dev/null 2>&1 && npx astro build >/dev/null 2>&1 && test -s dist/privacy/index.html && test -s dist/cookies/index.html && test -s dist/vendor/draco/draco_decoder.wasm && NODE_PATH=\$(npm root -g) node '$ROOT/skills/web-build/scripts/consent_check.cjs' dist --port 8890"
   fi
   have npx && t hyperframes-house bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfh && bash '$S/hyperframes-house/scripts/render.sh' hfh --quality draft --name t && ls hfh/renders/t_v1.mp4" || skip hyperframes-house "no node"
   have npx && t motion-graphics bash "$S/motion-graphics/scripts/render_promo.sh" "$S/motion-graphics/template/src/promo.json" promo.mp4 --frames=0-20 || skip motion-graphics "no node"
