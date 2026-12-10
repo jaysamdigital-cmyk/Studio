@@ -2,13 +2,14 @@
 """shorts.py - turn a long video + word-timed transcript into vertical Shorts/Reels/TikToks.
 
   find   words.json -> moments.json + moments.md (ranked candidate clips, complete sentences only)
-  make   video + words.json + moments.json -> per clip: trimmed, 9:16, captioned, loudness-normalised MP4 (versioned)
+  make   video + words.json + moments.json -> per clip: trimmed, 9:16 (--mode track follows the speaker), captioned, loudness-normalised MP4 (versioned)
 
 Transcript: `captions/scripts/transcribe.py` (words.json with per-word start/end).
 A human (or Claude, after reading moments.md) picks the clips: scores rank, they don't decide.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -18,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 SKILLS = HERE.parent.parent
 VID = SKILLS / "video-edit/scripts/vid.py"
 CAP = SKILLS / "captions/scripts/captions.py"
+TRACK = HERE / "track.py"
 HOOK = re.compile(r"\b(you|your|why|how|what|secret|mistake|never|stop|most|nobody|actually|truth|wrong|biggest|best|worst|\d+)\b", re.I)
 FILLER = re.compile(r"^(so|and|um|uh|like|but|okay|ok|yeah|right|anyway)\b", re.I)
 OUTRO = re.compile(r"(let me|grab (some|a)|that's it|thanks for watching|see you|subscribe|welcome back|\bum+\b|\buh+\b|anyway)", re.I)
@@ -110,7 +112,10 @@ def c_make(a):
         clip_words = [{**w, "start": round(w["start"] - s, 3), "end": round(w["end"] - s, 3)} for w in words if w["start"] >= s - 0.01 and w["end"] <= e + 0.01]
         json.dump({"words": clip_words}, open(work / f"{cid}_words.json", "w"))
         run([sys.executable, VID, "trim", a.video, work / f"{cid}_trim.mp4", "--start", s, "--end", e])
-        run([sys.executable, VID, "reformat", work / f"{cid}_trim.mp4", work / f"{cid}_916.mp4", "--size", "1080x1920", "--mode", a.mode])
+        if a.mode == "track":   # face-following crop; needs OpenCV (VISION_PYTHON = a python with opencv-python-headless)
+            run([os.environ.get("VISION_PYTHON", sys.executable), TRACK, "auto", work / f"{cid}_trim.mp4", work / f"{cid}_916.mp4", "--force"])
+        else:
+            run([sys.executable, VID, "reformat", work / f"{cid}_trim.mp4", work / f"{cid}_916.mp4", "--size", "1080x1920", "--mode", a.mode])
         capcmd = [sys.executable, CAP, "build", work / f"{cid}_words.json", work / f"{cid}.ass", "--style", a.style, "--aspect", "9:16"]
         if a.brand:
             capcmd += ["--brand", a.brand]
@@ -130,7 +135,7 @@ def main():
     x.add_argument("--gap", type=float, default=5); x.set_defaults(fn=c_find)
     x = s.add_parser("make"); x.add_argument("video"); x.add_argument("words"); x.add_argument("moments")
     x.add_argument("--outdir", default="shorts"); x.add_argument("--name", default="short"); x.add_argument("--only", help="clip01,clip03")
-    x.add_argument("--mode", default="crop", choices=["crop", "blur", "pad"], help="crop = centre crop (talking head); blur = keep full frame")
+    x.add_argument("--mode", default="crop", choices=["track", "crop", "blur", "pad"], help="track = crop follows the speaker's face; crop = centre crop; blur = keep full frame")
     x.add_argument("--style", default="pop"); x.add_argument("--brand"); x.add_argument("--platform", default="shorts"); x.set_defaults(fn=c_make)
     a = p.parse_args(); a.fn(a)
 

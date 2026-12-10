@@ -43,6 +43,8 @@
 ### Session 2 (2026-12-10)
 - New "Studio" cloud environment (personal) allows Hugging Face, dl.fbaipublicfiles.com and ambientcg.com; tested downloads from all three.
 - `hyperframes-house` finished: review found and fixed duplicated hook text, CLI variable overrides not reaching scene scripts, double word gaps, small landscape list. 9:16 + 16:9 + override renders reviewed (8/10).
+- New `cutout` skill (rembg 2.0.67, MIT): product squares with shadow, portraits, masks, video with alpha. Tested on CC0/public-domain samples.
+- `longform-to-shorts` speaker tracking: `scripts/track.py` (OpenCV YuNet face detector, dead-zone virtual camera, snaps on cuts) + `make --mode track`. Tested on a synthetic moving-face clip with a hard cut.
 
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).

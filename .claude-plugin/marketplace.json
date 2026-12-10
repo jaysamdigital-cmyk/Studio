@@ -32,7 +32,8 @@
       "strict": false,
       "skills": [
         "./skills/brand-kit",
-        "./skills/social-graphics"
+        "./skills/social-graphics",
+        "./skills/cutout"
       ]
     },
     {

@@ -14,6 +14,7 @@ python3 $SH find work/words.json --count 5 --min 15 --max 55 --out work/moments.
 # Read moments.md: drop clips that need earlier context, are inaccurate out of context, or have a weak first line. Edit start/end if needed.
 python3 $SH make episode.mp4 work/words.json work/moments.json --name acme_ep12 --outdir renders/acme --brand clients/acme/brand.json
 python3 $SH make episode.mp4 work/words.json work/moments.json --only clip02 --mode blur   # wide shots / two-person framing
+VISION_PYTHON=~/.venvs/vision/bin/python python3 $SH make ... --mode track          # crop follows the speaker's face
 ```
 Outputs `renders/<name>_clipNN_v1.mp4` (never overwritten; reruns become `_v2`), plus `_work/clipNN_review/contact_sheet.jpg`. Look at every sheet before delivering.
 
@@ -22,7 +23,15 @@ Candidates are runs of whole sentences of the target length, scored on: hook wor
 
 ## Make it good (after `make`)
 - First 1–2 s must work muted: hook line on screen, face or product visible. Add a text hook with `video-edit text` if the spoken one is weak.
-- Talking head: `--mode crop` (centre). Off-centre speaker: trim and crop manually with `video-edit reformat --mode crop` after shifting; two people: `--mode blur` or split-screen (backlog).
+- Talking head: `--mode track` (crop follows the main face; needs `opencv-python-headless` in `VISION_PYTHON`), or `--mode crop` (centre) when the speaker never moves. Two people both on screen: `--mode blur` or split-screen (backlog).
+
+## Speaker tracking (`scripts/track.py`)
+```bash
+uv venv -p 3.12 ~/.venvs/vision && VIRTUAL_ENV=~/.venvs/vision uv pip install opencv-python-headless
+~/.venvs/vision/bin/python skills/longform-to-shorts/scripts/track.py auto clip.mp4 clip_916.mp4 [--aspect 9:16|4:5|1:1]
+# or: track clip.mp4 --out track.json  (inspect/edit cx values)  then  render clip.mp4 track.json out.mp4
+```
+OpenCV YuNet face detector (MIT, ~230 KB, downloaded once to `~/.cache/studio/`, sha256-checked). A virtual camera with a dead zone (face may move within the middle 30% of the crop without a pan), eased follow (`--follow 0.35` s), snap on shot cuts and on the first face, and a 1.5 s rule before switching to a different, bigger face. No face → the camera holds. Coverage under 50% prints a warning: use `--mode blur` for that clip. Moving crop applied with ffmpeg `sendcmd` (one value per frame), audio copied.
 - Captions: `pop` for energetic, `clean` for corporate; edit `words.json` with `captions fix` for names and brand terms before `make`.
 - Add SFX on cuts and emphasis (`audio-post sfx` with the CC0 library) and a music bed under speech (`video-edit music --duck`).
 - Keep meaning intact: never cut a sentence so it says something the speaker didn't mean. Get client approval for claims.
@@ -31,7 +40,9 @@ Candidates are runs of whole sentences of the target length, scored on: hook wor
 ## Tested
 Synthetic 65 s talk with planted filler and outro: `find` chose the three real points and skipped filler/sign-offs; `make` produced 1080x1920, -14 LUFS, captions with no overlaps, review sheet checked visually (this test also found and fixed a 50 ms caption overlap in `captions`).
 
+Tracking: synthetic 9 s 1920x1080 clip (public-domain NASA portrait sliding 1200 px, then a hard cut to a new background with the face on the other side): face found in 100% of samples, camera eased with the face, snapped at the cut; face in frame in all reviewed frames.
+
 ## Limitations / backlog
-- No speaker tracking/auto-reframe (face detection with MediaPipe or YOLO: backlog). Centre crop only.
+- Tracking follows the biggest face, not the one talking: two-person shots that alternate need active-speaker detection (mouth movement / audio, backlog) or `--mode blur`.
 - Ranking is text-only (no audio energy or visual interest yet).
 - Transcription needs Whisper models (blocked in the cloud sandbox; run locally).

@@ -67,6 +67,13 @@ if [[ "${1:-}" == "--full" ]]; then
   fi
   MPY=${MANIM_PYTHON:-$HOME/.venvs/manim/bin/python}
   [[ -x "$MPY" ]] && t manim-explainer $MPY "$S/manim-explainer/scripts/explainer.py" "$S/manim-explainer/examples/spec.json" --out manim.mp4 --quality l || skip manim-explainer "no manim venv (set MANIM_PYTHON)"
+  VPY=${VISION_PYTHON:-$HOME/.venvs/vision/bin/python}
+  if [[ -x "$VPY" ]] && "$VPY" -c "import cv2, rembg" 2>/dev/null; then
+    "$VPY" -c "from skimage import data; from PIL import Image; Image.fromarray(data.coffee()).save('cup.png'); Image.fromarray(data.astronaut()).save('face.png')"
+    t cutout bash -c "'$VPY' '$S/cutout/scripts/cutout.py' image cup.png --out cut --square --size 600 --bg '#FFFFFF' --shadow && test -s cut/cup_cutout.png"
+    ffmpeg -v error -y -f lavfi -i color=c=gray:s=1280x720:r=25:d=4 -loop 1 -t 4 -i face.png -filter_complex "[1]scale=300:-1[f];[0][f]overlay=x='100+t*200':y=200" -t 4 -pix_fmt yuv420p mov.mp4
+    t speaker-track bash -c "'$VPY' '$S/longform-to-shorts/scripts/track.py' auto mov.mp4 mov_916.mp4 && python3 -c \"import json; d=json.load(open('mov_916.track.json')); assert d['face_coverage']>0.9 and d['samples'][-1]['cx']>d['samples'][0]['cx']+300, d['face_coverage']\""
+  else skip cutout+speaker-track "no vision venv (set VISION_PYTHON)"; fi
   have npx && t hyperframes-house bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfh && bash '$S/hyperframes-house/scripts/render.sh' hfh --quality draft --name t && ls hfh/renders/t_v1.mp4" || skip hyperframes-house "no node"
   have npx && t motion-graphics bash "$S/motion-graphics/scripts/render_promo.sh" "$S/motion-graphics/template/src/promo.json" promo.mp4 --frames=0-20 || skip motion-graphics "no node"
 fi
