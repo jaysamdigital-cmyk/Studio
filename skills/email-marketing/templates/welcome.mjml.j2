@@ -1,0 +1,18 @@
+{% extends "_layout.mjml.j2" %}
+{% block body %}
+    {% if hero %}<mj-section><mj-column><mj-image src="{{ hero.image }}" alt="{{ hero.alt }}" /></mj-column></mj-section>{% endif %}
+    <mj-section padding="32px 0 8px">
+      <mj-column>
+        <mj-text font-size="30px" line-height="1.2" font-weight="800">{{ headline }}</mj-text>
+        {% for p in body_paragraphs %}<mj-text>{{ p }}</mj-text>{% endfor %}
+      </mj-column>
+    </mj-section>
+    {% if items %}
+    <mj-section padding="0 0 8px">
+      <mj-column>
+        {% for it in items %}<mj-text padding="0 32px 12px"><strong style="color:{{ c.accent_text }}">{{ loop.index }}.</strong> <strong>{{ it.title }}</strong> {{ it.text }}</mj-text>{% endfor %}
+      </mj-column>
+    </mj-section>
+    {% endif %}
+    {% if cta %}<mj-section padding="8px 0 24px"><mj-column><mj-button href="{{ cta.url|utm }}" align="left">{{ cta.label }}</mj-button></mj-column></mj-section>{% endif %}
+{% endblock %}

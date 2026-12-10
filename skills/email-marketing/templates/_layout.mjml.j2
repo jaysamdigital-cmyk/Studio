@@ -1,0 +1,33 @@
+<mjml lang="{{ lang|default('en') }}">
+  <mj-head>
+    <mj-title>{{ subject }}</mj-title>
+    <mj-preview>{{ preheader }}</mj-preview>
+    {% if font_url %}<mj-font name="{{ font }}" href="{{ font_url }}" />{% endif %}
+    <mj-attributes>
+      <mj-all font-family="{{ font_stack }}" />
+      <mj-text color="{{ c.ink }}" font-size="16px" line-height="1.55" padding="0 32px 16px" />
+      <mj-button background-color="{{ c.accent_bg }}" color="{{ c.on_accent }}" font-size="16px" font-weight="700"
+                 border-radius="{{ radius }}px" inner-padding="14px 28px" padding="8px 32px 24px" />
+      <mj-section background-color="#FFFFFF" padding="0" />
+      <mj-image padding="0" />
+    </mj-attributes>
+    <mj-style>a { color: {{ c.link }}; }</mj-style>
+    <mj-raw><meta name="color-scheme" content="light" /><meta name="supported-color-schemes" content="light" /></mj-raw>
+  </mj-head>
+  <mj-body background-color="{{ c.page }}" width="600px">
+    <mj-section padding="24px 0 8px" background-color="{{ c.page }}">
+      <mj-column>
+        {% if logo_url %}<mj-image src="{{ logo_url }}" alt="{{ from_name }}" width="{{ logo_width|default(140) }}px" align="left" padding="0 32px" href="{{ site_url|utm }}" />
+        {% else %}<mj-text font-size="18px" font-weight="800" padding="0 32px">{{ from_name }}</mj-text>{% endif %}
+      </mj-column>
+    </mj-section>
+{% block body %}{% endblock %}
+    <mj-section background-color="{{ c.page }}" padding="24px 0 32px">
+      <mj-column>
+        <mj-text color="{{ c.muted }}" font-size="13px" line-height="1.5" padding="0 32px 8px">{{ footer.reason }}</mj-text>
+        <mj-text color="{{ c.muted }}" font-size="13px" line-height="1.5" padding="0 32px 8px">{{ from_name }} · {{ footer.address }}</mj-text>
+        <mj-text color="{{ c.muted }}" font-size="13px" line-height="1.5" padding="0 32px"><a href="{{ footer.unsubscribe_url }}" style="color:{{ c.muted }}">Unsubscribe</a>{% if footer.preferences_url %} · <a href="{{ footer.preferences_url }}" style="color:{{ c.muted }}">Email preferences</a>{% endif %}{% if footer.view_online_url %} · <a href="{{ footer.view_online_url }}" style="color:{{ c.muted }}">View in browser</a>{% endif %}</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,9 @@
+{
+  "MX:northfield.example": ["10 aspmx.l.google.com."],
+  "TXT:northfield.example": ["v=spf1 include:_spf.google.com include:servers.mcsv.net -all", "google-site-verification=abc"],
+  "TXT:_spf.google.com": ["v=spf1 include:_netblocks.google.com include:_netblocks2.google.com include:_netblocks3.google.com ~all"],
+  "TXT:servers.mcsv.net": ["v=spf1 ip4:205.201.128.0/20 ip4:198.2.128.0/18 ?all"],
+  "TXT:_dmarc.northfield.example": ["v=DMARC1; p=quarantine; rua=mailto:dmarc@northfield.example; pct=100"],
+  "TXT:google._domainkey.northfield.example": ["v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq"],
+  "CNAME:k1._domainkey.northfield.example": ["dkim.mcsv.net."]
+}

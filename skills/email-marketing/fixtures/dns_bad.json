@@ -1,0 +1,4 @@
+{
+  "TXT:oldshop.example": ["v=spf1 include:a.example include:b.example +all", "v=spf1 mx ~all"],
+  "TXT:_dmarc.oldshop.example": ["v=DMARC1; p=none"]
+}

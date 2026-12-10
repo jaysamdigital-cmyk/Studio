@@ -1,0 +1,27 @@
+# Example campaign content. Text is plain (escaped); blank lines in `body` make paragraphs.
+template: promo                      # promo | newsletter | welcome
+subject: "Your first bag is on us"
+preheader: "Single origin, roasted this week, at your door in 48 hours."
+from_name: Northfield Coffee
+site_url: https://northfield.coffee
+site_domain: northfield.coffee       # links to this domain get UTM tags
+utm: {source: newsletter, medium: email, campaign: first_bag_free}
+logo_url: https://northfield.coffee/email/logo.png
+hero: {image: "https://northfield.coffee/email/hero-1200.jpg", alt: "A bag of Northfield single-origin beans next to a fresh cup"}
+kicker: This week's roast
+headline: Your morning deserves better beans
+body: |
+  We roast in small batches every Monday and ship the same day, so the coffee in your cup is days old, not months.
+
+  Try a bag on us. Pick a roast, pay for postage, and we'll send the beans free.
+cta: {label: "Claim your free bag", url: "https://northfield.coffee/first-bag"}
+fine_print: One free bag per household. Postage £3.50. Offer ends 31 December.
+items:
+  - {title: Single origin, text: "Traceable farms, named on every bag."}
+  - {title: Roasted Monday, text: "Shipped the same day, at your door in 48 hours."}
+  - {title: Pause anytime, text: "Skip or cancel a delivery in two clicks."}
+footer:
+  reason: You're receiving this because you signed up at northfield.coffee.
+  address: 12 Mill Lane, Leeds LS1 4AB, United Kingdom
+  unsubscribe_url: "{{unsubscribe_url}}"    # ESP merge tag (Mailchimp *|UNSUB|*, Brevo {{ unsubscribe }}, Listmonk {{ UnsubscribeURL }})
+  preferences_url: "https://northfield.coffee/account/emails"

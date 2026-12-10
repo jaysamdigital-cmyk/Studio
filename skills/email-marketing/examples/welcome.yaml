@@ -1,0 +1,19 @@
+template: welcome
+subject: "Welcome to Northfield"
+preheader: "Here's how your first delivery works."
+from_name: Northfield Coffee
+site_url: https://northfield.coffee
+site_domain: northfield.coffee
+utm: {source: lifecycle, medium: email, campaign: welcome_1}
+headline: Welcome. Your first roast is on its way soon.
+body: |
+  Thanks for joining. Here's what happens next, so there are no surprises.
+items:
+  - {title: "We roast on Monday.", text: "Your beans are roasted to order, never from a warehouse shelf."}
+  - {title: "We ship the same day.", text: "Tracked delivery, usually within 48 hours."}
+  - {title: "You stay in control.", text: "Skip, pause or change your roast from your account at any time."}
+cta: {label: "Choose your roast", url: "https://northfield.coffee/account"}
+footer:
+  reason: You're receiving this because you created an account at northfield.coffee.
+  address: 12 Mill Lane, Leeds LS1 4AB, United Kingdom
+  unsubscribe_url: "{{unsubscribe_url}}"

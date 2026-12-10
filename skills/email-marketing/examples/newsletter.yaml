@@ -1,0 +1,21 @@
+template: newsletter
+subject: "December at Northfield: three new roasts"
+preheader: "A Kenyan that tastes like blackcurrant, a decaf worth drinking, and holiday shipping dates."
+from_name: Northfield Coffee
+site_url: https://northfield.coffee
+site_domain: northfield.coffee
+utm: {source: newsletter, medium: email, campaign: dec_newsletter}
+kicker: The Northfield letter · December
+headline: Three new roasts for the dark mornings
+body: |
+  Short days, long brews. Here's what's coming out of the roaster this month, and the last dates to order for delivery before the holidays.
+items:
+  - {title: "Kenya Kiambu AA", text: "Bright and juicy, like blackcurrant and lime. Our pick for a filter brew.", url: "https://northfield.coffee/kenya", image: "https://northfield.coffee/email/kenya.jpg", alt: "Kenya Kiambu AA beans"}
+  - {title: "Swiss Water decaf", text: "Chocolate and hazelnut, no caffeine, no chemicals. Good after 4 pm.", url: "https://northfield.coffee/decaf"}
+  - {title: "Holiday shipping", text: "Order by 18 December for UK delivery before Christmas.", url: "https://northfield.coffee/delivery", link_label: "See delivery dates"}
+cta: {label: "Shop this month's roasts", url: "https://northfield.coffee/shop"}
+footer:
+  reason: You're receiving this because you subscribed to the Northfield letter.
+  address: 12 Mill Lane, Leeds LS1 4AB, United Kingdom
+  unsubscribe_url: "{{unsubscribe_url}}"
+  view_online_url: "{{archive_url}}"

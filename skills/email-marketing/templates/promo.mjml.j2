@@ -1,0 +1,24 @@
+{% extends "_layout.mjml.j2" %}
+{% block body %}
+    {% if hero %}<mj-section><mj-column><mj-image src="{{ hero.image }}" alt="{{ hero.alt }}" href="{{ cta.url|utm }}" /></mj-column></mj-section>{% endif %}
+    <mj-section padding="32px 0 8px">
+      <mj-column>
+        {% if kicker %}<mj-text color="{{ c.accent_text }}" font-size="13px" font-weight="700" padding="0 32px 8px">{{ kicker|upper }}</mj-text>{% endif %}
+        <mj-text font-size="30px" line-height="1.2" font-weight="800">{{ headline }}</mj-text>
+        {% for p in body_paragraphs %}<mj-text>{{ p }}</mj-text>{% endfor %}
+        <mj-button href="{{ cta.url|utm }}" align="left">{{ cta.label }}</mj-button>
+        {% if fine_print %}<mj-text color="{{ c.muted }}" font-size="13px" line-height="1.5">{{ fine_print }}</mj-text>{% endif %}
+      </mj-column>
+    </mj-section>
+    {% if items %}
+    <mj-section padding="0 16px 24px">
+      {% for it in items %}
+      <mj-column width="{{ (100 / items|length)|round(2) }}%">
+        {% if it.image %}<mj-image src="{{ it.image }}" alt="{{ it.alt|default(it.title) }}" padding="0 16px 12px" border-radius="{{ radius }}px" />{% endif %}
+        <mj-text font-size="{{ 20 if items|length < 3 else 17 }}px" line-height="1.3" font-weight="700" padding="0 16px 4px">{{ it.title }}</mj-text>
+        <mj-text padding="0 16px 16px" font-size="15px">{{ it.text }}</mj-text>
+      </mj-column>
+      {% endfor %}
+    </mj-section>
+    {% endif %}
+{% endblock %}

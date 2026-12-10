@@ -32,6 +32,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | Brand new client / rebrand | business-ops client → brand-kit → social-graphics templates |
 | Website / landing page | web-build → seo-audit → web-qa → cloudflare-deploy (preview first) |
 | Paid ads | ads-campaigns (validate, PAUSED) → social-graphics / motion-graphics creatives → analytics-report |
+| Email campaign / newsletter / welcome flow / "emails go to spam" | email-marketing (build → lint → preview; auth for the domain) → ESP draft (approval to send) |
 | Organic social | social-publishing calendar → social-graphics / longform-to-shorts → lint → Postiz drafts |
 | Reporting | analytics-report (+ seo-audit for SEO clients) |
 | New business | lead-gen → business-ops proposal/quote |
