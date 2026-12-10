@@ -63,6 +63,19 @@ def two_pass(inp, out, chain, lufs, tp):
         run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", inp, "-vn", "-af", pre.rstrip(",") or "anull",
              "-c:a", "pcm_f32le", "-ar", "48000", mid])
         m = measure(mid)
+        # linear loudnorm needs headroom: if the gain to target would push true peak over the ceiling, ffmpeg silently
+        # falls back to dynamic mode, which undershoots on short clips (a 6.8 s VO landed at -15.3 for a -14 target).
+        # So apply the gain through a limiter first, then re-measure; the linear pass is then only a small trim.
+        for _ in range(2):
+            gain = lufs - m["lufs"]
+            if m["true_peak"] + gain <= tp - 0.3:
+                break
+            lim = os.path.join(td, "lim.wav")
+            run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", mid, "-af",
+                 f"volume={gain:.2f}dB,alimiter=limit={10 ** ((tp - 1.5) / 20):.4f}:attack=1:release=60:level=disabled",
+                 "-c:a", "pcm_f32le", "-ar", "48000", lim])
+            os.replace(lim, mid)
+            m = measure(mid)
         ln = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={m['lufs']}:measured_TP={m['true_peak']}:"
               f"measured_LRA={m['lra']}:measured_thresh={m['thresh']}:offset={m['offset']}:linear=true")
         # limiter after loudnorm keeps the *encoded* file under the ceiling (AAC/MP3 overshoot ~0.5-1 dB)
