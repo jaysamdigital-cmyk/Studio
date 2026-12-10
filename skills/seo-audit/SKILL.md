@@ -12,6 +12,20 @@ python3 skills/seo-audit/scripts/seo_audit.py https://client.com --check-externa
 ```
 Outputs `report.md` (issues grouped and ranked, health score), `pages.csv` (one row per URL: status, title/description length, H1, words, canonical, schema types), `issues.csv` (every issue with URL; good for a fix tracker). Verified against a fixture with planted problems (`fixtures/bad-site`): all 19 detected.
 
+## Local SEO pack (`scripts/local_seo.py`)
+For businesses that serve an area (trades, clinics, restaurants, shops). Fill `business.yaml` (canonical NAP, hours, one
+entry per location, and a `gbp:` block copied by a human from the Business Profile dashboard) and `citations.csv`
+(one row per directory listing). Example: `examples/local/`. Read `references/local-seo.md` first.
+```bash
+S=skills/seo-audit/scripts/local_seo.py; E=skills/seo-audit/examples/local
+python3 $S nap $E/business.yaml $E/citations.csv [--fetch]   # NAP mismatches (name stuffing, old address/phone); --fetch reads public listing pages politely
+python3 $S schema $E/business.yaml --out schema/             # LocalBusiness JSON-LD per location + missing fields
+python3 $S pages $E/business.yaml dist/                      # location pages: city in title/H1/copy, schema+NAP, map link, thin/doorway pages
+python3 $S report $E/business.yaml --nap nap.json --pages pages.json --out local-seo.md   # six-pillar scorecard, top-5 fixes, GBP checklist, review plan, citations (uk/us/de)
+```
+Tested on the fictional two-location example: found the keyword-stuffed Facebook name, an old address and phone on one
+directory, an empty listing, a 96% city-swapped doorway page and a bare location page; scorecard and fixes reviewed.
+
 ## Turning an audit into deliverables
 1. Run the crawl + `web-qa` (performance/accessibility) on the same site.
 2. Group fixes by owner (dev, content, client) and effort; the high-severity rows first.

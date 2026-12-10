@@ -1,0 +1,39 @@
+# Fictional example. Canonical NAP + per-location GBP facts (filled by a human from the GBP dashboard).
+name: Northfield Plumbing
+website: https://northfield-plumbing.example
+type: Plumber
+market: uk
+country_code: "44"
+price_range: "££"
+same_as: [https://www.facebook.com/northfieldplumbing.example]
+hours: {mo: "08:00-18:00", tu: "08:00-18:00", we: "08:00-18:00", th: "08:00-18:00", fr: "08:00-17:00", sa: "09:00-13:00", su: closed}
+locations:
+  - id: leeds
+    city: Leeds
+    phone: "0113 496 0000"
+    address: "12 Kirkgate, Leeds LS2 7DJ"
+    postal: {streetAddress: "12 Kirkgate", addressLocality: Leeds, postalCode: LS2 7DJ, addressCountry: GB}
+    geo: [53.7966, -1.5393]
+    url: https://northfield-plumbing.example/leeds/
+    page: leeds
+    area_served: [Leeds, Headingley, Roundhay, Horsforth]
+    local_content: [boiler-guide-leeds, headingley-bathroom-case-study]
+    local_links: [leeds-chamber]
+    gbp:
+      verified: true
+      primary_category: Plumber
+      secondary_categories: [Heating contractor]
+      description: "Family-run plumbing and heating in Leeds since 2009."
+      hours: true
+      services: [Boiler repair, Bathroom fitting]
+      photos: 14
+      posts_30d: 0
+      reviews: {count: 38, rating: 4.7, per_month: 2, response_rate: 0.4}
+  - id: york
+    city: York
+    phone: "01904 496000"
+    address: "3 Micklegate, York YO1 6JH"
+    postal: {streetAddress: "3 Micklegate", addressLocality: York, postalCode: YO1 6JH, addressCountry: GB}
+    url: https://northfield-plumbing.example/york/
+    page: york
+    gbp: {}
