@@ -22,7 +22,8 @@
         "./skills/audio-post",
         "./skills/longform-to-shorts",
         "./skills/manim-explainer",
-        "./skills/hyperframes-house"
+        "./skills/hyperframes-house",
+        "./skills/voiceover"
       ]
     },
     {

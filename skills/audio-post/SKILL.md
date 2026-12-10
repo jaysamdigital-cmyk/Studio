@@ -14,7 +14,14 @@ $A duck vo_clean.wav music.mp3 mix.wav --music-db -12 # music dips under speech
 $A sfx cues.json sfx_mix.wav --bed mix.wav --frame-late   # real SFX, peaks aligned to cue times
 $A master final.mp4 final_master.mp4 --target social  # two-pass loudnorm + true-peak limiter
 $A measure final_master.mp4 --target social           # verify on the ENCODED file
+~/.venvs/stems/bin/python skills/audio-post/scripts/stems.py split song.mp3 --out stems      # vocals/drums/bass/other
+~/.venvs/stems/bin/python skills/audio-post/scripts/stems.py split interview.mp4 --two vocals # voice vs everything else
 ```
+
+## Stem separation (`scripts/stems.py`, Demucs v4)
+Setup: `uv venv -p 3.12 ~/.venvs/stems && VIRTUAL_ENV=~/.venvs/stems uv pip install demucs==4.0.1 soundfile` (pulls PyTorch; on a laptop prefer the CPU build: `uv pip install torch --index-url https://download.pytorch.org/whl/cpu`, ~10x smaller). Weights come from dl.fbaipublicfiles.com on first run.
+The wrapper reads audio with ffmpeg and writes with soundfile, so the `demucs` CLI's broken torchaudio save (needs torchcodec) doesn't matter. Uses: isolate dialogue from a music bed, make instrumentals, drums for beat cutting. Only process audio the client has rights to.
+Tested: voice + CC0 room tone/typing at equal loudness, 10 s → vocals 15.5 dB SDR (raw mix -7.6 dB), background 20.8 dB, ~8 s on CPU.
 
 ## Delivery targets
 | target | LUFS | true peak | use |

@@ -14,8 +14,7 @@
 | Meta Business account | Ads MCP OAuth | Meta campaign pushes |
 | Postiz (self-host via Docker, or cloud) + API key | scheduler | social-publishing live test |
 | Local machine with Blender 4.2+/5.x (GPU) | EEVEE, Blender MCP, faster renders | blender-3d MCP workflow |
-| Local GPU machine (NVIDIA 12–24 GB or Apple Silicon) | music/voice models (ACE-Step, YuE, Qwen3-TTS, Voicebox) | AI music beds, voiceovers |
-| Local machine with faster-whisper or whisper.cpp model | model downloads blocked in cloud | captions transcription |
+| Local GPU machine (NVIDIA 12–24 GB or Apple Silicon) | music models and voice cloning (ACE-Step, YuE, Qwen3-TTS, Voicebox) | AI music beds, cloned/expressive voices (Kokoro voiceover already works on CPU) |
 | Remotion company licence if the agency grows past 3 people | licence | motion-graphics |
 | Lawyer review of terms of business | legal | business-ops SOW |
 
@@ -45,6 +44,8 @@
 - `hyperframes-house` finished: review found and fixed duplicated hook text, CLI variable overrides not reaching scene scripts, double word gaps, small landscape list. 9:16 + 16:9 + override renders reviewed (8/10).
 - New `cutout` skill (rembg 2.0.67, MIT): product squares with shadow, portraits, masks, video with alpha. Tested on CC0/public-domain samples.
 - `longform-to-shorts` speaker tracking: `scripts/track.py` (OpenCV YuNet face detector, dead-zone virtual camera, snaps on cuts) + `make --mode track`. Tested on a synthetic moving-face clip with a hard cut.
+- Studio environment also allows us.aws.cdn.hf.co (Hugging Face file CDN) and download.pytorch.org. download-r2.pytorch.org is still blocked (CPU torch wheels redirect there); the PyPI CUDA build of torch works on CPU but is 5 GB.
+- New `voiceover` skill (Kokoro-82M via kokoro-onnx, CPU). Transcription now works in the cloud: fixed faster-whisper + PyAV 19 incompatibility in `captions/transcribe.py` (samples passed directly). `audio-post/stems.py` (Demucs v4) tested: vocals 15.5 dB SDR.
 
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).

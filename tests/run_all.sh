@@ -74,6 +74,15 @@ if [[ "${1:-}" == "--full" ]]; then
     ffmpeg -v error -y -f lavfi -i color=c=gray:s=1280x720:r=25:d=4 -loop 1 -t 4 -i face.png -filter_complex "[1]scale=300:-1[f];[0][f]overlay=x='100+t*200':y=200" -t 4 -pix_fmt yuv420p mov.mp4
     t speaker-track bash -c "'$VPY' '$S/longform-to-shorts/scripts/track.py' auto mov.mp4 mov_916.mp4 && python3 -c \"import json; d=json.load(open('mov_916.track.json')); assert d['face_coverage']>0.9 and d['samples'][-1]['cx']>d['samples'][0]['cx']+300, d['face_coverage']\""
   else skip cutout+speaker-track "no vision venv (set VISION_PYTHON)"; fi
+  APY=${AUDIO_PYTHON:-$HOME/.venvs/audio/bin/python}
+  if [[ -x "$APY" ]] && "$APY" -c "import kokoro_onnx, faster_whisper" 2>/dev/null; then
+    t voiceover-roundtrip bash -c "'$APY' '$S/voiceover/scripts/tts.py' say 'Fresh coffee at your door in two days.' --out kvo.wav --voice af_heart --words && python3 -c \"import json; w=' '.join(x['text'] for x in json.load(open('kvo.words.json'))['words']).lower(); assert 'coffee' in w and 'door' in w, w\""
+  else skip voiceover "no audio venv (set AUDIO_PYTHON)"; fi
+  SPY=${STEMS_PYTHON:-$HOME/.venvs/stems/bin/python}
+  if [[ -x "$SPY" ]] && "$SPY" -c "import demucs, soundfile" 2>/dev/null; then
+    ffmpeg -v error -y -f lavfi -i "sine=f=440:d=4" -f lavfi -i "anoisesrc=d=4:a=0.05" -filter_complex amix=2 -ac 2 -ar 44100 tone.wav
+    t stems bash -c "'$SPY' '$S/audio-post/scripts/stems.py' split tone.wav --two vocals --out st && test -s st/tone/no_vocals.wav"
+  else skip stems "no stems venv (set STEMS_PYTHON)"; fi
   have npx && t hyperframes-house bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfh && bash '$S/hyperframes-house/scripts/render.sh' hfh --quality draft --name t && ls hfh/renders/t_v1.mp4" || skip hyperframes-house "no node"
   have npx && t motion-graphics bash "$S/motion-graphics/scripts/render_promo.sh" "$S/motion-graphics/template/src/promo.json" promo.mp4 --frames=0-20 || skip motion-graphics "no node"
 fi

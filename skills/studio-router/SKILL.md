@@ -13,6 +13,8 @@ description: Start here for any agency job described in plain words ("make an ad
 | Brief / asset signal | Skills |
 |---|---|
 | Long recording (podcast, webinar, YouTube, talk) | longform-to-shorts (`--mode track` follows the speaker) → captions → audio-post → video-edit |
+| Script but no voice (narration, explainer, ad variants) | voiceover (Kokoro; samples for the client to pick) → captions → audio-post duck/master |
+| Music bed we can't use / need the voice alone / instrumental | audio-post stems.py (Demucs) |
 | Raw talking head / voiceover | audio-post voice → captions → video-edit (music --duck) |
 | Product photos only | cutout (clean/white/transparent) → video-edit slideshow or motion-graphics → social-graphics (static ads) |
 | "Remove the background" / marketplace listing images / person cut-out thumbnail | cutout → social-graphics |

@@ -48,3 +48,6 @@ Captions must not cover the face, must be readable at 360 px wide, and must neve
 ## Alternatives
 - Remotion `@remotion/captions` + `createTikTokStyleCaptions()` when the whole edit is a Remotion composition (see the Motion-Studio repo's `caption-animation` and `remotion-captions` skills).
 - Hosted APIs (AssemblyAI, Deepgram, OpenAI transcription) are faster for long content but send client audio to a third party: get client consent first.
+
+## Transcription tested
+faster-whisper 1.2.1 (`small`, int8, CPU) in a cloud session once Hugging Face hosts were allowed (`huggingface.co`, `us.aws.cdn.hf.co` and the xethub hosts): an 11 s voiceover came back word for word in ~7 s. `transcribe.py` passes decoded samples to faster-whisper because PyAV 19 breaks its file decoder (`metadata_errors` error).

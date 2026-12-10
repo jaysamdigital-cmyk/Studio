@@ -25,7 +25,11 @@ def extract_audio(src, wav):
 def fw(wav, model, lang):
     from faster_whisper import WhisperModel
     m = WhisperModel(model or "small", device="auto", compute_type="int8")
-    segs, info = m.transcribe(wav, word_timestamps=True, language=lang, vad_filter=True)
+    import wave
+    import numpy as np
+    with wave.open(wav) as w:   # pass samples, not a path: newer PyAV releases break faster-whisper's own decoder
+        audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    segs, info = m.transcribe(audio, word_timestamps=True, language=lang, vad_filter=True)
     words = [{"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3), "p": round(w.probability, 3)}
              for s in segs for w in (s.words or [])]
     return info.language, words
