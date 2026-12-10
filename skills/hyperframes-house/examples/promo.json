@@ -1,0 +1,17 @@
+{
+  "format": "9:16",
+  "fps": 30,
+  "brand": {
+    "name": "Northfield Coffee",
+    "colors": {"bg": "#F4EFE6", "ink": "#1E1B18", "accent": "#C8553D", "alt": "#2F4B3A"},
+    "font": "Inter",
+    "fontFile": null,
+    "logo": null
+  },
+  "scenes": [
+    {"type": "hook", "text": "Your morning deserves better beans"},
+    {"type": "points", "title": "Roasted this week", "items": ["Single origin", "Small batch", "Delivered fresh"]},
+    {"type": "stat", "value": 48, "suffix": "h", "label": "from roaster to your door"},
+    {"type": "cta", "text": "First bag free", "sub": "northfield.coffee"}
+  ]
+}

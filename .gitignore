@@ -26,3 +26,4 @@ dist/
 __pycache__/
 *.pyc
 .venv/
+skills/hyperframes-house/.cache/
