@@ -45,6 +45,10 @@ PY
 t hyperframes-build bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfb --format 1:1 && test -s hfb/index.html && ! grep -q 'data-var-text=\"s1_text' hfb/compositions/s1-hook.html"
 t email-build bash -c "python3 '$S/email-marketing/scripts/email_tool.py' build '$S/email-marketing/examples/promo.yaml' --brand brand.json --out em && python3 '$S/email-marketing/scripts/email_tool.py' lint em/promo.html --site northfield.coffee"
 t email-auth bash -c "python3 '$S/email-marketing/scripts/email_tool.py' auth northfield.example --records '$S/email-marketing/fixtures/dns_good.json' && ! python3 '$S/email-marketing/scripts/email_tool.py' auth oldshop.example --records '$S/email-marketing/fixtures/dns_bad.json'"
+if have gs && have pdffonts && have npx && python3 -c "import pypdf" 2>/dev/null; then
+  sed -e 's/{{name}}/Test Name/;s/{{role}}/Role/;s/{{email}}/a@example.com/;s/{{phone}}/0000/;s/{{web}}/example.com/' "$S/print-ready/templates/business-card.html" > card.html
+  t print-ready bash -c "python3 '$S/print-ready/scripts/printpdf.py' build card.html --size bc-uk --out card.pdf --marks --cmyk && python3 '$S/print-ready/scripts/printpdf.py' check card.pdf --size bc-uk && python3 '$S/print-ready/scripts/printpdf.py' build card.html --size bc-uk --out rgb.pdf && python3 '$S/print-ready/scripts/printpdf.py' check rgb.pdf --size bc-uk | grep -q 'WARN  colour'"
+else skip print-ready "needs ghostscript, poppler-utils, pypdf, node"; fi
 t shorts-find bash -c "python3 '$S/longform-to-shorts/scripts/shorts.py' find lts_words.json --count 2 --min 5 --max 12 --out moments.json && python3 -c \"import json; m=json.load(open('moments.json')); assert m and not any('Thanks' in x['text'] or 'welcome' in x['text'] for x in m), m\""
 t sfx-library python3 -c "import json; d=json.load(open('$S/audio-post/sfx/library.json')); import os; assert len(d['sounds'])>=100 and all(os.path.exists(os.path.join('$S/audio-post/sfx', s['file'])) for s in d['sounds'])"
 t mcp-config python3 "$S/mcp-setup/scripts/check_mcp.py" "$S/mcp-setup/mcp.json.example"

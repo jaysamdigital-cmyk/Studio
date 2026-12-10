@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Business card front. Page = trim + bleed. Backgrounds run to the page edge; text stays inside .safe. -->
+<style>
+  body{font-family:"DejaVu Sans",Arial,sans-serif;position:relative;overflow:hidden;background:#0f1b2d;color:#fff}
+  .band{position:absolute;left:0;right:0;bottom:0;height:calc(var(--bleed) + 14mm);background:#ff6b35}
+  .safe{display:flex;flex-direction:column;justify-content:space-between}
+  .name{font-size:13pt;font-weight:700;letter-spacing:.02em;margin:0}
+  .role{font-size:7.5pt;opacity:.8;margin:1mm 0 0}
+  .contact{font-size:6.8pt;line-height:1.45;color:#0f1b2d;font-weight:600}
+</style></head>
+<body><div class="band"></div>
+<div class="safe">
+  <div><p class="name">{{name}}</p><p class="role">{{role}}</p></div>
+  <div class="contact">{{email}}<br>{{phone}} · {{web}}</div>
+</div></body></html>

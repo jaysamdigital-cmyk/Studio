@@ -19,6 +19,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | Raw talking head / voiceover | auto-editor jump cuts (timeline for an editor) or audio-post silence → audio-post voice → captions → video-edit (music --duck) |
 | Product photos only | cutout (clean/white/transparent) → video-edit slideshow or motion-graphics → social-graphics (static ads) |
 | "Remove the background" / marketplace listing images / person cut-out thumbnail | cutout → social-graphics |
+| Business cards, flyers, posters, banners for a printer ("print-ready", CMYK, bleed) | brand-kit → print-ready |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |
 | Promo / ad / explainer from scratch | motion-craft → motion-graphics (React) or hyperframes-house (HTML, swappable copy per render) (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
 | Product / SaaS launch or demo video | hyperframes (+ motion-doctrine, cut-the-curve, oversized-cursor) or video-shotcraft (from a website) or openscreen-demo (from a screen recording) |

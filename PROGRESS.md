@@ -43,6 +43,7 @@
 - New "Studio" cloud environment (personal) allows Hugging Face, dl.fbaipublicfiles.com and ambientcg.com; tested downloads from all three.
 - `hyperframes-house` finished: review found and fixed duplicated hook text, CLI variable overrides not reaching scene scripts, double word gaps, small landscape list. 9:16 + 16:9 + override renders reviewed (8/10).
 - New `cutout` skill (rembg 2.0.67, MIT): product squares with shadow, portraits, masks, video with alpha. Tested on CC0/public-domain samples.
+- New `print-ready` skill: HTML → PDF at trim + bleed with crop marks, TrimBox/BleedBox, Ghostscript CMYK and a preflight (fonts, ppi, RGB objects, total ink). Tested on a business card and an A5 flyer. Needs `ghostscript` + `poppler-utils` on the machine (installed in the sandbox only). Real jobs need the printer's ICC profile.
 - `longform-to-shorts` speaker tracking: `scripts/track.py` (OpenCV YuNet face detector, dead-zone virtual camera, snaps on cuts) + `make --mode track`. Tested on a synthetic moving-face clip with a hard cut.
 - Studio environment also allows us.aws.cdn.hf.co (Hugging Face file CDN) and download.pytorch.org. download-r2.pytorch.org is still blocked (CPU torch wheels redirect there); the PyPI CUDA build of torch works on CPU but is 5 GB.
 - New `voiceover` skill (Kokoro-82M via kokoro-onnx, CPU). Transcription now works in the cloud: fixed faster-whisper + PyAV 19 incompatibility in `captions/transcribe.py` (samples passed directly). `audio-post/stems.py` (Demucs v4) tested: vocals 15.5 dB SDR.
