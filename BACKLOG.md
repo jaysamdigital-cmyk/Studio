@@ -21,11 +21,9 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P2 | VFX | Planar/point tracking + screen replacement, Natron (GPL) vs Blender compositor (chroma key done in video-edit) | |
 | P2 | CRM | Lightweight CRM: Twenty (AGPL), EspoCRM (AGPL), or Notion/Airtable | sync with `_pipeline.csv` |
 | P2 | Business | Accounting: Invoice Ninja (self-host), FreeAgent/Xero APIs; e-sign: Docuseal (AGPL) | |
-| P2 | Analytics | Privacy-friendly analytics for client sites: Plausible CE (AGPL), Umami (MIT); Cloudflare Web Analytics | |
 | P2 | Ads | Google Ads scripts library (pacing, anomaly alerts); Meta Conversions API via Worker | |
 | P3 | SEO | Local SEO: GBP posts, citations; keyword research data sources (free tiers) | |
 | P3 | Social | Platform limit re-check (yearly), YouTube upload API, TikTok Content Posting API | |
 | P3 | Agents | Agent SDK automations: scheduled reports, monitoring client sites, inbox triage | Claude Agent SDK, cloud scheduled tasks |
-| P3 | Legal | GDPR toolkit: cookie banner (Klaro, BSD), privacy policy template, DPA template | not legal advice |
 | P3 | Print | Print-ready PDFs (CMYK, bleed) | Scribus (GPL), ghostscript |
 | P3 | Freelance | Upwork/Fiverr profile + gig copy pack using portfolio pieces | manual submission only |

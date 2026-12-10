@@ -17,7 +17,8 @@ skills/cloudflare-deploy/scripts/deploy_pages.sh clients/acme/site acme-site --b
 
 ## What the starter includes (tested: builds, QA 0 serious issues, SEO 99/100, form validated locally)
 - `src/site.json`: one content file (name, URL, tagline, hero, features, testimonials, FAQ, contact, analytics IDs, Turnstile key).
-- `src/layouts/Base.astro`: title template, description, canonical, OG/Twitter tags, `LocalBusiness`/`Organization` + `FAQPage` JSON-LD, favicons, skip link, optional Plausible analytics.
+- `src/layouts/Base.astro`: title template, description, canonical, OG/Twitter tags, `LocalBusiness`/`Organization` + `FAQPage` JSON-LD, favicons, skip link, footer links to privacy/cookies.
+- Analytics and consent (`site.json` `analytics` + `legal`): cookieless Plausible / Umami / Cloudflare Web Analytics load directly; GA4 and Meta Pixel load **only after opt-in** through `Consent.astro` (equal Accept/Reject, per-category, Consent Mode v2, reopen from the footer). `/privacy/` and `/cookies/` are generated from the same tool list. See `references/privacy-compliance.md`.
 - `src/pages/index.astro`: hero, features, testimonial band, FAQ (`<details>`), contact form with honeypot and optional Turnstile; `404.astro`, `thanks.astro` (noindex, excluded from sitemap).
 - `src/styles/brand.css` (from `brand-kit export`) + `global.css` (fluid type, responsive grid, focus states, reduced motion). Buttons use `accent_strong` and eyebrows `accent_text`, so WCAG AA holds for any brand.
 - `functions/api/contact.ts`: validation, honeypot, Turnstile check, D1 insert and webhook forward.
@@ -36,6 +37,9 @@ Create `src/pages/<slug>.astro` using `<Base title="..." description="...">`. On
 
 ## Full-stack apps
 For client portals, dashboards or SaaS-like builds, use Astro/Next.js/SvelteKit with Cloudflare Workers + D1/R2, or Supabase (Postgres + auth). Scope these as separate projects with their own repo, tests and security review.
+
+## Privacy and analytics (tested)
+Default to a cookieless option (no banner). If ads need GA4 or a Pixel, set the IDs and the banner appears by itself. Fill in `legal`, have the client check `/privacy/` and `/cookies/`, then set `legal.reviewed: true` (the build warns until you do). Before launch, and after adding any script: `NODE_PATH=$(npm root -g) node skills/web-build/scripts/consent_check.cjs dist` (fails if GA/Meta/TikTok/LinkedIn/Hotjar/Clarity load before consent or after Reject). Browser test: no tracker requests before consent or after Reject; GA4 only after "analytics only"; GA4 + Pixel after Accept. The banner was reviewed at 390 px and 1280 px, and SEO scored 98/100 with the new pages.
 
 ## Rules
 - Run `web-qa` and `seo-audit` before every client handoff; fix all critical/serious issues.

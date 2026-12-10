@@ -1,0 +1,57 @@
+---
+// Cookie consent (UK GDPR/PECR, EU ePrivacy): nothing non-essential loads before a choice; Reject is as easy as Accept;
+// the choice can be changed any time (footer "Cookie settings"); Google Consent Mode v2 defaults to denied.
+import site from '../site.json';
+import {needsConsent, consentCategories} from '../lib/tracking';
+const an: any = site.analytics ?? {};
+const cfg = {ga4: an.ga4 || '', pixel: an.metaPixel || '', version: (site as any).legal?.consentVersion ?? 1};
+---
+{needsConsent && (
+  <div id="consent" class="consent" role="region" aria-label="Cookie choices" hidden>
+    <p><strong>Cookies.</strong> We'd like to use {consentCategories.includes('analytics') && 'analytics'}{consentCategories.length > 1 && ' and '}{consentCategories.includes('marketing') && 'advertising'} cookies to understand how the site is used{consentCategories.includes('marketing') && ' and measure our ads'}. They're off unless you agree. <a href="/cookies/">Cookie policy</a></p>
+    <details class="consent-more">
+      <summary>Choose</summary>
+      {consentCategories.includes('analytics') && <label><input type="checkbox" name="analytics" /> Analytics (Google Analytics)</label>}
+      {consentCategories.includes('marketing') && <label><input type="checkbox" name="marketing" /> Advertising (Meta Pixel)</label>}
+      <button type="button" class="btn btn-sm btn-ghost" data-consent="save">Save choices</button>
+    </details>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-sm" data-consent="reject">Reject all</button>
+      <button type="button" class="btn btn-sm" data-consent="accept">Accept all</button>
+    </div>
+  </div>
+  <script is:inline define:vars={{cfg}}>
+    (function () {
+      var KEY = 'consent', box = document.getElementById('consent');
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = window.gtag || gtag;
+      gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+      function load(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+      var loaded = {};
+      function apply(c) {
+        gtag('consent', 'update', {analytics_storage: c.analytics ? 'granted' : 'denied', ad_storage: c.marketing ? 'granted' : 'denied',
+          ad_user_data: c.marketing ? 'granted' : 'denied', ad_personalization: c.marketing ? 'granted' : 'denied'});
+        if (c.analytics && cfg.ga4 && !loaded.ga4) { loaded.ga4 = 1; load('https://www.googletagmanager.com/gtag/js?id=' + cfg.ga4); gtag('js', new Date()); gtag('config', cfg.ga4); }
+        if (c.marketing && cfg.pixel && !loaded.pixel) { loaded.pixel = 1;
+          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', cfg.pixel); fbq('track', 'PageView'); }
+      }
+      function save(c) { saved = c; c.v = cfg.version; c.ts = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(c)); box.hidden = true; apply(c);
+        if (!c.analytics && loaded.ga4 || !c.marketing && loaded.pixel) location.reload(); }   // withdrawing consent stops trackers already loaded
+      var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (saved && saved.v === cfg.version) apply(saved); else box.hidden = false;
+      box.addEventListener('click', function (e) {
+        var k = e.target.getAttribute && e.target.getAttribute('data-consent'); if (!k) return;
+        if (k === 'accept') save({analytics: true, marketing: true});
+        if (k === 'reject') save({analytics: false, marketing: false});
+        if (k === 'save') save({analytics: !!(box.querySelector('[name=analytics]') || {}).checked, marketing: !!(box.querySelector('[name=marketing]') || {}).checked});
+      });
+      document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-cookie-settings]')) { e.preventDefault(); var c = saved || {};
+          ['analytics', 'marketing'].forEach(function (n) { var i = box.querySelector('[name=' + n + ']'); if (i) i.checked = !!c[n]; });
+          box.hidden = false; box.querySelector('button').focus(); }
+      });
+    })();
+  </script>
+)}

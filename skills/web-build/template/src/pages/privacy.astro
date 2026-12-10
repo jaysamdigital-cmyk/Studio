@@ -1,0 +1,41 @@
+---
+// Privacy notice generated from site.json + lib/tracking.ts. A starting point, NOT legal advice: the client (the data
+// controller) must check it describes what they really do. Set legal.reviewed=true once they have.
+import Base from '../layouts/Base.astro';
+import site from '../site.json';
+import {tools} from '../lib/tracking';
+const L: any = (site as any).legal ?? {};
+if (!L.reviewed) console.warn('[privacy] legal.reviewed is false: get the client to check /privacy and /cookies before launch');
+const a = site.contact.address;
+const uk = a.country === 'GB';
+const authority = uk ? {name: "the Information Commissioner's Office (ICO)", url: 'https://ico.org.uk/make-a-complaint/'} : {name: 'your local data protection authority', url: 'https://www.edpb.europa.eu/about-edpb/about-edpb/members_en'};
+const processors = tools.filter((t) => t.id !== 'turnstile' || site.turnstileSiteKey);
+---
+<Base title="Privacy notice" description={`How ${site.name} collects, uses, shares and protects your personal data, and how to use your privacy rights.`}>
+  <article class="wrap prose">
+    <h1>Privacy notice</h1>
+    <p class="muted">Last updated {L.updated ?? new Date().toISOString().slice(0, 10)}</p>
+    <h2>Who we are</h2>
+    <p>{L.entity ?? site.name}{L.companyNumber && `, company number ${L.companyNumber}`}, {a.street}, {a.city} {a.postcode}, is the controller of the personal data described here.{L.icoNumber && ` ICO registration: ${L.icoNumber}.`} Contact us about privacy at <a href={`mailto:${L.privacyEmail ?? site.contact.email}`}>{L.privacyEmail ?? site.contact.email}</a>.</p>
+    <h2>What we collect and why</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Purpose</th><th>Lawful basis</th><th>Kept for</th></tr></thead>
+      <tbody>
+        <tr><td>Name, email, phone and message you send through the contact form</td><td>Replying to your enquiry and providing quotes</td><td>Legitimate interests / steps before a contract</td><td>{L.retentionContactMonths ?? 24} months after our last contact, unless you become a customer</td></tr>
+        <tr><td>Technical data (IP address, browser, pages requested)</td><td>Delivering and securing the website</td><td>Legitimate interests</td><td>Server logs: up to 30 days</td></tr>
+        {tools.some((t) => ['plausible', 'umami', 'cfwa'].includes(t.id)) && <tr><td>Anonymous visit statistics (no cookies, no personal profile)</td><td>Understanding which pages are useful</td><td>Legitimate interests</td><td>Aggregated statistics only</td></tr>}
+        {tools.some((t) => t.consent === 'analytics') && <tr><td>Analytics cookies and device identifiers</td><td>Detailed visit statistics</td><td>Your consent (cookie banner)</td><td>Up to 14 months</td></tr>}
+        {tools.some((t) => t.consent === 'marketing') && <tr><td>Advertising cookies and identifiers</td><td>Measuring and targeting our ads</td><td>Your consent (cookie banner)</td><td>Up to 3 months (cookie); per the ad platform's policy</td></tr>}
+      </tbody>
+    </table>
+    <p>We don't sell your data or use it for automated decisions with legal effects.</p>
+    <h2>Who we share it with</h2>
+    <p>Only with service providers who process it on our behalf under contract:</p>
+    <ul>{processors.map((t) => <li><strong>{t.name}</strong> ({t.company}): {t.purpose.charAt(0).toLowerCase() + t.purpose.slice(1)}.{t.transfer && ` Data may be transferred to the ${t.transfer}.`} <a href={t.privacy}>Their privacy policy</a>.</li>)}</ul>
+    <h2>Your rights</h2>
+    <p>You can ask for a copy of your data, to correct or delete it, to restrict or object to how we use it, and to move it to another provider. Where we rely on consent, you can withdraw it at any time ({tools.some((t) => t.consent !== 'none') ? <a href="#" data-cookie-settings>change cookie settings</a> : 'email us'}). We reply within one month.</p>
+    <p>If you're unhappy with how we handle your data, please tell us first. You can also complain to {authority.name}: <a href={authority.url}>{authority.url.replace('https://', '')}</a>.</p>
+    <h2>Cookies</h2>
+    <p>See our <a href="/cookies/">cookie policy</a>.</p>
+  </article>
+</Base>

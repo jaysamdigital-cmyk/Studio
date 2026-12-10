@@ -20,6 +20,8 @@
     {"q": "Can I pause my subscription?", "a": "Yes, pause or cancel any time from your account."},
     {"q": "Do you deliver outside the UK?", "a": "Not yet. We ship to all UK postcodes."}
   ],
-  "analytics": {"plausibleDomain": "", "ga4": ""},
+  "analytics": {"plausibleDomain": "", "umami": {"websiteId": "", "src": "https://cloud.umami.is/script.js"}, "cloudflareBeacon": "", "ga4": "", "metaPixel": ""},
+  "legal": {"entity": "Northfield Coffee Ltd", "companyNumber": "", "icoNumber": "", "privacyEmail": "privacy@northfield.coffee",
+            "updated": "2026-12-10", "retentionContactMonths": 24, "consentVersion": 1, "reviewed": false},
   "turnstileSiteKey": ""
 }

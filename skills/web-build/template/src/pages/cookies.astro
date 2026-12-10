@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../site.json';
+import {tools, needsConsent} from '../lib/tracking';
+const L: any = (site as any).legal ?? {};
+const rows = tools.filter((t) => t.cookies);
+---
+<Base title="Cookie policy" description={`The cookies and similar technologies ${site.name} uses, and how to control them.`}>
+  <article class="wrap prose">
+    <h1>Cookie policy</h1>
+    <p class="muted">Last updated {L.updated ?? new Date().toISOString().slice(0, 10)}</p>
+    <p>Cookies are small files a website stores on your device. {needsConsent ? 'We only set non-essential cookies if you agree in the cookie banner, and you can change your mind at any time.' : 'This website does not set any non-essential cookies, so there is no cookie banner.'}</p>
+    {needsConsent && <p><a href="#" class="btn btn-sm" data-cookie-settings>Change cookie settings</a></p>}
+    <table>
+      <thead><tr><th>Service</th><th>Purpose</th><th>Cookies</th><th>Needs consent?</th></tr></thead>
+      <tbody>{rows.map((t) => <tr><td>{t.name}</td><td>{t.purpose}</td><td>{t.cookies}</td><td>{t.consent === 'none' ? 'No (essential or cookieless)' : 'Yes'}</td></tr>)}</tbody>
+    </table>
+    <p>We also store your cookie choice in your browser's local storage (key <code>consent</code>) so we don't ask again on every page.</p>
+    <p>You can also block or delete cookies in your browser settings. More in our <a href="/privacy/">privacy notice</a>.</p>
+  </article>
+</Base>

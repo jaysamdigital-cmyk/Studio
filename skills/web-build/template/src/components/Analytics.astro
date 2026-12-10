@@ -1,0 +1,8 @@
+---
+// Cookieless analytics load directly. GA4 / Meta Pixel never load here: Consent.astro loads them only after opt-in.
+import site from '../site.json';
+const an: any = site.analytics ?? {};
+---
+{an.plausibleDomain && <script defer data-domain={an.plausibleDomain} src={an.plausibleSrc || 'https://plausible.io/js/script.js'}></script>}
+{an.umami?.websiteId && <script defer src={an.umami.src || 'https://cloud.umami.is/script.js'} data-website-id={an.umami.websiteId}></script>}
+{an.cloudflareBeacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token: an.cloudflareBeacon})}></script>}

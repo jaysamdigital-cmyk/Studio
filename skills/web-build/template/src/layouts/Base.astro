@@ -2,6 +2,9 @@
 import site from '../site.json';
 import '../styles/brand.css';
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import Consent from '../components/Consent.astro';
+import {needsConsent} from '../lib/tracking';
 interface Props { title?: string; description?: string; image?: string; noindex?: boolean; }
 const {title, description = site.description, image = site.ogImage, noindex = false} = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
@@ -39,7 +42,7 @@ const faqLd = site.faq?.length ? {'@context': 'https://schema.org', '@type': 'FA
   <link rel="sitemap" href="/sitemap-index.xml" />
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
-  {site.analytics.plausibleDomain && <script defer data-domain={site.analytics.plausibleDomain} src="https://plausible.io/js/script.js"></script>}
+  <Analytics />
   {site.turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </head>
 <body>
@@ -51,7 +54,8 @@ const faqLd = site.faq?.length ? {'@context': 'https://schema.org', '@type': 'FA
   <main id="main"><slot /></main>
   <footer class="site-footer wrap">
     <p>© {new Date().getFullYear()} {site.name} · {a.city}</p>
-    <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+    <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> · <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a>{needsConsent && <> · <a href="#" data-cookie-settings>Cookie settings</a></>}</p>
   </footer>
+  <Consent />
 </body>
 </html>
