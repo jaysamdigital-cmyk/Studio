@@ -24,6 +24,9 @@ description: Start here for any agency job described in plain words ("make an ad
 | Illustration / key art / blog header / "draw it" without an image model | illustration → social-graphics or print-ready for text |
 | Diagram: architecture, flowchart, sequence, journey map, funnel, org chart, Sankey | diagram-design (third_party) with the client's brand tokens |
 | "Site looks generic / AI-made", premium redesign, landing page polish | taste-skill (third_party) direction → web-build → web-qa + seo-audit |
+| UI/website animation, hover, gestures, layout shift | emil-design-eng, animate, review-animations (third_party) |
+| Campaign plan, content calendar, drip sequence, competitor brief, brand voice guide | campaign-plan, content-creation, email-sequence, competitive-brief, guideline-generation (third_party) → email-marketing / social-publishing to produce |
+| Design critique, dev handoff, UX copy, research synthesis | design-critique, design-handoff, ux-copy, research-synthesis (third_party) |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |
 | Promo / ad / explainer from scratch | motion-craft → motion-graphics (React) or hyperframes-house (HTML, swappable copy per render) (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
 | Product / SaaS launch or demo video | hyperframes (+ motion-doctrine, cut-the-curve, oversized-cursor) or video-shotcraft (from a website) or openscreen-demo (from a screen recording) |

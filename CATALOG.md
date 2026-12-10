@@ -41,6 +41,9 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 - WebGL and shaders: threejs-animation, particle-system, shader-glsl (iart-ai); shader-art-coding (gokayfem)
 - Interactive 3D for the web: 12 threejs-* skills (CloudAI-X)
 
+## Third-party library, wave 4 (`studio-web-library`, `studio-marketing-library`)
+48 MIT/Apache skills found via the collectivebrain.de catalogue: Emil Kowalski UI motion (13), Cloudflare wrangler/workers/web-perf, Addy Osmani web quality (6), Vercel interface guidelines, Anthropic frontend-design/canvas-design/algorithmic-art/theme-factory, Anthropic knowledge-work marketing (7) + design (7) + brand voice (3) + small-business (4). Review of all 128: [docs/collectivebrain-review.md](docs/collectivebrain-review.md).
+
 ## Third-party library, wave 3 (`studio-design-library` plugin)
 taste-skill (MIT): anti-generic website design direction with a browser checker and finish gate. diagram-design (MIT): architecture, flow, sequence, journey, Sankey, Wardley and 48 more diagram types as branded HTML/SVG/PNG. claude-drawing vendored behind `illustration`. jchapuis/drawing (tldraw licence) and glebis/sketch (server missing) evaluated, not imported. See [third_party/README.md](third_party/README.md).
 

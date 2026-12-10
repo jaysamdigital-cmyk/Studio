@@ -166,12 +166,76 @@
     },
     {
       "name": "studio-design-library",
-      "description": "Vetted third-party design references: diagram-design (54 diagram types), taste-skill (anti-generic website design system with browser checker)",
+      "description": "Vetted third-party design references: diagram-design, taste-skill (design-taste-frontend), canvas-design, algorithmic-art, theme-factory",
       "source": "./",
       "strict": false,
       "skills": [
         "./third_party/skills/diagram-design",
-        "./third_party/skills/design-taste-frontend"
+        "./third_party/skills/design-taste-frontend",
+        "./third_party/skills/canvas-design",
+        "./third_party/skills/algorithmic-art",
+        "./third_party/skills/theme-factory"
+      ]
+    },
+    {
+      "name": "studio-web-library",
+      "description": "Vetted third-party web craft: UI motion (Emil Kowalski), Cloudflare Workers/Wrangler/web-perf, web quality (accessibility, Core Web Vitals, SEO), Vercel interface guidelines, Anthropic frontend-design",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./third_party/skills/animate",
+        "./third_party/skills/animation-vocabulary",
+        "./third_party/skills/animation-performance",
+        "./third_party/skills/apple-design",
+        "./third_party/skills/choreograph",
+        "./third_party/skills/emil-design-eng",
+        "./third_party/skills/find-animation-opportunities",
+        "./third_party/skills/fix-layout-shift",
+        "./third_party/skills/gestures",
+        "./third_party/skills/improve-animations",
+        "./third_party/skills/pick-ui-library",
+        "./third_party/skills/prototype",
+        "./third_party/skills/review-animations",
+        "./third_party/skills/wrangler",
+        "./third_party/skills/workers-best-practices",
+        "./third_party/skills/web-perf",
+        "./third_party/skills/accessibility",
+        "./third_party/skills/best-practices",
+        "./third_party/skills/core-web-vitals",
+        "./third_party/skills/performance",
+        "./third_party/skills/seo",
+        "./third_party/skills/web-quality-audit",
+        "./third_party/skills/web-design-guidelines",
+        "./third_party/skills/frontend-design"
+      ]
+    },
+    {
+      "name": "studio-marketing-library",
+      "description": "Vetted third-party marketing, design-review and brand-voice skills (Anthropic knowledge-work plugins, Tribe AI brand voice)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./third_party/skills/brand-review",
+        "./third_party/skills/campaign-plan",
+        "./third_party/skills/competitive-brief",
+        "./third_party/skills/content-creation",
+        "./third_party/skills/draft-content",
+        "./third_party/skills/email-sequence",
+        "./third_party/skills/performance-report",
+        "./third_party/skills/accessibility-review",
+        "./third_party/skills/design-critique",
+        "./third_party/skills/design-handoff",
+        "./third_party/skills/design-system",
+        "./third_party/skills/research-synthesis",
+        "./third_party/skills/user-research",
+        "./third_party/skills/ux-copy",
+        "./third_party/skills/brand-voice-enforcement",
+        "./third_party/skills/discover-brand",
+        "./third_party/skills/guideline-generation",
+        "./third_party/skills/seo-ai-visibility",
+        "./third_party/skills/review-reputation",
+        "./third_party/skills/content-strategy",
+        "./third_party/skills/social-content-engine"
       ]
     }
   ]
