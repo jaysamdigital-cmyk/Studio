@@ -32,6 +32,7 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 | [lead-gen](skills/lead-gen/SKILL.md) | marketing | Prospect website audits → scored leads.csv; outreach drafts; compliance and freelance-platform guides; Upwork/Fiverr/Contra gig pack generator with field-limit lint | ✅ | Audit on bad/clean/unreachable sites; drafts; 7-gig pack lints clean | Python, requests, bs4 | No JS rendering; not run on live third-party sites |
 | [business-ops](skills/business-ops/SKILL.md) | business | Quotes, invoices (numbering, VAT, ledger), proposals → PDF; client folder scaffold; SOW/terms/pricing references | ✅ | PDFs checked visually, totals verified | Python, Jinja2, Playwright | No accounting sync / e-sign |
 | [mcp-setup](skills/mcp-setup/SKILL.md) | business | Pinned secret-free `.mcp.json` template, config linter, vetting checklist | ✅ | Linter catches inline secrets, unpinned packages, plain HTTP | Python | Servers need their apps/accounts |
+| [n8n-workflows](skills/n8n-workflows/SKILL.md) | business | Importable n8n workflows: lead intake (form → checks → HubSpot → Slack), weekly GA4 draft report, Slack approval for social posts; linter, n8n schema validator, live test | ✅ | Unit + lint; n8n's validateWorkflow clean; end-to-end in n8n 2.50.9 with mocked services (5/5 runs). Live accounts not yet connected |
 
 ## Third-party library (`third_party/skills/`, plugin `studio-motion-library`)
 31 MIT skills imported unmodified from upstream with LICENSE and UPSTREAM.md (commit pinned); vetted, reference-only. See [third_party/README.md](third_party/README.md).
@@ -62,5 +63,5 @@ taste-skill (MIT): anti-generic website design direction with a browser checker 
 - Social media & automated publishing → social-publishing (Postiz), social-graphics, captions.
 - Google Ads, Meta Ads, SEO, analytics → ads-campaigns, seo-audit, analytics-report, mcp-setup.
 - Lead generation & freelance platforms → lead-gen.
-- Business management & automation → business-ops; n8n via mcp-setup (workflows backlog).
+- Business management & automation → business-ops, n8n-workflows (lead intake, weekly report, approvals); n8n MCP via mcp-setup.
 - AI agents, MCP, APIs → mcp-setup, docs/ecosystem.md.

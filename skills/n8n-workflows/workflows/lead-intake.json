@@ -1,0 +1,303 @@
+{
+  "name": "Studio: lead intake (form -> HubSpot -> Slack)",
+  "nodes": [
+    {
+      "id": "47ac3098-13b5-4d38-a34f-5378162d8a03",
+      "name": "Lead form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "83e19b94-ccd0-4f23-a1dd-12db4cb7d811",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://REPLACE_ME_CLIENT_DOMAIN",
+          "ignoreBots": true
+        }
+      }
+    },
+    {
+      "id": "1ab5328d-183f-4b5d-ad98-6f9bc38cd89e",
+      "name": "Validate lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Validate lead\" (Run Once for All Items). Input: Webhook v2 items {headers, query, body}.\n// Output: one item per lead with {valid, errors[], lead{...}, crm{...}, slackText}.\nconst EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;\nconst clean = (v, max = 500) => (v == null ? '' : String(v)).replace(/[\\u0000-\\u001f\\u007f]/g, ' ').trim().slice(0, max);\nconst out = [];\nfor (const item of $input.all()) {\n  const b = item.json.body || {};\n  const q = item.json.query || {};\n  const h = item.json.headers || {};\n  const errors = [];\n  const lead = {\n    name: clean(b.name, 120),\n    email: clean(b.email, 254).toLowerCase(),\n    phone: clean(b.phone, 40).replace(/[^\\d+]/g, ''),\n    company: clean(b.company, 120),\n    message: clean(b.message, 2000),\n    service: clean(b.service, 80),\n    budget: clean(b.budget, 40),\n    consent: b.consent === true || b.consent === 'true' || b.consent === 'on',\n    source: clean(b.source || q.utm_source || 'website', 80),\n    medium: clean(b.utm_medium || q.utm_medium, 80),\n    campaign: clean(b.utm_campaign || q.utm_campaign, 120),\n    page: clean(b.page || h.referer, 300),\n    received_at: new Date().toISOString(),\n  };\n  if (clean(b.website_url || b._gotcha)) errors.push('honeypot');            // hidden field filled = bot\n  if (!lead.name) errors.push('name required');\n  if (!EMAIL.test(lead.email)) errors.push('valid email required');\n  if (!lead.consent) errors.push('consent required');\n  const spamWords = /(viagra|casino|crypto ?invest|seo backlinks? package|guest post)/i;\n  if (spamWords.test(lead.message)) errors.push('spam');\n  const [first, ...rest] = lead.name.split(/\\s+/);\n  const score = (lead.budget && !/^(<|under|0)/i.test(lead.budget) ? 2 : 0) + (lead.company ? 1 : 0) + (lead.phone ? 1 : 0) + (lead.message.length > 80 ? 1 : 0);\n  const tier = score >= 4 ? 'hot' : score >= 2 ? 'warm' : 'cold';\n  out.push({ json: {\n    valid: errors.length === 0, errors, lead, tier,\n    crm: { email: lead.email, firstname: first || '', lastname: rest.join(' '), phone: lead.phone, company: lead.company,\n           lead_source: lead.source, message: lead.message },\n    slackText: `${tier === 'hot' ? ':fire: ' : ''}New ${tier} lead: *${lead.name}*${lead.company ? ` (${lead.company})` : ''}\\n` +\n      `${lead.service || 'No service picked'} · budget ${lead.budget || 'n/a'} · source ${lead.source}${lead.campaign ? '/' + lead.campaign : ''}\\n` +\n      `> ${lead.message.slice(0, 300) || '(no message)'}\\nReply within 1 working hour. Email: ${lead.email}`,\n  }});\n}\nreturn out;\n"
+      }
+    },
+    {
+      "id": "1e276e19-dd09-40a5-ad85-81b2f98840f0",
+      "name": "Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4b0becda-44f7-430c-a153-c54594a604a8",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "36dc415d-5f19-408f-a00f-0a6177d8d2d4",
+      "name": "Thank you",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "bae85c1a-3a73-4d9b-a866-0d308e9bd652",
+      "name": "Rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        660,
+        420
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, errors: $json.errors.filter(e => e !== \"honeypot\" && e !== \"spam\") } }}",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "id": "3d005ac4-a9ed-489c-a4ad-636073ffefe1",
+      "name": "Upsert HubSpot contact",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $('Validate lead').item.json.crm.email }}",
+        "additionalFields": {
+          "firstName": "={{ $('Validate lead').item.json.crm.firstname }}",
+          "lastName": "={{ $('Validate lead').item.json.crm.lastname }}",
+          "phoneNumber": "={{ $('Validate lead').item.json.crm.phone }}",
+          "companyName": "={{ $('Validate lead').item.json.crm.company }}",
+          "message": "={{ $('Validate lead').item.json.crm.message }}"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "20a2364e-a74a-4c8d-a110-8be26dfb3890",
+      "name": "Alert #leads",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1100,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#REPLACE_ME_leads"
+        },
+        "messageType": "text",
+        "text": "={{ $('Validate lead').item.json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "ac2d7e03-9ad4-4faf-a78a-eef990908626",
+      "name": "Auto-reply to lead",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        40
+      ],
+      "disabled": true,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "email",
+        "operation": "send",
+        "fromEmail": "REPLACE_ME_hello@client-domain",
+        "toEmail": "={{ $('Validate lead').item.json.lead.email }}",
+        "subject": "Thanks, we have your enquiry",
+        "emailFormat": "text",
+        "text": "=Hi {{ $('Validate lead').item.json.crm.firstname }},\n\nThanks for getting in touch. A member of the team will reply within one working day.\n\nREPLACE_ME_SIGNATURE",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Set up\n1. Credentials: HubSpot (private app token, scopes crm.objects.contacts.write), Slack (bot token, chat:write), SMTP.\n2. Replace every REPLACE_ME_ value.\n3. Form posts JSON or form-encoded to the Production URL: name, email, phone, company, message, service, budget, consent, hidden honeypot `website_url`.\n4. Auto-reply is disabled: enable only after the client approves the wording.",
+        "height": 300,
+        "width": 420,
+        "color": 7
+      },
+      "id": "a3e8ae6e-59ea-4432-a89d-d9d234b368d1",
+      "name": "Note: Set up",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Privacy\nOnly collect what the privacy notice names. Consent is required by the validator. Execution data is not saved on success (settings), so personal data is not kept in n8n longer than needed.",
+        "height": 200,
+        "width": 420,
+        "color": 7
+      },
+      "id": "e656b2f1-5456-40df-a7e0-2036ed3f799f",
+      "name": "Note: Privacy",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        520
+      ]
+    }
+  ],
+  "connections": {
+    "Lead form": {
+      "main": [
+        [
+          {
+            "node": "Validate lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate lead": {
+      "main": [
+        [
+          {
+            "node": "Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid?": {
+      "main": [
+        [
+          {
+            "node": "Thank you",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thank you": {
+      "main": [
+        [
+          {
+            "node": "Upsert HubSpot contact",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Auto-reply to lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert HubSpot contact": {
+      "main": [
+        [
+          {
+            "node": "Alert #leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "studio/skills/n8n-workflows"
+  }
+}

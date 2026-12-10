@@ -66,13 +66,14 @@
     },
     {
       "name": "studio-business",
-      "description": "Quotes, invoices, proposals, client onboarding and MCP setup",
+      "description": "Quotes, invoices, proposals, client onboarding, n8n automations and MCP setup",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/studio-router",
         "./skills/business-ops",
-        "./skills/mcp-setup"
+        "./skills/mcp-setup",
+        "./skills/n8n-workflows"
       ]
     },
     {

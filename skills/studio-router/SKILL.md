@@ -45,6 +45,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | Organic social | social-publishing calendar → social-graphics / longform-to-shorts → lint → Postiz drafts |
 | Reporting | analytics-report (+ seo-audit for SEO clients) |
 | New business | lead-gen → business-ops proposal/quote |
+| Automation: leads → CRM/Slack, scheduled reports, approvals | n8n-workflows (import → credentials → lint --ready → Test URL → publish) |
 | New tool / MCP / third-party skill | mcp-setup vetting first |
 
 ## Layer order for video (bottom → top)

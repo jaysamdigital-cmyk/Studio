@@ -1,0 +1,344 @@
+{
+  "name": "Studio: social post approval (Slack)",
+  "nodes": [
+    {
+      "id": "9a75951f-04fa-4b73-a94c-09a9867312f9",
+      "name": "Post draft",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "dfd65f8b-9e1e-4bd8-ae44-e46eba511d6b",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "social-post",
+        "responseMode": "responseNode",
+        "authentication": "headerAuth",
+        "options": {}
+      }
+    },
+    {
+      "id": "b60ae337-cd85-444e-a273-ac3fce440c13",
+      "name": "Check post",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Check post\" (Run Once for All Items). Input: Webhook v2 or Form Trigger items with a post draft.\n// Output: {ok, problems[], post{...}, approvalMessage}. Platform limits are character counts as of 2026.\nconst LIMITS = { linkedin: 3000, instagram: 2200, x: 280, facebook: 63206, tiktok: 4000, threads: 500 };\nconst out = [];\nfor (const item of $input.all()) {\n  const b = item.json.body || item.json;\n  const post = {\n    client: String(b.client || '').trim(), platform: String(b.platform || '').toLowerCase().trim(),\n    text: String(b.text || '').trim(), media_url: String(b.media_url || '').trim(),\n    publish_at: String(b.publish_at || '').trim(), author: String(b.author || '').trim(),\n  };\n  const problems = [];\n  if (!post.client) problems.push('client missing');\n  if (!(post.platform in LIMITS)) problems.push(`platform must be one of ${Object.keys(LIMITS).join(', ')}`);\n  else if ([...post.text].length > LIMITS[post.platform]) problems.push(`text is ${[...post.text].length} chars; ${post.platform} allows ${LIMITS[post.platform]}`);\n  if (!post.text) problems.push('text missing');\n  if (post.platform === 'instagram' && !post.media_url) problems.push('instagram needs media');\n  if (post.media_url && !/^https:\\/\\//.test(post.media_url)) problems.push('media_url must be https');\n  if (post.publish_at && isNaN(Date.parse(post.publish_at))) problems.push('publish_at is not a date');\n  const tags = (post.text.match(/#\\w+/g) || []).length;\n  if (tags > 5) problems.push(`${tags} hashtags; keep to 5 or fewer`);\n  if (/\\b(guarantee[ds]?|best in the world|cure[sd]?|risk[- ]free)\\b/i.test(post.text)) problems.push('claim needs substantiation (ASA/FTC)');\n  const when = post.publish_at ? new Date(post.publish_at).toUTCString() : 'next free slot';\n  out.push({ json: { ok: problems.length === 0, problems, post,\n    approvalMessage: `Approve this ${post.platform} post for ${post.client}? Scheduled: ${when}\\n\\n${post.text}` +\n      (post.media_url ? `\\n\\nMedia: ${post.media_url}` : '') } });\n}\nreturn out;\n"
+      }
+    },
+    {
+      "id": "d47c2727-3989-46db-a611-bb5102e36932",
+      "name": "Passes checks?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ecdcf99b-0471-4561-a37c-3053bbb772fa",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0141752e-d12e-4f67-a619-b79187e24f10",
+      "name": "Needs fixing",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        660,
+        420
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, problems: $json.problems } }}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    },
+    {
+      "id": "63893cc2-a07f-4487-a6dd-9fb75c38d336",
+      "name": "Sent for approval",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, status: \"awaiting approval\" } }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "2bd813cd-543b-4420-ae47-dd88ed862367",
+      "name": "Ask approver in Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        880,
+        200
+      ],
+      "webhookId": "e009d09a-ac31-4b64-a4d8-6b7c1e08896d",
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#REPLACE_ME_approvals"
+        },
+        "message": "={{ $('Check post').item.json.approvalMessage }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve",
+            "disapproveLabel": "Request changes"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 2,
+              "resumeUnit": "days"
+            }
+          },
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "db2fa360-e1e7-4ac1-aaa5-61364849566b",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7b086895-fd7c-452a-afdf-600ebcc94e45",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "acbbbfc3-c316-41c8-aa7f-4768c9a7bd18",
+      "name": "Queue for publishing",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1320,
+        100
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#REPLACE_ME_social-queue"
+        },
+        "messageType": "text",
+        "text": "=:white_check_mark: Approved {{ $('Check post').item.json.post.platform }} post for {{ $('Check post').item.json.post.client }}, publish {{ $('Check post').item.json.post.publish_at || 'next free slot' }}:\n\n{{ $('Check post').item.json.post.text }}\n{{ $('Check post').item.json.post.media_url }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "8260378c-21a8-4b90-a50f-0eaba2cbeabe",
+      "name": "Send back to author",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#REPLACE_ME_social-drafts"
+        },
+        "messageType": "text",
+        "text": "=:pencil2: Changes requested (or no answer in 2 days) on the {{ $('Check post').item.json.post.platform }} post for {{ $('Check post').item.json.post.client }} by {{ $('Check post').item.json.post.author || 'unknown' }}. Discuss in thread.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Set up\n1. Credentials: Header Auth for the webhook (a long random value in a header such as X-Studio-Key), Slack bot token (chat:write).\n2. The Slack approval buttons call back into n8n, so the instance needs a public URL (WEBHOOK_URL).\n3. Replace every REPLACE_ME_ channel.\n4. Approved posts are queued for a person to schedule (social-publishing skill). Nothing is auto-published.",
+        "height": 300,
+        "width": 440,
+        "color": 7
+      },
+      "id": "430e37ba-efbc-472a-abfc-6a737c099a82",
+      "name": "Note: Set up",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -60
+      ]
+    }
+  ],
+  "connections": {
+    "Post draft": {
+      "main": [
+        [
+          {
+            "node": "Check post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check post": {
+      "main": [
+        [
+          {
+            "node": "Passes checks?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Passes checks?": {
+      "main": [
+        [
+          {
+            "node": "Sent for approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs fixing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sent for approval": {
+      "main": [
+        [
+          {
+            "node": "Ask approver in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask approver in Slack": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Queue for publishing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send back to author",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "studio/skills/n8n-workflows"
+  }
+}

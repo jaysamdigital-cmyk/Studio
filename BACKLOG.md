@@ -5,7 +5,7 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P | Area | Item | Notes / candidate tools |
 |---|---|---|---|
 | P1 | Repos | Study samxosa/Studio skills | Needs repo access in a new session |
-| P1 | Automation | n8n workflow pack: lead form → CRM → Slack/email; weekly report email; social approval flow | n8n self-host (Sustainable Use Licence), n8n-mcp (MIT) |
+| P3 | Automation | More n8n flows: invoice-overdue chaser (business-ops ledger), review-request after job, Error Trigger → #ops; Sheets/Postiz queue instead of Slack queue | n8n |
 | P1 | Audio | AI music beds (local GPU) and licensing record | ACE-Step 1.5 (MIT), YuE (Apache-2.0, 24 GB) |
 | P2 | Email | ESP push: create campaigns as drafts via Brevo/Mailchimp/Listmonk APIs from email-marketing output | needs client ESP key |
 | P2 | Audio | Voice cloning / expressive TTS (consented voices only) | Qwen3-TTS, Voicebox (GPU); Kokoro covers drafts |
