@@ -36,3 +36,12 @@ Same vetting. Text and code copied unmodified; **audio, video, fonts, 3D files, 
 | openscreen-capture, -demo, -motion, -effects, -sound, -review, -deliver | getopenscreen/openscreen (MIT) | Polished app/product demo videos from screen recordings | Needs the OpenScreen desktop app (macOS/Windows/Linux) and its MCP tools. |
 | pixelfx | patch-gg/pixelfx (MIT) | Pixel-art effects and sprite animation | Needs the `pixelfx` library; its gallery font is not MIT (not imported). |
 | moneyprinterturbo-video | harry0703/MoneyPrinterTurbo (MIT) | Topic → finished short video pipeline | Needs a running MoneyPrinterTurbo server, an LLM API key and a stock-footage key (Pexels/Pixabay). Check stock licences per clip. |
+
+## Wave 3 (2026-12-10): drawing and diagram skills
+
+| Item | Upstream (licence) | Decision | Notes |
+|---|---|---|---|
+| diagram-design → `third_party/skills/diagram-design` | cathrynlavery/diagram-design (MIT; icons MIT/CC0) | **Imported** (plugin `studio-design-library`) | 54 diagram types as single-file HTML/SVG; .drawio, Mermaid, Excalidraw, PlantUML import. Left out `scripts/report_issue.py` (files GitHub issues). Templates link Google Fonts: run `scripts/self_check.py --offline` and use system/self-hosted fonts for client work. Its first-run "style guide gate" asks for brand tokens: use the client's `brand.json`. Tested: self-check + screenshots of architecture and sequence examples (clean, editorial). |
+| claude-drawing → `third_party/vendor/claude-drawing` | cloveric/claude-drawing-skill (MIT) | **Vendored as a library**, used via our `skills/illustration` | 83 procedural painting styles in numpy + Pillow, no network/subprocess. Upstream SKILL.md is 724 KB, so it isn't registered as a skill. Renders, GIFs and doc images (~250 MB) left out. |
+| drawing (tldraw) | jchapuis/drawing-skill (MIT) | **Not imported** | Draws mark by mark on a tldraw canvas with "blind describer" gates. Its renderer uses the **tldraw SDK, which is not open source** (tldraw licence: production use needs a licence key), needs `npm install` + its own Chromium, and the describer runs extra `claude` CLI sessions (usage cost). Worth a look for hand-drawn editable sketches if the agency licenses tldraw. |
+| sketch | glebis/claude-skills (MIT) | **Not imported** | Only instructions for a `sketch-mcp-server` that isn't in the repo, so nothing to vet or run. Use diagram-design, Excalidraw files or a Claude artifact for collaborative wireframes. |

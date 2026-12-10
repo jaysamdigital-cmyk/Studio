@@ -35,7 +35,8 @@
         "./skills/brand-kit",
         "./skills/social-graphics",
         "./skills/cutout",
-        "./skills/print-ready"
+        "./skills/print-ready",
+        "./skills/illustration"
       ]
     },
     {
@@ -161,6 +162,15 @@
         "./third_party/skills/srt-whiteboard-animation",
         "./third_party/skills/directing-stickman-videos",
         "./third_party/skills/moneyprinterturbo-video"
+      ]
+    },
+    {
+      "name": "studio-design-library",
+      "description": "Vetted third-party design references: diagram-design (54 editorial diagram types as HTML/SVG/PNG)",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./third_party/skills/diagram-design"
       ]
     }
   ]

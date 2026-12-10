@@ -21,6 +21,8 @@ description: Start here for any agency job described in plain words ("make an ad
 | "Remove the background" / marketplace listing images / person cut-out thumbnail | cutout → social-graphics |
 | Business cards, flyers, posters, banners for a printer ("print-ready", CMYK, bleed) | brand-kit → print-ready |
 | Product demo / app walkthrough / SaaS explainer showing the UI | hyperframes-house `ui` scene (rebuild the UI in HTML) → voiceover → audio-post |
+| Illustration / key art / blog header / "draw it" without an image model | illustration → social-graphics or print-ready for text |
+| Diagram: architecture, flowchart, sequence, journey map, funnel, org chart, Sankey | diagram-design (third_party) with the client's brand tokens |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |
 | Promo / ad / explainer from scratch | motion-craft → motion-graphics (React) or hyperframes-house (HTML, swappable copy per render) (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
 | Product / SaaS launch or demo video | hyperframes (+ motion-doctrine, cut-the-curve, oversized-cursor) or video-shotcraft (from a website) or openscreen-demo (from a screen recording) |

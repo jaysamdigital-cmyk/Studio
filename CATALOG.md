@@ -20,6 +20,7 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 | [social-graphics](skills/social-graphics/SKILL.md) | design | HTML templates → PNG/JPG in every social and IAB ad size with auto-fit text; image crop/optimise/favicons | ✅ | 4 templates × many sizes, visual check | Node + Playwright | |
 | [cutout](skills/cutout/SKILL.md) | design | Background removal: transparent PNGs, white marketplace squares with shadow, masks, video with alpha (rembg) | ✅ | product + portrait photos, 45-frame alpha video | rembg 2.0.67 (+ onnxruntime), models from GitHub releases | bria-rmbg blocked (non-commercial) |
 | [print-ready](skills/print-ready/SKILL.md) | design | Print-ready PDFs from HTML: trim + bleed, crop marks, TrimBox/BleedBox, CMYK (Ghostscript), preflight (fonts, ppi, RGB, total ink) | ✅ | business card with marks + CMYK, A5 flyer RGB→CMYK, previews reviewed | Node + Playwright, ghostscript, poppler-utils, pypdf | Printer ICC profile per job; not certified PDF/X |
+| [illustration](skills/illustration/SKILL.md) | design | Original illustrations painted in code (83 styles: ink wash, watercolour, ukiyo-e, Art Deco, flat vector, isometric, risograph, oil…) + draw-on frames for reels; no image model | ✅ | 6 styles rendered + reviewed; stages → draw-on MP4 | numpy, Pillow; vendored claude-drawing (MIT) | CJK titles need Noto CJK |
 | [web-build](skills/web-build/SKILL.md) | web | Astro marketing site template: SEO meta, JSON-LD, sitemap, contact form function (honeypot, Turnstile, D1, webhook); cookieless analytics or consent-gated GA4/Meta Pixel, generated privacy + cookie pages, consent checker; 3D ProductViewer (model-viewer, AR, hotspots, colour swatches) | ✅ | Built, QA'd and SEO-audited (98/100 with legal pages); consent browser test; 3D viewer rendered + swatch test | Node, Astro 7 | Production deploy needs Cloudflare account |
 | [web-qa](skills/web-qa/SKILL.md) | web | Playwright crawler: axe accessibility, console/network errors, LCP/CLS, broken links, 3-viewport screenshots, overflow | ✅ | Found and verified fixes for real contrast issues | Node + Playwright, axe-core | |
 | [seo-audit](skills/seo-audit/SKILL.md) | web | Technical/on-page SEO crawl with health score, CSV issue lists, local-build mode | ✅ | Found all 19 planted issues | Python, requests, bs4 | No Core Web Vitals field data (PSI API backlog) |
@@ -39,6 +40,9 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 - Adobe: after-effects (expressions, MOGRTs, export recipes, performance, ExtendScript) (iart-ai)
 - WebGL and shaders: threejs-animation, particle-system, shader-glsl (iart-ai); shader-art-coding (gokayfem)
 - Interactive 3D for the web: 12 threejs-* skills (CloudAI-X)
+
+## Third-party library, wave 3 (`studio-design-library` plugin)
+diagram-design (MIT): architecture, flow, sequence, journey, Sankey, Wardley and 48 more diagram types as branded HTML/SVG/PNG. claude-drawing vendored behind `illustration`. jchapuis/drawing (tldraw licence) and glebis/sketch (server missing) evaluated, not imported. See [third_party/README.md](third_party/README.md).
 
 ## Third-party library, wave 2 (`studio-video-library` plugin)
 42 MIT/Apache skills from the "25 repos" list: HyperFrames suite (14, CLI tested here), reel animation styles (11), OpenScreen (7), real-sound + earshot, video-shotcraft, stickman, cartoon shorts, anatomy figures, whiteboard, rea-video, pixelfx, MoneyPrinterTurbo. Details and cautions: [third_party/README.md](third_party/README.md).
