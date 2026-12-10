@@ -1,0 +1,12 @@
+# Deploy only with the client's approval, to their Cloudflare account. Secrets: `npx wrangler secret put META_ACCESS_TOKEN`
+name = "meta-capi"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+routes = [{ pattern = "example.com/capi/*", zone_name = "example.com" }]   # same-site route so the _fbp/_fbc cookies arrive
+
+[vars]
+PIXEL_ID = "000000000000000"
+GRAPH_API_VERSION = "v23.0"          # check https://developers.facebook.com/docs/graph-api/changelog and keep current
+ALLOWED_ORIGINS = "https://example.com,https://www.example.com"
+COUNTRY_CODE = "44"
+# TEST_EVENT_CODE = "TEST12345"      # while testing in Events Manager > Test events; remove for production
