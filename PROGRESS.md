@@ -73,6 +73,7 @@
   - `audio-post` `master`: short clips landed under target (a 6.8 s VO at -15.3 for -14) because linear loudnorm had no headroom and ffmpeg fell back to dynamic mode. Gain now goes through a limiter first; measured -13.9 (6.8 s VO), -14.0 (94 s talk), -14.0 on encoded AAC, true peak under -1 dBTP.
   - `lead-gen` `prospect.py`: the docstring said /contact pages were fetched; only the homepage is. Docstring corrected.
 - Checked locally only: Cloudflare Pages + Functions + D1 (`wrangler pages dev`): the form stores a lead and rejects a bad email and the honeypot bot. A real deploy still needs a Cloudflare login (see table above).
+- Gallery artifact (private): https://claude.ai/artifact/NfJjUnZy2VkR4Yzj2ejvGs
 - Test suite: 33 passed, 1 skipped (n8n-live). One run out of four had a single failure that did not repeat in three later runs; its log was not kept. If it happens again, keep the work dir and note which test it was.
 
 ## Next session: start here

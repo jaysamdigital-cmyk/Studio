@@ -5,6 +5,8 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P | Area | Item | Notes / candidate tools |
 |---|---|---|---|
 | P1 | Repos | Study samxosa/Studio skills | Needs repo access in a new session |
+| P1 | 3D | blender-3d turntable/still: curved cyclorama backdrop so no horizon line shows (gallery turntable scored 6/10 for this); transparent + composite workaround works for stills | blender-3d `--floor` |
+| P2 | Video | longform-to-shorts on real talking-head footage (face-track crop); gallery used a still + audio | needs a real clip |
 | P3 | Automation | More n8n flows: invoice-overdue chaser (business-ops ledger), review-request after job, Error Trigger → #ops; Sheets/Postiz queue instead of Slack queue | n8n |
 | P1 | Audio | AI music beds (local GPU) and licensing record | ACE-Step 1.5 (MIT), YuE (Apache-2.0, 24 GB) |
 | P2 | Email | ESP push: create campaigns as drafts via Brevo/Mailchimp/Listmonk APIs from email-marketing output | needs client ESP key |
