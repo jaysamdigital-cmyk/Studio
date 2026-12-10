@@ -23,6 +23,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | Product demo / app walkthrough / SaaS explainer showing the UI | hyperframes-house `ui` scene (rebuild the UI in HTML) → voiceover → audio-post |
 | Illustration / key art / blog header / "draw it" without an image model | illustration → social-graphics or print-ready for text |
 | Diagram: architecture, flowchart, sequence, journey map, funnel, org chart, Sankey | diagram-design (third_party) with the client's brand tokens |
+| "Site looks generic / AI-made", premium redesign, landing page polish | taste-skill (third_party) direction → web-build → web-qa + seo-audit |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |
 | Promo / ad / explainer from scratch | motion-craft → motion-graphics (React) or hyperframes-house (HTML, swappable copy per render) (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
 | Product / SaaS launch or demo video | hyperframes (+ motion-doctrine, cut-the-curve, oversized-cursor) or video-shotcraft (from a website) or openscreen-demo (from a screen recording) |

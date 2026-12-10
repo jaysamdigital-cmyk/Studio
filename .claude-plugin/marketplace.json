@@ -166,11 +166,12 @@
     },
     {
       "name": "studio-design-library",
-      "description": "Vetted third-party design references: diagram-design (54 editorial diagram types as HTML/SVG/PNG)",
+      "description": "Vetted third-party design references: diagram-design (54 diagram types), taste-skill (anti-generic website design system with browser checker)",
       "source": "./",
       "strict": false,
       "skills": [
-        "./third_party/skills/diagram-design"
+        "./third_party/skills/diagram-design",
+        "./third_party/skills/taste-skill"
       ]
     }
   ]

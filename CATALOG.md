@@ -42,7 +42,7 @@ Tested = run end-to-end in the build container (Ubuntu, Python 3.13, Node 22, ff
 - Interactive 3D for the web: 12 threejs-* skills (CloudAI-X)
 
 ## Third-party library, wave 3 (`studio-design-library` plugin)
-diagram-design (MIT): architecture, flow, sequence, journey, Sankey, Wardley and 48 more diagram types as branded HTML/SVG/PNG. claude-drawing vendored behind `illustration`. jchapuis/drawing (tldraw licence) and glebis/sketch (server missing) evaluated, not imported. See [third_party/README.md](third_party/README.md).
+taste-skill (MIT): anti-generic website design direction with a browser checker and finish gate. diagram-design (MIT): architecture, flow, sequence, journey, Sankey, Wardley and 48 more diagram types as branded HTML/SVG/PNG. claude-drawing vendored behind `illustration`. jchapuis/drawing (tldraw licence) and glebis/sketch (server missing) evaluated, not imported. See [third_party/README.md](third_party/README.md).
 
 ## Third-party library, wave 2 (`studio-video-library` plugin)
 42 MIT/Apache skills from the "25 repos" list: HyperFrames suite (14, CLI tested here), reel animation styles (11), OpenScreen (7), real-sound + earshot, video-shotcraft, stickman, cartoon shorts, anatomy figures, whiteboard, rea-video, pixelfx, MoneyPrinterTurbo. Details and cautions: [third_party/README.md](third_party/README.md).
