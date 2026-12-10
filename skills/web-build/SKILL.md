@@ -53,4 +53,4 @@ Default to a cookieless option (no banner). If ads need GA4 or a Pixel, set the 
 - Compress images (`social-graphics img.py web`), keep hero images ≤ 250 KB, and set `fetchpriority="high"` on the LCP image only.
 
 ## Design direction
-For bespoke marketing sites, use `third_party/skills/taste-skill` for layout, copy and motion direction (dealt palette, type and hero per trade; no captions under images; one section per screen) and run its checker as an extra review. Self-host its Google Fonts pairing and keep this template's consent, SEO and QA steps.
+For bespoke marketing sites, use `third_party/skills/design-taste-frontend` for layout, copy and motion direction (dealt palette, type and hero per trade; no captions under images; one section per screen) and run its checker as an extra review. Self-host its Google Fonts pairing and keep this template's consent, SEO and QA steps.

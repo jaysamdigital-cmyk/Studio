@@ -171,7 +171,7 @@
       "strict": false,
       "skills": [
         "./third_party/skills/diagram-design",
-        "./third_party/skills/taste-skill"
+        "./third_party/skills/design-taste-frontend"
       ]
     }
   ]
