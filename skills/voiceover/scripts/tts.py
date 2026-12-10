@@ -23,7 +23,7 @@ BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-file
 FILES = {"kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
          "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"}
 SR = 24000
-PAUSE = re.compile(r"\[pause\s+([\d.]+)\]", re.I)
+PAUSE = re.compile(r"\[pause(?:\s+([\d.]+))?\]", re.I)   # [pause] = 0.8 s; a bare tag used to be read aloud
 
 
 def versioned(p: Path) -> Path:
@@ -64,8 +64,8 @@ def synth(k, text, voice, speed, lang):
     parts, out = PAUSE.split(text), []
     for i, part in enumerate(parts):
         if i % 2:                                   # captured pause length
-            out.append(np.zeros(int(float(part) * SR), dtype=np.float32))
-        elif part.strip():
+            out.append(np.zeros(int(float(part or 0.8) * SR), dtype=np.float32))
+        elif part and part.strip():
             audio, sr = k.create(part.strip(), voice=voice, speed=speed, lang=lang_for(voice, lang))
             out.append(audio.astype(np.float32))
     return np.concatenate(out) if out else np.zeros(SR // 2, dtype=np.float32)

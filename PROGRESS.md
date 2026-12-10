@@ -61,6 +61,19 @@
 - `web-build` privacy kit: Analytics component (Plausible, Umami, Cloudflare WA cookieless; GA4 + Meta Pixel consent-gated), own consent banner (equal Accept/Reject, Consent Mode v2), generated /privacy/ and /cookies/, `consent_check.cjs`; DPA template in business-ops. Browser-tested in four consent scenarios.
 - `web-build` ProductViewer: model-viewer 4.4 with self-hosted Draco decoder, AR, hotspots, colour swatches; tested with a Blender-made demo mug (`blender-3d/examples/demo_mug.py`).
 
+### Session 3: visual gallery (2026-12-10)
+- Made one real output for each of the 29 own skills for a fictional client (Northfield Coffee), looked at every one and scored it, and published them as a private gallery artifact. Media stays out of git (CLAUDE.md).
+- Bugs found by making real outputs, all fixed and covered by tests where practical:
+  - `manim-explainer`: odd frame width at 480p 16:9 (853 px) broke libx264; widths now rounded to even.
+  - `captions`: fill used the brand text colour (near-black, invisible on dark video); now white with a dark outline. Lines are now capped by what fits the frame (pop 9:16 fits about 15 characters, the old limit of 24 + 30% ran off both edges). Whisper fragments such as "pre" + "-ground" are rejoined. New test `captions-fit`.
+  - `voiceover`: a bare `[pause]` was read aloud as the word "pause" (only `[pause 0.8]` matched); a bare tag is now 0.8 s of silence. New test `tts-pause-tag`.
+  - `motion-graphics` `render_promo.sh`: absolute output paths landed inside `template/tmp/...`, and the never-overwrite check looked in the wrong folder; both fixed.
+  - `hyperframes-house`: the opening hook faded in from nothing, so frame 0 (the feed thumbnail) was blank; the first hook is now set from frame 0. Test extended.
+  - `analytics-report`: a zero change showed as red "-0.00 pp"; it now shows a neutral "0.00 pp" / "0.0%".
+  - `lead-gen` `prospect.py`: the docstring said /contact pages were fetched; only the homepage is. Docstring corrected.
+- Checked locally only: Cloudflare Pages + Functions + D1 (`wrangler pages dev`): the form stores a lead and rejects a bad email and the honeypot bot. A real deploy still needs a Cloudflare login (see table above).
+- Test suite: 33 passed, 1 skipped (n8n-live). One run out of four had a single failure that did not repeat in three later runs; its log was not kept. If it happens again, keep the work dir and note which test it was.
+
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).
 2. Top of BACKLOG.md: n8n workflow pack, email marketing (MJML), TTS voiceover, background removal, PageSpeed per lead.

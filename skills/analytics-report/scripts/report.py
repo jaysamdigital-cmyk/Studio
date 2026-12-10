@@ -98,9 +98,11 @@ def main():
         ch = (v - pv) / pv if pv not in (None, 0) and v is not None else None
         good = None if ch is None else ((ch >= 0) == (k.get("good", "up") == "up"))
         if k.get("format") == "pct" and v is not None and pv is not None:
-            pp = (v - pv) * 100  # rates: show percentage-point change, not relative change
-            change = f"{'+' if pp >= 0 else ''}{pp:.2f} pp"
-            good = (pp >= 0) == (k.get("good", "up") == "up")
+            pp = round((v - pv) * 100, 2)  # rates: show percentage-point change, not relative change
+            change = "0.00 pp" if pp == 0 else f"{'+' if pp > 0 else ''}{pp:.2f} pp"
+            good = None if pp == 0 else (pp > 0) == (k.get("good", "up") == "up")   # no change is neutral, not red "-0.00"
+        elif ch is not None and round(ch * 100, 1) == 0:
+            change, good = "0.0%", None
         else:
             change = "–" if ch is None else f"{'+' if ch >= 0 else ''}{ch * 100:.1f}%"
         kpis.append({"label": k["label"], "value": fmt(v, k.get("format"), cur_sym), "prev": fmt(pv, k.get("format"), cur_sym),

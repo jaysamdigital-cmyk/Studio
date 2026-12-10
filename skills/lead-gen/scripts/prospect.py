@@ -4,7 +4,7 @@
   audit   urls.txt|csv -> leads.csv + per-lead findings (what to pitch)
   pitch   leads.csv -> personalised first-touch drafts (markdown), one per lead, for a human to review and send
 
-Only public pages are fetched (homepage + /contact), one request per second per site, honest User-Agent.
+Only the public homepage is fetched (emails come from its mailto: links), one request per second per site, honest User-Agent.
 Never scrape personal data you have no lawful basis for; see references/compliance.md.
 """
 import argparse

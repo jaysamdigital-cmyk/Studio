@@ -144,6 +144,8 @@ def hook(s, sid, dur, c, unit, W, portrait, logo, last):
     '''
     script = rebuild + f'''tl.fromTo("#{sid}-rule", {{scaleX: 0}}, {{scaleX: 1, duration: 0.5, ease: "expo.out"}}, ENTER);
     tl.fromTo("#{sid}-text .w", {{opacity: 0, filter: "blur(10px)", y: 18}}, {{opacity: 1, filter: "blur(0px)", y: 0, duration: 0.4, ease: "expo.out", stagger: 0.067}}, ENTER + 0.05);'''
+    if sid == "s1":   # opening scene: frame 0 is the thumbnail and must not be empty (motion-craft 4), so the headline is set from the start
+        script = rebuild + f'''tl.fromTo("#{sid}-rule", {{scaleX: 0}}, {{scaleX: 1, duration: 0.5, ease: "expo.out"}}, ENTER);'''
     return markup, script, [{"id": f"{sid}_text", "type": "string", "label": f"Scene {sid[1:]} hook", "default": s["text"]}]
 
 

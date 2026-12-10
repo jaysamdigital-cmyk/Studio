@@ -22,10 +22,17 @@ import re
 
 def load(p):
     j = json.load(open(p))
-    return j["words"] if isinstance(j, dict) else j
+    words, out = (j["words"] if isinstance(j, dict) else j), []
+    for w in words:   # Whisper splits "pre-ground" / "roaster's" into "pre" + "-ground": rejoin so no caption starts with "-"
+        if out and re.match(r"^[-'’]\w", w["text"].strip()):
+            out[-1] = {**out[-1], "text": out[-1]["text"].rstrip() + w["text"].strip(), "end": w["end"]}
+        else:
+            out.append(w)
+    return out
 
 
-def group(words, max_words, pause=0.15, max_chars=28):
+def group(words, max_words, pause=0.15, max_chars=28, hard_chars=None):
+    hard_chars = hard_chars or int(max_chars * 1.3)   # absolute line limit (what fits the frame width)
     groups, cur = [], []
     for i, w in enumerate(words):
         if cur:
@@ -34,7 +41,7 @@ def group(words, max_words, pause=0.15, max_chars=28):
             sentence_end = re.search(r"[.?!]$", cur[-1]["text"])
             over = len(cur) >= max_words or chars > max_chars
             # avoid orphans: let a sentence's final word join the line if it only overflows a little
-            orphan = over and max_words > 1 and re.search(r"[.?!,]$", w["text"]) and chars <= max_chars * 1.3 \
+            orphan = over and max_words > 1 and re.search(r"[.?!,]$", w["text"]) and chars <= min(max_chars * 1.3, hard_chars) \
                 and len(cur) <= max_words
             if gap >= pause or sentence_end or (over and not orphan):
                 groups.append(cur); cur = []
@@ -63,7 +70,7 @@ def build(a):
     words = load(a.words)
     brand = json.load(open(a.brand)) if a.brand else {}
     col = brand.get("colors", {})
-    fg = a.color or col.get("text", "#FFFFFF")
+    fg = a.color or "#FFFFFF"   # video captions: white fill + dark outline; brand "text" is for light page backgrounds
     accent = a.accent or col.get("accent", "#FFD400")
     font = a.font or brand.get("fonts", {}).get("display", "Inter")
     W, H = (1080, 1920) if a.aspect == "9:16" else (1920, 1080) if a.aspect == "16:9" else (1080, 1080) if a.aspect == "1:1" else (1080, 1350)
@@ -95,7 +102,11 @@ Style: Cap,{font},{size},{ass_col(fg)},{ass_col(accent)},{ass_col('#000000')},{b
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    groups = group(words, max_words, max_chars={"pop": 24, "karaoke": 42, "clean": 34, "word": 99}[a.style])
+    # Lines never wrap (WrapStyle 2), so cap characters by what fits between the side margins:
+    # bold sans averages ~0.58 em per character. 9:16 pop at 100 px fits ~15, not the old 24 (+30%) that ran off-frame.
+    fit = max(8, int(W * 0.84 / (size * 0.58)))
+    style_chars = {"pop": 24, "karaoke": 42, "clean": 34, "word": 99}[a.style]
+    groups = group(words, max_words, max_chars=min(style_chars, fit), hard_chars=fit)
     for gi, g in enumerate(groups):
         gstart = lambda k: max(groups[k][0]["start"] - 0.05, 0.1 if k == 0 else 0)
         start = gstart(gi)

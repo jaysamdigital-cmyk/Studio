@@ -27,7 +27,7 @@ col = B.get("colors", {})
 BG, INK, ACC = col.get("bg", "#F4EFE6"), col.get("ink", col.get("text", "#1C1A17")), col.get("accent_strong", col.get("accent", "#C8553D"))
 MUTED = col.get("muted", "#8A8178"); FONT = B.get("fonts", {}).get("body", "Inter") if isinstance(B.get("fonts"), dict) else "Inter"
 H = {"l": 854, "m": 1280, "h": 1920}[A.quality] if A.aspect == "9:16" else {"l": 480, "m": 720, "h": 1080}[A.quality]
-W = {"9:16": H * 9 // 16, "16:9": H * 16 // 9, "1:1": H}[A.aspect]
+W = {"9:16": H * 9 // 16, "16:9": H * 16 // 9, "1:1": H}[A.aspect] // 2 * 2   # H.264 + yuv420p need even sizes (480p 16:9 = 853)
 config.pixel_width, config.pixel_height, config.frame_rate = W, H, A.fps
 config.frame_height = 8.0; config.frame_width = 8.0 * W / H
 config.background_color = BG

@@ -17,6 +17,24 @@ if have ffmpeg; then
   t audio-post python3 "$S/audio-post/scripts/audio.py" voice vo.wav vo_clean.wav
 else skip audio-post "no ffmpeg"; fi
 t captions bash -c "python3 '$S/captions/scripts/captions.py' build '$S/captions/fixtures/sample_words.json' caps.ass --style pop --aspect 9:16 && grep -q Dialogue caps.ass"
+t captions-fit python3 - "$S/captions/scripts" <<'PY'
+# long words must not overflow a 9:16 pop line (WrapStyle 2 never wraps), and "pre" + "-ground" must rejoin
+import json, re, subprocess, sys
+words, t = [], 0.0
+for w in "pre -ground coffee does more than any expensive machine. Unbelievably extraordinary craftsmanship.".split():
+    words.append({"text": w, "start": t, "end": t + 0.3}); t += 0.32
+json.dump({"words": words}, open("fit.json", "w"))
+subprocess.run([sys.executable, sys.argv[1] + "/captions.py", "build", "fit.json", "fit.ass", "--style", "pop", "--aspect", "9:16"], check=True)
+lines = {re.sub(r"\{[^}]*\}", "", l.split(",", 9)[9]).strip() for l in open("fit.ass") if l.startswith("Dialogue")}
+assert all(len(l) <= 16 or " " not in l for l in lines), lines
+assert any("pre-ground" in l for l in lines) and not any(l.startswith("-") for l in lines), lines
+PY
+t tts-pause-tag python3 - "$S/voiceover/scripts/tts.py" <<'PY'
+import re, sys
+pat = re.search(r'PAUSE = re.compile\((r".*?"), re.I\)', open(sys.argv[1]).read()).group(1)
+P = re.compile(eval(pat), re.I)
+assert P.split("a [pause] b [pause 1.2] c") == ["a ", None, " b ", "1.2", " c"]   # a bare tag is a pause, not words to read aloud
+PY
 t brand-kit bash -c "python3 '$S/brand-kit/scripts/brandkit.py' init --name Test --accent '#E4572E' --alt '#2E4057' --out brand.json && python3 '$S/brand-kit/scripts/brandkit.py' export brand.json --outdir brand && test -s brand/brand.css"
 t seo-audit bash -c "python3 '$S/seo-audit/scripts/seo_audit.py' '$S/seo-audit/fixtures/bad-site' --site-url https://example.com --out seo; test -s seo/report.md"
 t ads-campaigns python3 "$S/ads-campaigns/scripts/ads.py" validate "$S/ads-campaigns/examples/plan.yaml"
@@ -42,7 +60,7 @@ for s in ["So welcome back.", "Why do most brands waste half their budget?", "It
     t += 0.5
 json.dump({"words": w}, open("lts_words.json", "w"))
 PY
-t hyperframes-build bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfb --format 1:1 && test -s hfb/index.html && ! grep -q 'data-var-text=\"s1_text' hfb/compositions/s1-hook.html"
+t hyperframes-build bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfb --format 1:1 && test -s hfb/index.html && ! grep -q 'data-var-text=\"s1_text' hfb/compositions/s1-hook.html && ! grep -q 's1-text .w' hfb/compositions/s1-hook.html"
 have node && python3 -c "import PIL" 2>/dev/null && t hyperframes-ui bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/product_demo.json' --out hfui && grep -q 'id=\"s2-cam\"' hfui/compositions/s2-ui.html && grep -q 'x: ' hfui/compositions/s2-ui.html && ! grep -q 's2-cur\", {left' hfui/compositions/s2-ui.html"
 t email-build bash -c "python3 '$S/email-marketing/scripts/email_tool.py' build '$S/email-marketing/examples/promo.yaml' --brand brand.json --out em && python3 '$S/email-marketing/scripts/email_tool.py' lint em/promo.html --site northfield.coffee"
 t email-auth bash -c "python3 '$S/email-marketing/scripts/email_tool.py' auth northfield.example --records '$S/email-marketing/fixtures/dns_good.json' && ! python3 '$S/email-marketing/scripts/email_tool.py' auth oldshop.example --records '$S/email-marketing/fixtures/dns_bad.json'"
