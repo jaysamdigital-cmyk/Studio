@@ -25,3 +25,15 @@
 - Brand kit: `brand-kit` + `social-graphics`
 
 Claude drafts; a human reviews and submits every proposal. Never automate submissions.
+
+## Gig pack generator
+`scripts/gigpack.py build examples/gigs.yaml --out gigpack/` writes `upwork.md` (title, overview, skills, portfolio
+to-do, Project Catalog tiers), `fiverr.md` (title, tags, description, 3-package table, extras, FAQ, buyer
+requirements, gallery list), `contra.md` and `gigs.csv`. `lint` checks the copy against each platform's field limits
+(Fiverr title 80 chars starting "I will" with no & / " +, 5 tags of up to 20 chars, description 1,200, package
+description 100; Upwork title 70, overview 5,000 with the first ~200 chars above the fold) and flags off-platform contact
+details, links and ranking guarantees, which the platforms ban. Limits come from third-party guides (2026-12): confirm them
+against the editor's own character counter.
+
+Before publishing: replace every claim with the truth (no invented reviews, client counts or awards), make each portfolio
+piece with the listed skill, and set prices from `business-ops/references/pricing.md` after the platform fee.

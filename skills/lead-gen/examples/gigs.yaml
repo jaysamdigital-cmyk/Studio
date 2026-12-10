@@ -1,0 +1,248 @@
+# Freelance gig pack source. Edit prices/claims to the truth before publishing: no invented reviews, client counts or awards.
+agency: Example Studio
+currency: "£"
+
+upwork:
+  title: "3D Product Animation, Motion Graphics & Video Ads for Brands"
+  hourly: 45
+  overview: |
+    I make product videos, 3D renders and short-form ads that are built to sell, and I deliver every size you need.
+    Example Studio is a small creative agency. Most clients come to us for one of these:
+    - 3D product renders and turntables from your CAD, a photo reference or a supplied model
+    - Animated logos and 3D logo reveals with sound design
+    - Short-form video ads (9:16, 1:1, 16:9) with burned-in captions and voiceover
+    - Turning a podcast or webinar into a week of captioned shorts
+    - Fast marketing websites on Cloudflare with technical SEO done properly
+    How we work:
+    1. A 15-minute call or a short written brief: goal, audience, where it will run
+    2. A style frame or first draft within the first third of the timeline
+    3. Two rounds of revisions, then final files in every format you asked for
+    You get source files where agreed, licensed music and fonts only (with a credits list), and captions on every video.
+    Send me your product, your deadline and where the video will run, and I will reply with a fixed price and a plan.
+  skills: [3D Animation, Blender, Product Rendering, Motion Graphics, Video Editing, Video Ads, Logo Animation,
+           Subtitles, Short-Form Video, Explainer Video, Web Design, Astro, Cloudflare, SEO Audit, Email Design]
+  portfolio:
+    - {title: "Product turntable: ceramic mug", desc: "Studio-lit 360° turntable, 3 colourways, 4K and 9:16 cut", skills: [blender-3d, cutout], asset: ""}
+    - {title: "3D logo reveal with sound", desc: "6-second metallic reveal, 16:9 and 1:1, licensed SFX", skills: [blender-3d, audio-post], asset: ""}
+    - {title: "Podcast to 10 captioned shorts", desc: "Speaker-tracked 9:16 clips with word-by-word captions", skills: [longform-to-shorts, captions], asset: ""}
+    - {title: "SaaS promo in 3 aspect ratios", desc: "20-second motion-graphics ad with AI voiceover", skills: [hyperframes-house, voiceover], asset: ""}
+    - {title: "Café website on Cloudflare", desc: "Astro site, 98/100 SEO audit, consent-aware analytics", skills: [web-build, seo-audit], asset: ""}
+
+contra:
+  headline: "3D, motion and video ads for product brands"
+
+gigs:
+  - id: logo-3d
+    skills: [blender-3d, audio-post, video-edit]
+    category: "Video & Animation > Logo Animation"
+    fiverr_title: "I will create a 3d logo animation intro with sound effects"
+    upwork_title: "3D logo animation intro with sound design, 16:9 and 1:1"
+    tags: [3d logo animation, logo intro, logo reveal, logo animation, intro video]
+    description: |
+      Give your brand a polished 3D logo reveal for YouTube intros, ads, presentations and social posts.
+
+      What you get:
+      - A 3D animation of your logo (from your SVG or high-res PNG), lit and rendered in Blender
+      - Sound design with licensed effects (credits list included)
+      - Full HD or 4K, in 16:9, plus 1:1 and 9:16 versions on higher packages
+      - A transparent-background version on Premium
+
+      How it works:
+      1. Send your logo and two or three videos or styles you like
+      2. I send a still style frame so you can approve the look before rendering
+      3. You get the final video and can request revisions
+
+      Please send a vector logo (SVG, AI, EPS or PDF) if you have one. It gives the cleanest 3D extrusion.
+
+      I don't use templates from other marketplaces or unlicensed music. Everything is made for your logo.
+    packages:
+      - {name: Basic, desc: "5s 3D reveal, 1080p 16:9, licensed sound effects", price: 60, days: 3, revisions: 1, includes: {Logo transparency: false, Source file: false, "Aspect ratios": 1}}
+      - {name: Standard, desc: "8s 3D reveal, 4K, 16:9 + 1:1 + 9:16, sound design", price: 120, days: 4, revisions: 2, includes: {Logo transparency: false, Source file: false, "Aspect ratios": 3}}
+      - {name: Premium, desc: "10s custom reveal, 4K, all ratios, alpha version, .blend source", price: 220, days: 5, revisions: 3, includes: {Logo transparency: true, Source file: true, "Aspect ratios": 3}}
+    extras: [{name: "Extra-fast delivery (2 days)", price: 40}, {name: "Additional colour version", price: 20}]
+    faq:
+      - {q: "What logo file do you need?", a: "A vector file (SVG, AI, EPS, PDF) is best. A PNG at least 2000 px wide works for flat logos."}
+      - {q: "Is the music licensed?", a: "Yes. I only use licensed or CC0 sound and include a credits list with every delivery."}
+      - {q: "Can you match my brand colours?", a: "Yes. Send your hex codes or brand guide and the materials will be matched to them."}
+    requirements: ["Upload your logo (vector preferred)", "Brand colours (hex) or brand guide", "Links to 1-3 intros or styles you like", "Where will it be used? (YouTube, ads, presentations)"]
+    gallery: ["Style frame still (1280x769)", "6s sample reveal video", "Before/after: flat logo vs 3D frame"]
+
+  - id: product-3d
+    skills: [blender-3d, cutout, video-edit]
+    category: "Video & Animation > Product Photography & 3D"
+    fiverr_title: "I will create 3d product renders and a 360 turntable animation"
+    upwork_title: "Photoreal 3D product renders and 360° turntable animation"
+    tags: [3d product render, product animation, 3d rendering, turntable, 3d visualization]
+    description: |
+      Show your product from every angle without a photo shoot. I make clean, studio-lit 3D renders and smooth 360° turntables for e-commerce, Amazon listings, ads and pitch decks.
+
+      Includes:
+      - Modelling from your CAD file, a supplied 3D model, or photos and measurements
+      - Studio lighting and realistic materials (glass, metal, ceramic, plastic, fabric)
+      - White-background marketplace images and lifestyle-style backgrounds
+      - Turntable video in 16:9, 1:1 and 9:16 on higher packages
+
+      Process: you send files or photos with dimensions, I send a clay preview to confirm the shape, then I texture, light and render.
+
+      If you have a STEP, OBJ, FBX, GLB or STL file, delivery is faster and more accurate.
+    packages:
+      - {name: Basic, desc: "3 renders on white, 2000px, from your 3D or CAD file", price: 75, days: 3, revisions: 1, includes: {Modelling from photos: false, Turntable video: false, "Renders": 3}}
+      - {name: Standard, desc: "6 renders + 10s 360 turntable, simple model from photos", price: 180, days: 5, revisions: 2, includes: {Modelling from photos: true, Turntable video: true, "Renders": 6}}
+      - {name: Premium, desc: "10 renders, turntable in 3 ratios, colourways, GLB for web", price: 380, days: 7, revisions: 3, includes: {Modelling from photos: true, Turntable video: true, "Renders": 10}}
+    extras: [{name: "Extra colourway", price: 25}, {name: "Web 3D viewer file (GLB, compressed)", price: 40}]
+    faq:
+      - {q: "Can you work from photos only?", a: "Yes, for simple shapes. Send photos from the front, side and top, plus dimensions. Complex products need CAD."}
+      - {q: "Can I use the renders on Amazon?", a: "Yes. The white-background images are pure white (#FFFFFF), and you own the final renders."}
+    requirements: ["3D/CAD file or photos from all sides", "Dimensions in mm or inches", "Colour and material references", "Where the images will be used"]
+    gallery: ["Hero render on white", "Lifestyle render", "Turntable GIF", "Clay vs final comparison"]
+
+  - id: shorts
+    skills: [longform-to-shorts, captions, video-edit, audio-post]
+    category: "Video & Animation > Short Video Ads"
+    fiverr_title: "I will turn your podcast or video into captioned shorts for reels and tiktok"
+    upwork_title: "Podcast or webinar to captioned vertical shorts (Reels, TikTok, Shorts)"
+    contra_title: "Podcast to captioned vertical shorts"
+    tags: [podcast clips, reels editing, tiktok video, youtube shorts, video captions]
+    description: |
+      Turn one long video into a batch of vertical clips that people watch to the end.
+
+      I pick the strongest moments (hooks, stories, clear takeaways), reframe to 9:16 so the speaker stays centred, clean up the audio, and add bold word-by-word captions that stay clear of the platform buttons.
+
+      You get:
+      - Clips chosen from your episode, webinar or interview, 20-60 seconds each
+      - Automatic speaker tracking with manual checks
+      - Captions in your brand font and colours, positioned for TikTok, Reels and Shorts
+      - Loudness-normalised audio
+      - A short list of the clips with a suggested hook line for each post
+
+      Send a link to the full video (up to 90 minutes) and tell me who it is for. You can also mark timestamps you want included.
+    packages:
+      - {name: Basic, desc: "3 captioned 9:16 clips from one video up to 30 min", price: 45, days: 2, revisions: 1, includes: {Clips: 3, Hook suggestions: true, Brand captions: false}}
+      - {name: Standard, desc: "8 clips, brand caption style, from up to 60 min", price: 110, days: 3, revisions: 2, includes: {Clips: 8, Hook suggestions: true, Brand captions: true}}
+      - {name: Premium, desc: "15 clips, brand style, 9:16 + 1:1, from up to 90 min", price: 190, days: 4, revisions: 2, includes: {Clips: 15, Hook suggestions: true, Brand captions: true}}
+    extras: [{name: "Additional 5 clips", price: 50}, {name: "Thumbnail cover for each clip", price: 30}]
+    faq:
+      - {q: "Which languages do you caption?", a: "English by default. Many other languages work well. Ask before ordering so I can check a sample first."}
+      - {q: "Do you post the clips for me?", a: "No. You receive the files and suggested captions, and you post from your own accounts."}
+    requirements: ["Link to the full video (Google Drive, Dropbox or YouTube unlisted)", "Brand fonts and colours (optional)", "Your audience and goal", "Any timestamps you want included or avoided"]
+    gallery: ["Before/after reframe split-screen", "Caption style examples", "Grid of 6 clip covers"]
+
+  - id: motion-ad
+    skills: [hyperframes-house, motion-graphics, voiceover, captions]
+    category: "Video & Animation > Explainer Videos"
+    fiverr_title: "I will create a motion graphics ad or explainer video for your product"
+    upwork_title: "Motion graphics product ad or explainer in 9:16, 1:1 and 16:9"
+    contra_title: "Motion graphics ad or explainer video"
+    tags: [motion graphics, explainer video, video ad, saas video, animated ad]
+    description: |
+      A short motion graphics video that explains your product and drives clicks, delivered in every ad size.
+
+      Good for SaaS, apps, e-commerce offers and service businesses running Meta, TikTok, YouTube or LinkedIn ads.
+
+      Included:
+      - A script draft based on your brief (or I use your script)
+      - Kinetic typography, UI or screenshot animation, icons and transitions in your brand style
+      - Voiceover (AI voice or your own recording) and licensed music
+      - Captions burned in, with safe zones respected for each platform
+      - 9:16, 1:1 and 16:9 versions on higher packages
+
+      I send a style frame and storyboard before animating, so there are no surprises.
+    packages:
+      - {name: Basic, desc: "15s kinetic text ad, one ratio, music, captions", price: 90, days: 3, revisions: 1, includes: {Voiceover: false, Script: false, "Aspect ratios": 1}}
+      - {name: Standard, desc: "30s ad, script + AI voiceover, 3 ratios", price: 220, days: 5, revisions: 2, includes: {Voiceover: true, Script: true, "Aspect ratios": 3}}
+      - {name: Premium, desc: "60s explainer, script, VO, UI animation, 3 ratios", price: 450, days: 8, revisions: 3, includes: {Voiceover: true, Script: true, "Aspect ratios": 3}}
+    extras: [{name: "Extra hook variant (first 3 seconds)", price: 35}, {name: "Additional language voiceover", price: 60}]
+    faq:
+      - {q: "Is the voiceover AI?", a: "On Standard, yes. It's an AI voice from a model licensed for commercial use. Ask if you'd prefer a human voice artist (quoted separately)."}
+      - {q: "Do I get the project files?", a: "Source files are available as an extra. Final MP4s are always included."}
+    requirements: ["What are you advertising and who is it for?", "Logo, brand colours and fonts", "Screenshots or product images", "Where the ad will run"]
+    gallery: ["Storyboard frames", "15s sample ad", "3-ratio layout comparison"]
+
+  - id: landing-page
+    skills: [web-build, web-qa, seo-audit, cloudflare-deploy]
+    category: "Programming & Tech > Website Development"
+    fiverr_title: "I will build a fast landing page website with SEO on cloudflare"
+    upwork_title: "Fast landing page or small business site with technical SEO"
+    tags: [landing page, business website, astro website, website seo, cloudflare pages]
+    description: |
+      A fast, mobile-first website that loads in under a second and is set up for search from day one.
+
+      Built with Astro and hosted on Cloudflare (free hosting on most small sites), so there's no monthly page-builder bill.
+
+      Included:
+      - Responsive design from your brand, or a clean design I set up
+      - SEO basics done properly: titles, meta, schema, sitemap, robots, social preview images
+      - Contact form with spam protection, sent to your inbox or CRM
+      - Privacy-friendly analytics, cookie banner only if you need GA4 or a Meta Pixel
+      - Accessibility and speed check report before handover
+
+      You own the code and the hosting account. I deploy to a preview link first and only go live once you approve.
+    packages:
+      - {name: Basic, desc: "1-page landing site, contact form, SEO setup", price: 180, days: 4, revisions: 2, includes: {Pages: 1, "Speed + accessibility report": true, Copywriting: false}}
+      - {name: Standard, desc: "Up to 5 pages, blog-ready, analytics, legal pages", price: 450, days: 7, revisions: 2, includes: {Pages: 5, "Speed + accessibility report": true, Copywriting: false}}
+      - {name: Premium, desc: "Up to 10 pages, copywriting, 3D product viewer option", price: 900, days: 12, revisions: 3, includes: {Pages: 10, "Speed + accessibility report": true, Copywriting: true}}
+    extras: [{name: "Extra page", price: 60}, {name: "Monthly care plan (updates, backups, report)", price: 40}]
+    faq:
+      - {q: "Do I need to pay for hosting?", a: "Most small sites fit Cloudflare's free plan. You pay only for your domain, in your own account."}
+      - {q: "Can I edit it myself?", a: "Yes. Text lives in simple files, and I can add a free headless CMS if you need one."}
+    requirements: ["Your domain registrar (we never need your password; you add us as a user or point DNS)", "Logo, colours, any existing copy", "3 sites you like", "Goal: calls, bookings, sales or sign-ups"]
+    gallery: ["Desktop + mobile mockup", "Lighthouse/SEO score screenshot", "Before/after of a redesign"]
+
+  - id: seo-audit
+    skills: [seo-audit, web-qa, analytics-report]
+    category: "Digital Marketing > SEO"
+    fiverr_title: "I will do a technical SEO audit of your website with a fix list"
+    upwork_title: "Technical SEO and accessibility audit with prioritised fix list"
+    contra_title: "Technical SEO audit with fix list"
+    tags: [seo audit, technical seo, website audit, site audit, seo report]
+    description: |
+      Find out exactly what's holding your site back in search, and in what order to fix it.
+
+      I crawl your site and check titles, meta descriptions, headings, broken links, redirects, canonical tags, indexing, schema, images, page speed signals, mobile layout and accessibility issues.
+
+      You get:
+      - A clear PDF report with a health score
+      - A prioritised fix list (high, medium, low) written for non-developers
+      - CSV exports of every issue by page for your developer
+      - On higher packages: competitor comparison and a 30-minute walkthrough call
+
+      No ranking guarantees. Nobody can honestly promise those. You get a precise, practical plan instead.
+    packages:
+      - {name: Basic, desc: "Audit up to 50 pages, PDF + CSV issue lists", price: 50, days: 2, revisions: 0, includes: {Pages crawled: 50, Competitor comparison: false, Walkthrough call: false}}
+      - {name: Standard, desc: "Up to 300 pages + accessibility + speed checks", price: 120, days: 3, revisions: 0, includes: {Pages crawled: 300, Competitor comparison: false, Walkthrough call: false}}
+      - {name: Premium, desc: "Up to 1000 pages, 2 competitors, 30-min walkthrough", price: 240, days: 5, revisions: 0, includes: {Pages crawled: 1000, Competitor comparison: true, Walkthrough call: true}}
+    extras: [{name: "Fix implementation (per hour)", price: 45}]
+    faq:
+      - {q: "Do you need access to my site?", a: "No. The crawl uses public pages. Search Console data is optional: add me as a restricted user, and never share your password."}
+      - {q: "Will this get me to page one?", a: "No one can guarantee rankings. The audit removes the technical problems that stop good pages from ranking."}
+    requirements: ["Website URL", "Main 3-5 keywords or services", "Competitor URLs (Premium)", "Optional: Search Console restricted-user access"]
+    gallery: ["Report cover and health score", "Prioritised fix list page", "Issue CSV screenshot"]
+
+  - id: print-brand
+    skills: [brand-kit, print-ready, social-graphics]
+    category: "Graphics & Design > Business Cards & Stationery"
+    fiverr_title: "I will design print ready business cards and flyers with bleed and cmyk"
+    upwork_title: "Print-ready business cards, flyers and posters (CMYK, bleed)"
+    tags: [business card, flyer design, print ready, poster design, stationery]
+    description: |
+      On-brand business cards, flyers and posters delivered as print-ready PDFs that your printer will accept first time.
+
+      Every file is checked before delivery: exact trim size, 3 mm bleed (or your printer's spec), crop marks, embedded fonts, 300 ppi images, CMYK colour and ink limits.
+
+      Included:
+      - Design in your existing brand, or a simple brand style set up for you
+      - Two initial concepts on Standard and Premium
+      - Print PDFs plus PNG previews and social-size versions of flyers
+      - A short note on paper and finish options for your printer
+
+      Tell me your printer if you already have one. I'll follow their spec sheet and colour profile.
+    packages:
+      - {name: Basic, desc: "Double-sided business card, print PDF + preview", price: 35, days: 2, revisions: 2, includes: {Concepts: 1, Social versions: false, "Print PDFs": true}}
+      - {name: Standard, desc: "Business card + A5 flyer, 2 concepts, social sizes", price: 90, days: 3, revisions: 3, includes: {Concepts: 2, Social versions: true, "Print PDFs": true}}
+      - {name: Premium, desc: "Card, flyer, poster, letterhead, social kit", price: 190, days: 5, revisions: 3, includes: {Concepts: 2, Social versions: true, "Print PDFs": true}}
+    extras: [{name: "Extra print item", price: 30}]
+    faq:
+      - {q: "Will colours match my screen?", a: "Print uses CMYK inks, so bright screen colours can look a little duller. For brand-critical colours, order a printed proof first."}
+      - {q: "Do you arrange printing?", a: "No. You order from any printer. I prepare the files to their specification."}
+    requirements: ["Logo and brand colours", "Text for each item", "Printer name or spec sheet if known", "Quantity and paper preference (optional)"]
+    gallery: ["Card front/back mockup", "Flyer mockup", "Print preflight checklist screenshot"]

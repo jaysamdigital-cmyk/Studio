@@ -25,4 +25,3 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P3 | SEO | Local SEO: GBP posts, citations; keyword research data sources (free tiers) | |
 | P3 | Social | Platform limit re-check (yearly), YouTube upload API, TikTok Content Posting API | |
 | P3 | Agents | Agent SDK automations: scheduled reports, monitoring client sites, inbox triage | Claude Agent SDK, cloud scheduled tasks |
-| P3 | Freelance | Upwork/Fiverr profile + gig copy pack using portfolio pieces | manual submission only |

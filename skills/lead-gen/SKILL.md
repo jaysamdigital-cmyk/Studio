@@ -13,6 +13,8 @@ description: Find and qualify agency leads, then draft compliant outreach. Audit
 4. **Draft outreach**: `python3 scripts/prospect.py pitch leads.csv --sender sender.json --out outreach/` → one markdown draft per lead with the top 3 findings. A human writes the personal first line and sends from their own mailbox.
 5. Log in the CRM / `clients/_pipeline.csv` (see business-ops), follow up day 4 and day 11, then stop.
 
+**Freelance profiles and gigs**: `python3 scripts/gigpack.py build examples/gigs.yaml --out gigpack/` turns one YAML of offers (each mapped to studio skills) into paste-ready Upwork, Fiverr and Contra copy, linted against field limits and platform rules. A human pastes and publishes.
+
 Read `references/compliance.md` before any campaign; `references/freelance-platforms.md` for Upwork/Fiverr proposals and package ideas.
 
 ## Rules
@@ -21,6 +23,8 @@ Read `references/compliance.md` before any campaign; `references/freelance-platf
 
 ## Tested
 Audit against a planted bad site (score 77/hot, all major issues found), a clean Astro build (27/warm: no HTTPS on localhost, no analytics) and an unreachable host. Pitch drafts rendered. Not yet run against live third-party sites from this environment.
+
+Gig pack: 7 example offers lint clean (0 errors; warnings only for portfolio assets not yet made); the linter caught a 21-character tag.
 
 ## Limitations / backlog
 - No JS rendering (sites built entirely client-side may be under-read); Playwright mode is a backlog item.
