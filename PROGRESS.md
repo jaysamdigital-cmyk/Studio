@@ -47,6 +47,7 @@
 - Studio environment also allows us.aws.cdn.hf.co (Hugging Face file CDN) and download.pytorch.org. download-r2.pytorch.org is still blocked (CPU torch wheels redirect there); the PyPI CUDA build of torch works on CPU but is 5 GB.
 - New `voiceover` skill (Kokoro-82M via kokoro-onnx, CPU). Transcription now works in the cloud: fixed faster-whisper + PyAV 19 incompatibility in `captions/transcribe.py` (samples passed directly). `audio-post/stems.py` (Demucs v4) tested: vocals 15.5 dB SDR.
 - New `email-marketing` skill: MJML promo/newsletter/welcome templates from YAML + brand.json, lint, Playwright previews, SPF/DKIM/DMARC checker (fixture-tested; live DNS blocked here). Found and avoided an MJML 4.18 inliner crash.
+- `video-edit`: `grade` (8 own looks or a .cube LUT, strength mix), `lut` (export a look as .cube), `key` (green/blue screen), `stabilize` (deshake); auto-editor 31.12 documented with timeline exports. All tested on CC0/public-domain material.
 
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).

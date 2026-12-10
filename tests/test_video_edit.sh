@@ -28,6 +28,12 @@ $V endcard a.mp4 logo.png end.mp4 --seconds 2
 $V thumbs cat.mp4 thumbs --count 3
 $V gif trim.mp4 t.gif --width 320
 $V speed a.mp4 fast.mp4 --factor 2
+$V grade a.mp4 graded.mp4 --look film --strength 0.7
+$V lut film.cube --look film && grep -q "LUT_3D_SIZE 33" film.cube && echo "PASS lut export"
+$V grade a.mp4 graded_lut.mp4 --lut film.cube
+ffmpeg -y -loglevel error -f lavfi -i "color=c=0x00B140:s=1280x720:r=30:d=2" -f lavfi -i "color=c=red:s=300x300:d=2" -filter_complex "[0][1]overlay=400:200" -t 2 -pix_fmt yuv420p gs.mp4
+$V key gs.mp4 keyed.mp4 --bg '#202040'
+$V stabilize a.mp4 stab.mp4
 check() { python3 - "$@" <<'PY'
 import json,subprocess,sys
 f,w,h,dmin,dmax=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])
@@ -45,6 +51,11 @@ check tiktok.mp4 1080 1920 7.3 7.7
 check end.mp4 1280 720 5.3 5.7
 check fast.mp4 1280 720 1.9 2.2
 check music.mp4 1280 720 3.9 4.2
+check graded.mp4 1280 720 3.9 4.2
+check graded_lut.mp4 1280 720 3.9 4.2
+check keyed.mp4 1280 720 1.9 2.2
+check stab.mp4 1280 720 3.9 4.2
+ffmpeg -loglevel error -ss 1 -i keyed.mp4 -frames:v 1 -f rawvideo -pix_fmt rgb24 - | python3 -c "import sys; b=sys.stdin.buffer.read(); g=sum(1 for i in range(0,len(b),3*97) if b[i+1]>b[i]+60 and b[i+1]>b[i+2]+60); assert g==0, g; print('PASS key: no green left')"
 python3 "$ROOT/skills/video-edit/scripts/vid.py" probe tiktok.mp4 | grep -q "loudness: -1[3-5]" && echo "PASS tiktok loudness ~-14 LUFS"
 test -s t.gif && test -s thumbs/contact_sheet.jpg && echo "PASS gif + thumbs"
 echo "video-edit: ALL PASS ($T)"

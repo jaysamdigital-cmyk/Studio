@@ -15,7 +15,8 @@ description: Start here for any agency job described in plain words ("make an ad
 | Long recording (podcast, webinar, YouTube, talk) | longform-to-shorts (`--mode track` follows the speaker) → captions → audio-post → video-edit |
 | Script but no voice (narration, explainer, ad variants) | voiceover (Kokoro; samples for the client to pick) → captions → audio-post duck/master |
 | Music bed we can't use / need the voice alone / instrumental | audio-post stems.py (Demucs) |
-| Raw talking head / voiceover | audio-post voice → captions → video-edit (music --duck) |
+| Green screen, colour look, client LUT, shaky footage | video-edit key / grade / lut / stabilize |
+| Raw talking head / voiceover | auto-editor jump cuts (timeline for an editor) or audio-post silence → audio-post voice → captions → video-edit (music --duck) |
 | Product photos only | cutout (clean/white/transparent) → video-edit slideshow or motion-graphics → social-graphics (static ads) |
 | "Remove the background" / marketplace listing images / person cut-out thumbnail | cutout → social-graphics |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |

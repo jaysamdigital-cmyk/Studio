@@ -19,6 +19,10 @@ Run `vid.py <command> -h` for options.
   thumbs      Contact sheet + N thumbnails for review / cover choices
   gif         High-quality GIF (palette) for email/web
   speed       Speed ramp a clip (video+audio)
+  grade       Colour: our looks (clean, warm, cool, teal-orange, film, punchy, muted, bw) or a .cube LUT, with --strength
+  lut         Export one of our looks as a .cube LUT for Premiere/Resolve/FCP
+  key         Green/blue screen key over an image, video or colour (despill, soft edges)
+  stabilize   Smooth handheld shake (deshake + slight zoom to hide edges)
 """
 import argparse
 import json
@@ -342,6 +346,95 @@ def c_speed(a):
     ff(*args, *ENC, a.out)
 
 
+# ---------------------------------------------------------------- colour, keying, stabilising
+LOOKS = {   # our own looks (no third-party LUT licences): ffmpeg filter chains, exportable as .cube with `lut`
+    "clean": "eq=contrast=1.05:saturation=1.05",
+    "warm": "colortemperature=temperature=5200:mix=0.6,eq=contrast=1.04:saturation=1.06",
+    "cool": "colortemperature=temperature=7600:mix=0.5,eq=contrast=1.04",
+    "teal-orange": "colorbalance=rs=-0.06:bs=0.08:rh=0.08:bh=-0.08:rm=0.03:bm=-0.03,eq=contrast=1.03:saturation=1.08",
+    "film": "curves=master='0/0.04 0.25/0.22 0.5/0.5 0.75/0.79 1/0.96',colorbalance=rs=0.02:bs=0.04:rh=0.03:bh=-0.03,eq=saturation=0.9",
+    "punchy": "eq=contrast=1.15:saturation=1.25,vibrance=intensity=0.15",
+    "muted": "eq=contrast=0.95:saturation=0.75,curves=master='0/0.05 1/0.97'",
+    "bw": "hue=s=0,curves=master='0/0 0.25/0.2 0.75/0.82 1/1',eq=contrast=1.1",
+}
+
+
+def grade_chain(a):
+    if a.lut:
+        g = f"lut3d=file='{a.lut}':interp=tetrahedral"
+    else:
+        g = LOOKS[a.look]
+    if a.strength >= 0.999:
+        return g
+    k = max(0.0, a.strength)
+    return f"split[o][g];[g]{g}[gg];[o][gg]blend=all_expr='A*{1 - k:.3f}+B*{k:.3f}'"
+
+
+def c_grade(a):
+    """Apply a .cube LUT (log-to-Rec709 conversions, client LUTs) or one of our looks, with a strength mix."""
+    if not a.lut and not a.look:
+        raise SystemExit("give --look or --lut")
+    vf = grade_chain(a) + ",format=yuv420p"
+    args = ["-i", a.input, "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]"]
+    if has_audio(a.input):
+        args += ["-map", "0:a", "-c:a", "copy"]
+    ff(*args, *ENC, a.out)
+
+
+def c_lut(a):
+    """Export a look as a 33-point .cube file so editors get the same grade in Premiere/Resolve/FCP."""
+    import numpy as np
+    from PIL import Image
+    with tempfile.TemporaryDirectory() as td:
+        src, dst = os.path.join(td, "id.png"), os.path.join(td, "graded.png")
+        ff("-f", "lavfi", "-i", "haldclutsrc=level=8", "-frames:v", "1", src)          # 64^3 identity in a 512x512 Hald
+        ff("-i", src, "-vf", f"{LOOKS[a.look]},format=rgb24", "-frames:v", "1", dst)
+        h = np.asarray(Image.open(dst).convert("RGB"), dtype=np.float64).reshape(-1, 3) / 255.0
+    n = 64
+    cube = h.reshape(n, n, n, 3)                    # Hald order: r fastest, then g, then b -> cube[b, g, r]
+    size = a.size
+    idx = np.linspace(0, n - 1, size)
+    lines = [f'TITLE "studio {a.look}"', f"LUT_3D_SIZE {size}", "DOMAIN_MIN 0 0 0", "DOMAIN_MAX 1 1 1"]
+    for b in idx:                                    # .cube order: r fastest; nearest sample of the 64-point Hald
+        for g in idx:
+            for r in idx:
+                v = cube[int(round(b)), int(round(g)), int(round(r))]
+                lines.append(f"{v[0]:.6f} {v[1]:.6f} {v[2]:.6f}")
+    open(a.out, "w").write("\n".join(lines) + "\n")
+    print(f"wrote {a.out} ({size}^3, look {a.look})")
+
+
+def c_key(a):
+    """Chroma key (green/blue screen) over a background image, video or colour, with despill and edge softening."""
+    w, h, fps = vinfo(a.input)
+    if a.bg.startswith("#"):
+        bg_in = ["-f", "lavfi", "-i", f"color=c=0x{a.bg[1:]}:s={w}x{h}:r={fps:g}"]
+    elif a.bg.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+        bg_in = ["-loop", "1", "-i", a.bg]
+    else:
+        bg_in = ["-stream_loop", "-1", "-i", a.bg]
+    spill = "green" if a.screen == "green" else "blue"
+    col = a.color or ("0x00B140" if a.screen == "green" else "0x0047BB")
+    fg = (f"[0:v]chromakey=color={col}:similarity={a.similarity}:blend={a.blend},"
+          f"despill=type={spill}:mix={a.despill}:expand=0.1,format=yuva420p[fg]")
+    graph = f"{fg};[1:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1[bg];[bg][fg]overlay=shortest=1,format=yuv420p[v]"
+    args = ["-i", a.input, *bg_in, "-filter_complex", graph, "-map", "[v]", "-t", f"{duration(a.input):.3f}"]
+    if has_audio(a.input):
+        args += ["-map", "0:a", "-c:a", "copy"]
+    ff(*args, *ENC, a.out)
+
+
+def c_stabilize(a):
+    """Smooth handheld shake (ffmpeg deshake; crops edges slightly). For heavy shake use Resolve/Blender tracking."""
+    w, h, _ = vinfo(a.input)   # zoom slightly to hide moving edges, then return to the exact input size
+    vf = (f"deshake=rx={a.range}:ry={a.range}:edge=mirror,scale={round(w * a.zoom / 2) * 2}:{round(h * a.zoom / 2) * 2},"
+          f"crop={w}:{h},setsar=1")
+    args = ["-i", a.input, "-vf", vf]
+    if has_audio(a.input):
+        args += ["-c:a", "copy"]
+    ff(*args, *ENC, a.out)
+
+
 def main():
     global DRY
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -385,6 +478,14 @@ def main():
     sp = add("thumbs", c_thumbs, "input", "outdir"); sp.add_argument("--count", type=int, default=6); sp.add_argument("--cols", type=int, default=4); sp.add_argument("--rows", type=int, default=3)
     sp = add("gif", c_gif, "input", "out"); sp.add_argument("--fps", type=int, default=15); sp.add_argument("--width", type=int, default=600)
     sp = add("speed", c_speed, "input", "out"); sp.add_argument("--factor", type=float, required=True)
+    sp = add("grade", c_grade, "input", "out"); sp.add_argument("--look", choices=LOOKS); sp.add_argument("--lut", help=".cube file")
+    sp.add_argument("--strength", type=float, default=1.0, help="0-1 mix with the original")
+    sp = add("lut", c_lut, "out"); sp.add_argument("--look", choices=LOOKS, required=True); sp.add_argument("--size", type=int, default=33)
+    sp = add("key", c_key, "input", "out"); sp.add_argument("--bg", required=True, help="image, video or '#RRGGBB'")
+    sp.add_argument("--screen", choices=["green", "blue"], default="green"); sp.add_argument("--color", help="exact key colour, e.g. 0x3BB143")
+    sp.add_argument("--similarity", type=float, default=0.12); sp.add_argument("--blend", type=float, default=0.06)
+    sp.add_argument("--despill", type=float, default=0.6)
+    sp = add("stabilize", c_stabilize, "input", "out"); sp.add_argument("--range", type=int, default=32); sp.add_argument("--zoom", type=float, default=1.06)
     a = p.parse_args()
     DRY = a.dry_run
     a.fn(a)
