@@ -20,6 +20,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | Product photos only | cutout (clean/white/transparent) → video-edit slideshow or motion-graphics → social-graphics (static ads) |
 | "Remove the background" / marketplace listing images / person cut-out thumbnail | cutout → social-graphics |
 | Business cards, flyers, posters, banners for a printer ("print-ready", CMYK, bleed) | brand-kit → print-ready |
+| Product demo / app walkthrough / SaaS explainer showing the UI | hyperframes-house `ui` scene (rebuild the UI in HTML) → voiceover → audio-post |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |
 | Promo / ad / explainer from scratch | motion-craft → motion-graphics (React) or hyperframes-house (HTML, swappable copy per render) (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
 | Product / SaaS launch or demo video | hyperframes (+ motion-doctrine, cut-the-curve, oversized-cursor) or video-shotcraft (from a website) or openscreen-demo (from a screen recording) |

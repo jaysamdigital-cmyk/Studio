@@ -1,0 +1,48 @@
+<!-- Fictional "Ledgerly" invoicing dashboard, rebuilt in HTML for product-demo scenes (1440x900). Classes prefixed ux- to stay scoped. -->
+<style>
+.ux{width:1440px;height:900px;display:grid;grid-template-columns:240px 1fr;font-family:Inter,sans-serif;color:#1d2433;background:#f6f7fb}
+.ux-side{background:#141a2a;color:#c9d1e6;padding:28px 20px;display:flex;flex-direction:column;gap:6px}
+.ux-logo{color:#fff;font-weight:800;font-size:22px;margin-bottom:26px}.ux-logo i{color:#7ea4ff;font-style:normal}
+.ux-nav{padding:11px 14px;border-radius:10px;font-size:15px;font-weight:600}.ux-nav.on{background:#232c45;color:#fff}
+.ux-main{padding:32px 40px;display:grid;grid-template-rows:auto auto auto;align-content:start;gap:24px}
+.ux-top{display:flex;align-items:center;justify-content:space-between}.ux-top h2{margin:0;font-size:28px}
+.ux-btn{background:#2f5fd6;color:#fff;font-weight:700;font-size:16px;padding:13px 22px;border-radius:10px}
+.ux-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ux-card{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 1px 3px rgba(20,26,42,.08)}
+.ux-card small{color:#6b7590;font-weight:600;font-size:13px}.ux-card b{display:block;font-size:30px;margin-top:6px}
+.ux-card em{font-style:normal;font-size:13px;font-weight:700;color:#197f45}.ux-card em.bad{color:#c03b3b}
+.ux-low{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.ux-table{background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 1px 3px rgba(20,26,42,.08)}
+.ux-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 110px;align-items:center;padding:13px 0;border-bottom:1px solid #eef0f5;font-size:15px}
+.ux-row.h{color:#6b7590;font-size:13px;font-weight:700}
+.ux-pill{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;text-align:center}
+.paid{background:#e3f6ea;color:#1f7a45}.due{background:#fff3d6;color:#8a5a00}.late{background:#fde5e5;color:#b12d2d}
+.ux-form{background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 1px 3px rgba(20,26,42,.08);display:flex;flex-direction:column;gap:12px}
+.ux-form h3{margin:0 0 4px;font-size:18px}.ux-form label{font-size:13px;font-weight:700;color:#6b7590}
+.ux-in{height:46px;border:2px solid #dfe3ee;border-radius:10px}
+.ux-bars{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:6px}.ux-bars i{flex:1;background:#c9d7ff;border-radius:6px 6px 0 0}.ux-bars i.hi{background:#2f5fd6}
+</style>
+<div class="ux">
+  <aside class="ux-side"><div class="ux-logo">Ledger<i>ly</i></div>
+    <div class="ux-nav on">Dashboard</div><div class="ux-nav">Invoices</div><div class="ux-nav">Clients</div><div class="ux-nav">Reminders</div><div class="ux-nav">Reports</div><div class="ux-nav">Settings</div></aside>
+  <main class="ux-main">
+    <div class="ux-top"><h2>Good morning, Sam</h2><div class="ux-btn">+ New invoice</div></div>
+    <div class="ux-cards">
+      <div class="ux-card"><small>Paid this month</small><b>£18,420</b><em>▲ 12% vs last month</em></div>
+      <div class="ux-card"><small>Outstanding</small><b>£6,150</b><em>4 invoices</em></div>
+      <div class="ux-card"><small>Overdue</small><b>£980</b><em class="bad">1 reminder sent today</em></div>
+    </div>
+    <div class="ux-low">
+      <div class="ux-table">
+        <div class="ux-row h"><span>Client</span><span>Amount</span><span>Due</span><span>Status</span></div>
+        <div class="ux-row"><span>Northfield Bakery</span><span>£1,200</span><span>2 Dec</span><span class="ux-pill paid">Paid</span></div>
+        <div class="ux-row"><span>Harbour Physio</span><span>£2,450</span><span>14 Dec</span><span class="ux-pill due">Due</span></div>
+        <div class="ux-row"><span>Oak &amp; Fern Studio</span><span>£980</span><span>28 Nov</span><span class="ux-pill late">Overdue</span></div>
+        <div class="ux-row"><span>Brightside Dental</span><span>£3,700</span><span>20 Dec</span><span class="ux-pill due">Due</span></div>
+        <div class="ux-bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i class="hi" style="height:92%"></i></div>
+      </div>
+      <div class="ux-form"><h3>Quick invoice</h3><label>Client</label><div class="ux-in ux-client"></div><label>Amount</label><div class="ux-in ux-amount"></div>
+        <div class="ux-btn ux-send" style="text-align:center;margin-top:6px">Send invoice</div></div>
+    </div>
+  </main>
+</div>

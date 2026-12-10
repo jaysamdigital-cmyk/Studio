@@ -10,7 +10,6 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P2 | Email | ESP push: create campaigns as drafts via Brevo/Mailchimp/Listmonk APIs from email-marketing output | needs client ESP key |
 | P2 | Audio | Voice cloning / expressive TTS (consented voices only) | Qwen3-TTS, Voicebox (GPU); Kokoro covers drafts |
 | P2 | 3D | Image-to-3D for props | TripoSR (MIT; weights on Hugging Face, blocked in sandbox) |
-| P2 | Video | Product-demo explainer template (UI rebuilt in code, camera pushes) | motion-graphics + Remotion |
 | P2 | Leads | PageSpeed Insights API per lead; Playwright mode for JS sites | free Google API key |
 | P2 | Image gen | Image generation APIs (paid): when/how, licensing, client disclosure | Flux, Imagen, GPT-image; ComfyUI local (GPL) |
 | P2 | Adobe | Test Adobe MCP / adb-mcp with Photoshop + Premiere | needs CC subscription + desktop |

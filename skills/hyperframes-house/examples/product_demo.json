@@ -1,0 +1,66 @@
+{
+  "format": "16:9",
+  "brand": {
+    "name": "Ledgerly demo",
+    "font": "Inter",
+    "colors": {
+      "bg": "#EEF2FF",
+      "ink": "#141A2A",
+      "accent": "#2F5FD6",
+      "alt": "#141A2A",
+      "on_accent": "#FFFFFF",
+      "accent_text": "#3157D6"
+    }
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "text": "Invoices that chase themselves"
+    },
+    {
+      "type": "ui",
+      "html": "ui/invoice-app.html",
+      "size": [
+        1440,
+        900
+      ],
+      "chrome": "browser",
+      "url": "app.ledgerly.example",
+      "steps": [
+        {
+          "focus": ".ux-cards",
+          "callout": "See what's paid, due and late at a glance"
+        },
+        {
+          "focus": ".ux-form",
+          "type": {
+            "at": ".ux-client",
+            "text": "Harbour Physio"
+          },
+          "callout": "Type a client and it fills in the rest"
+        },
+        {
+          "focus": ".ux-form",
+          "click": ".ux-send",
+          "callout": "Send in one click"
+        },
+        {
+          "focus": ".ux-table",
+          "spotlight": true,
+          "callout": "Overdue? Reminders go out automatically"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "value": 11,
+      "suffix": " days",
+      "label": "faster payment on average"
+    },
+    {
+      "type": "cta",
+      "text": "Try Ledgerly free",
+      "sub": "No card needed"
+    }
+  ]
+}

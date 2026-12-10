@@ -7,6 +7,10 @@ Writes index.html (root: scene hosts, optional music, editable copy variables), 
 (one scene each, own paused GSAP timeline), assets/ (local GSAP, fonts, logo, music), hyperframes.json, SPEC.md.
 Then: render.sh <project> to check, render (versioned) and make a review sheet.
 Scene types: hook {text, accent?} | points {title?, items[]} | stat {value, prefix?, suffix?, label} | cta {text, sub?}
+  | ui {screen: image | html: fragment, size?: [w,h], chrome?: browser|phone|card, url?, title?, steps: [
+        {focus?: [x,y,w,h], click?: [x,y], type?: {at: [x,y,w,h], text}, callout?, spotlight?: bool, zoom?, hold?}]}
+    (product demo: camera pushes in on each focus rect; coordinates are fractions 0-1 of the screen, or CSS selectors
+     such as ".ux-btn" when the screen is an html fragment - measured in Chromium at build time)
 """
 import argparse, html, json, re, shutil, subprocess, sys
 from pathlib import Path
@@ -19,6 +23,10 @@ OVERLAP = 0.4   # colour wipe between scenes
 E = html.escape
 
 
+def ui_step_len(st):
+    return round(st.get("hold") or max(1.5, 1.0 + 0.3 * len(st.get("callout", "").split()) + (0.06 * len(st["type"]["text"]) if st.get("type") else 0)), 2)
+
+
 def words(s):
     t = {"hook": s.get("text", ""), "points": " ".join([s.get("title", "")] + s.get("items", [])),
          "stat": "x " + s.get("label", ""), "cta": s.get("text", "") + " " + s.get("sub", "")}[s["type"]]
@@ -26,6 +34,8 @@ def words(s):
 
 
 def scene_len(s, last):   # motion-craft: enter 0.7 s + hold 0.5 s + 0.3 s per word; floors 1.6 s (2.8 s last)
+    if s["type"] == "ui":   # entrance 0.9 s + each step + 0.6 s settle
+        return round(0.9 + sum(ui_step_len(st) for st in s["steps"]) + 0.6 + (0 if last else OVERLAP), 2)
     return round(max(2.8 if last else 1.6, 0.7 + 0.5 + 0.3 * words(s)) + (0 if last else OVERLAP), 2)
 
 
@@ -69,12 +79,14 @@ def main():
     scenes = spec["scenes"]; t = 0.0; hosts = []; variables = []
     for i, s in enumerate(scenes, 1):
         last = i == len(scenes); dur = scene_len(s, last); sid = f"s{i}"
-        bg = {"hook": c["bg"], "points": c["alt"], "stat": c["bg"], "cta": c["accent"]}[s["type"]]
+        bg = {"hook": c["bg"], "points": c["alt"], "stat": c["bg"], "cta": c["accent"], "ui": c["bg"]}[s["type"]]
+        if s["type"] == "ui":
+            s = dict(s, _base=base, _out=out, _box=(W - 2 * pad_x, H - pad_top - pad_bottom))
         markup, script, vars_ = SCENES[s["type"]](s, sid, dur, c, unit, W, portrait, logo, last)
         variables += vars_
         (out / f"compositions/{sid}-{s['type']}.html").write_text(SCENE_TPL.format(
             sid=sid, W=W, H=H, dur=dur, bg=bg, font=font, font_face=font_face, pad_x=pad_x, pad_top=pad_top, pad_bottom=pad_bottom,
-            markup=markup, script=script, gsap=f"assets/vendor/gsap.min.js", first="true" if i == 1 else "false", overlap=OVERLAP))
+            markup=markup, script=script, bg_attr=" data-layout-allow-occlusion" if s["type"] == "ui" else "", gsap=f"assets/vendor/gsap.min.js", first="true" if i == 1 else "false", overlap=OVERLAP))
         hosts.append(f'''      <div id="{sid}-host" class="clip" data-composition-id="{sid}" data-composition-src="compositions/{sid}-{s['type']}.html"
         data-start="{round(t, 2)}" data-duration="{dur}" data-track-index="{i}" data-track-kind="graphics" data-width="{W}" data-height="{H}"
         data-layout-allow-overlap style="z-index:{i}"></div>''')
@@ -179,7 +191,146 @@ def cta(s, sid, dur, c, unit, W, portrait, logo, last):
     return markup, script, v
 
 
-SCENES = {"hook": hook, "points": points, "stat": stat, "cta": cta}
+CURSOR = ('<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M3 2l7.5 19 2.6-7.9L21 10.6z" fill="#111" '
+          'stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>')
+
+
+def resolve_selectors(s, src, nw, nh):
+    """Steps may name CSS selectors (HTML screens only): focus/spotlight rect, click = centre, type.at = the field's rect."""
+    steps = [dict(st, type=dict(st["type"])) if st.get("type") else dict(st) for st in s["steps"]]
+    sels = sorted({v for st in steps for v in (st.get("focus"), st.get("click"), (st.get("type") or {}).get("at")) if isinstance(v, str)})
+    if not sels:
+        return steps
+    if not s.get("html"):
+        sys.exit("ui scene: CSS selectors only work with an html screen; use fractions [x, y, w, h] for images")
+    r = subprocess.run(["node", str(Path(__file__).parent / "measure.mjs"), str(src), str(nw), str(nh), json.dumps(sels)],
+                       capture_output=True, text=True, check=True, env=dict(__import__("os").environ, NODE_PATH=subprocess.run(
+                           ["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()))
+    m = json.loads(r.stdout.strip().splitlines()[-1])
+    missing = [k for k, v in m.items() if v is None]
+    if missing:
+        sys.exit(f"ui scene: selector(s) not found in {src.name}: {missing}")
+    pad = 0.02
+    for st in steps:
+        if isinstance(st.get("focus"), str):
+            x, y, w, h = m[st["focus"]]
+            st["focus"] = [max(0, x - pad), max(0, y - pad), min(1, w + 2 * pad), min(1, h + 2 * pad)]
+        if isinstance(st.get("click"), str):
+            x, y, w, h = m[st["click"]]; st["click"] = [x + w / 2, y + h / 2]
+        if st.get("type") and isinstance(st["type"].get("at"), str):
+            st["type"]["at"] = m[st["type"]["at"]]
+    return steps
+
+
+def ui(s, sid, dur, c, unit, W, portrait, logo, last):
+    """Product-demo scene: device frame + screen (image or HTML fragment), camera pushes, cursor, clicks, typing, callouts."""
+    base, out = s["_base"], s["_out"]; bw, bh = s["_box"]
+    if s.get("screen"):
+        src = (base / s["screen"]).resolve(); shutil.copy2(src, out / "assets/img" / src.name)
+        from PIL import Image
+        nw, nh = s.get("size") or Image.open(src).size
+        content = f'<img src="assets/img/{src.name}" alt="" style="width:{nw}px;height:{nh}px;display:block">'
+    else:
+        src = (base / s["html"]).resolve(); nw, nh = s.get("size", [1440, 900])
+        content = f'<div class="uifrag" style="width:{nw}px;height:{nh}px">{src.read_text()}</div>'
+    s["steps"] = resolve_selectors(s, src, nw, nh)
+    chrome = s.get("chrome", "phone" if nh > nw else "browser")
+    cap_size = round(unit * (0.058 if portrait else 0.042))
+    cap_h = round(cap_size * 1.25 * (2 if portrait else 1) + unit * 0.04)   # caption band (2 lines in 9:16)
+    title_h = round(unit * 0.06) if s.get("title") else 0
+    sw_avail, sh_avail = bw, bh - cap_h - title_h
+    bar = 0 if chrome != "browser" else round(min(sw_avail, sh_avail * nw / nh) * 0.045)
+    bez = round(unit * 0.018) if chrome == "phone" else 0
+    k = min((sw_avail - 2 * bez) / nw, (sh_avail - bar - 2 * bez) / nh)   # screen scale
+    sw, sh = round(nw * k), round(nh * k)
+    dw, dh = sw + 2 * bez, sh + bar + 2 * bez
+    dx, dy = round((bw - dw) / 2), round(title_h + (sh_avail - dh) / 2)
+    ox, oy = dx + bez, dy + bez + bar   # screen origin inside the stage
+    stage_w, stage_h = bw, bh - cap_h
+    radius = round(unit * 0.05) if chrome == "phone" else round(unit * 0.012)
+    dot = round(bar * .26)
+    dots = "".join(f'<i style="width:{dot}px;height:{dot}px;background:{col}"></i>' for col in ("#ff5f57", "#febc2e", "#28c840"))
+    frame = (f'<div class="bar" style="height:{bar}px;padding:0 {round(bar * 0.45)}px;gap:{round(bar * 0.22)}px">{dots}'
+             f'<span class="url" style="font-size:{round(bar * 0.38)}px;height:{round(bar * 0.6)}px;margin-left:{round(bar * 0.4)}px">{E(s.get("url", ""))}</span></div>'
+             if chrome == "browser" else "")
+    steps_js, t = [], 0.9
+    cursor_px = round(unit * 0.045)
+    for j, st in enumerate(s["steps"]):
+        L = ui_step_len(st)
+        if st.get("focus"):   # camera (transform-origin 0 0): centre the focus rect in the stage
+            fx, fy, fw, fh = st["focus"]
+            zw, zh = 0.82 * stage_w / (fw * sw), 0.82 * stage_h / (fh * sh)
+            z = min(zw, zh)
+            if portrait and zw < zh:   # wide UI in a tall frame: still push in (sides crop) rather than sit at 1x
+                z = max(z, min(zh, 1.7))
+            z = max(1.0, min(3.0, st.get("zoom") or z))
+            cx, cy = ox + (fx + fw / 2) * sw, oy + (fy + fh / 2) * sh
+            tx = min(0, max(stage_w - z * stage_w, stage_w / 2 - z * cx))
+            ty = min(0, max(stage_h - z * stage_h, stage_h / 2 - z * cy))
+            steps_js.append(f'tl.to("#{sid}-cam", {{x: {tx:.1f}, y: {ty:.1f}, scale: {z:.3f}, duration: 0.9, ease: "power3.inOut"}}, {t:.2f});')
+        else:
+            steps_js.append(f'tl.to("#{sid}-cam", {{x: 0, y: 0, scale: 1, duration: 0.9, ease: "power3.inOut"}}, {t:.2f});')
+        if st.get("spotlight") and st.get("focus"):
+            fx, fy, fw, fh = st["focus"]
+            steps_js.append(f'tl.set("#{sid}-spot", {{left: {fx * sw:.1f}, top: {fy * sh:.1f}, width: {fw * sw:.1f}, height: {fh * sh:.1f}}}, {t:.2f});'
+                            f'tl.fromTo("#{sid}-spot", {{opacity: 0}}, {{opacity: 1, duration: 0.4}}, {t + 0.6:.2f});'
+                            f'tl.to("#{sid}-spot", {{opacity: 0, duration: 0.3}}, {t + L - 0.3:.2f});')
+        target = st.get("click") or (st["type"]["at"][:2] if st.get("type") else None)
+        if target:
+            x, y = target
+            if st.get("type") and not st.get("click"):
+                x, y = x + st["type"]["at"][2] * 0.9, y + st["type"]["at"][3] * 0.6
+            steps_js.append(f'tl.to("#{sid}-cur", {{x: {x * sw:.1f}, y: {y * sh:.1f}, duration: 0.7, ease: "power2.inOut"}}, {t + 0.2:.2f});')
+            if st.get("click"):
+                steps_js.append(f'tl.set("#{sid}-rip", {{x: {x * sw:.1f}, y: {y * sh:.1f}}}, {t + 0.9:.2f});'
+                                f'tl.fromTo("#{sid}-rip", {{scale: 0.2, opacity: 0.9}}, {{scale: 1.6, opacity: 0, duration: 0.5, ease: "power2.out"}}, {t + 0.9:.2f});'
+                                f'tl.to("#{sid}-cur", {{scale: 0.82, duration: 0.08, yoyo: true, repeat: 1}}, {t + 0.88:.2f});')
+        if st.get("type"):
+            txt = st["type"]["text"]
+            steps_js.append(f'tl.set("#{sid}-ty{j}", {{opacity: 1}}, {t + 0.9:.2f});'
+                            f'(function(){{const o={{n:0}}, el=document.querySelector("#{sid}-ty{j} span"), s={json.dumps(txt)};'
+                            f'tl.to(o, {{n: s.length, duration: {0.06 * len(txt):.2f}, ease: "none", onUpdate: () => {{ el.textContent = s.slice(0, Math.round(o.n)); }}}}, {t + 1.0:.2f});}})();')
+        if st.get("callout"):
+            steps_js.append(f'tl.fromTo("#{sid}-c{j}", {{opacity: 0, y: 16}}, {{opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}}, {t + 0.3:.2f});')
+            if j < len(s["steps"]) - 1:
+                steps_js.append(f'tl.to("#{sid}-c{j}", {{opacity: 0, y: -10, duration: 0.25}}, {t + L - 0.15:.2f});')
+        t += L
+    steps_js.append(f'tl.to("#{sid}-cam", {{x: 0, y: 0, scale: 1, duration: 0.6, ease: "power3.inOut"}}, {t - 0.05:.2f});')
+    typed = ""
+    for j, st in enumerate(s["steps"]):
+        if st.get("type"):
+            ax, ay, aw, ah = st["type"]["at"]
+            typed += (f'<div id="{sid}-ty{j}" class="typed" data-layout-allow-occlusion style="left:{ax * sw:.1f}px;top:{ay * sh:.1f}px;width:{aw * sw:.1f}px;'
+                      f'height:{ah * sh:.1f}px;font-size:{ah * sh * 0.5:.1f}px"><span></span><b></b></div>')
+    callouts = "".join(f'<p id="{sid}-c{j}" class="callout" style="font-size:{cap_size}px;color:{c["ink"]}">{E(st["callout"])}</p>'
+                       for j, st in enumerate(s["steps"]) if st.get("callout"))
+    title = (f'<p id="{sid}-title" class="kicker" style="position:absolute;left:0;right:0;top:0;text-align:center;'
+             f'font-size:{round(unit * 0.034)}px;color:{c["ink"]}">{E(s["title"])}</p>' if s.get("title") else "")
+    markup = f'''<div id="{sid}-box" class="box clip" data-start="0" data-duration="{dur}" style="display:block">
+      <div class="stage" style="position:absolute;left:0;top:0;width:{stage_w}px;height:{stage_h}px;overflow:hidden">
+        {title}
+        <div id="{sid}-cam" class="cam" style="position:absolute;left:0;top:0;width:{stage_w}px;height:{stage_h}px;transform-origin:0 0">
+          <div id="{sid}-dev" class="dev {chrome}" style="left:{dx}px;top:{dy}px;width:{dw}px;height:{dh}px;border-radius:{radius}px;padding:{bez}px">
+            {frame}
+            <div class="screen" data-layout-allow-occlusion style="width:{sw}px;height:{sh}px;border-radius:{max(0, radius - bez) if chrome == 'phone' else 0}px">
+              <div style="transform:scale({k:.5f});transform-origin:0 0;width:{nw}px;height:{nh}px">{content}</div>
+              <div id="{sid}-spot" class="spot" data-layout-allow-occlusion style="border-color:{c['accent']};border-radius:{round(unit * 0.01)}px"></div>
+              {typed}
+              <div id="{sid}-rip" class="rip" data-layout-allow-occlusion style="width:{cursor_px * 1.6}px;height:{cursor_px * 1.6}px;margin:-{cursor_px * 0.8}px 0 0 -{cursor_px * 0.8}px;border-color:{c['accent']}"></div>
+              <div id="{sid}-cur" class="cur" data-layout-allow-occlusion style="left:0;top:0;width:{cursor_px}px;height:{cursor_px}px">{CURSOR}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caps" style="position:absolute;left:0;right:0;bottom:0;height:{cap_h}px">{callouts}</div>
+    </div>'''
+    script = (f'tl.fromTo("#{sid}-dev", {{opacity: 0, y: {round(unit * 0.06)}, scale: 0.96}}, {{opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out"}}, ENTER - 0.1);\n    '
+              f'tl.set("#{sid}-cur", {{x: {0.78 * sw:.1f}, y: {0.86 * sh:.1f}}}, 0);\n    '
+              f'tl.fromTo("#{sid}-cur", {{opacity: 0}}, {{opacity: 1, duration: 0.3}}, 0.8);\n    ' + "\n    ".join(steps_js))
+    return markup, script, []
+
+
+SCENES = {"hook": hook, "points": points, "stat": stat, "cta": cta, "ui": ui}
 
 SCENE_TPL = '''<template>
   <style>
@@ -200,9 +351,21 @@ SCENE_TPL = '''<template>
     #root .label {{ margin: 0.5em 0 0; font-weight: 700; line-height: 1.15; max-width: 90%; }}
     #root .sub {{ margin: 0.9em 0 0; font-weight: 600; letter-spacing: 0.02em; }}
     #root .logo {{ margin-bottom: 0.6em; }}
+    #root .dev {{ position: absolute; box-sizing: content-box; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.28), 0 6px 18px rgba(0,0,0,.12); overflow: hidden; }}
+    #root .dev.phone {{ background: #111; }}
+    #root .dev .bar {{ display: flex; align-items: center; background: #ececec; border-bottom: 1px solid #ddd; box-sizing: border-box; }}
+    #root .dev .bar i {{ display: block; border-radius: 50%; flex: none; }}
+    #root .dev .url {{ flex: 1; display: flex; align-items: center; padding: 0 0.8em; background: #fff; border-radius: 999px; color: #555; font-family: Inter, sans-serif; }}
+    #root .screen {{ position: relative; overflow: hidden; background: #fff; }}
+    #root .spot {{ position: absolute; opacity: 0; border: 4px solid; box-shadow: 0 0 0 4000px rgba(10,12,20,.38); }}
+    #root .cur {{ position: absolute; z-index: 5; opacity: 0; transform-origin: 15% 10%; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }}
+    #root .rip {{ position: absolute; z-index: 4; opacity: 0; border: 5px solid; border-radius: 50%; left: 0; top: 0; }}
+    #root .typed {{ position: absolute; z-index: 3; opacity: 0; display: flex; align-items: center; padding: 0 0.6em; box-sizing: border-box; font-family: Inter, sans-serif; color: #111; }}
+    #root .typed b {{ display: inline-block; width: 2px; height: 1.1em; background: #111; margin-left: 2px; }}
+    #root .caps .callout {{ position: absolute; left: 0; right: 0; bottom: 0; margin: 0; opacity: 0; text-align: center; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }}
   </style>
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}">
-    <div id="{sid}-bg" class="bg clip" data-start="0" data-duration="{dur}"></div>
+    <div id="{sid}-bg" class="bg clip"{bg_attr} data-start="0" data-duration="{dur}"></div>
     {markup}
   </div>
   <script src="{gsap}"></script>
