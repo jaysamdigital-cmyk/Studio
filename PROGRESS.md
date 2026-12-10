@@ -40,6 +40,10 @@
 - Tested HyperFrames CLI 0.10.29 (render 1080x1920 on CPU; found telemetry, global skill install and CDN GSAP issues, documented fixes). Built `manim-explainer` (ManimCE 0.22.1, tested).
 - GPU/model-download tools (Qwen3-TTS, YuE, ACE-Step, Voicebox) logged for a local machine.
 
+### Session 2 (2026-12-10)
+- New "Studio" cloud environment (personal) allows Hugging Face, dl.fbaipublicfiles.com and ambientcg.com; tested downloads from all three.
+- `hyperframes-house` finished: review found and fixed duplicated hook text, CLI variable overrides not reaching scene scripts, double word gaps, small landscape list. 9:16 + 16:9 + override renders reviewed (8/10).
+
 ## Next session: start here
 1. Attach samxosa/Studio; compare its skills with CATALOG.md; adopt what's missing (vet licences).
 2. Top of BACKLOG.md: n8n workflow pack, email marketing (MJML), TTS voiceover, background removal, PageSpeed per lead.

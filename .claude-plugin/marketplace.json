@@ -21,7 +21,8 @@
         "./skills/captions",
         "./skills/audio-post",
         "./skills/longform-to-shorts",
-        "./skills/manim-explainer"
+        "./skills/manim-explainer",
+        "./skills/hyperframes-house"
       ]
     },
     {

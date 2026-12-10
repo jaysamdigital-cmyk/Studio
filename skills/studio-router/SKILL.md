@@ -16,7 +16,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | Raw talking head / voiceover | audio-post voice → captions → video-edit (music --duck) |
 | Product photos only | video-edit slideshow or motion-graphics → social-graphics (static ads) |
 | 3D product / logo / packaging | blender-3d (+ references/camera-lighting.md, pbr) → video-edit export |
-| Promo / ad / explainer from scratch | motion-craft → motion-graphics (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
+| Promo / ad / explainer from scratch | motion-craft → motion-graphics (React) or hyperframes-house (HTML, swappable copy per render) (+ third_party: short-form-video, kinetic-typography, remotion-transitions, logo-animation) → audio-post sfx/beats |
 | Product / SaaS launch or demo video | hyperframes (+ motion-doctrine, cut-the-curve, oversized-cursor) or video-shotcraft (from a website) or openscreen-demo (from a screen recording) |
 | Reference video to match ("make it like this") | rea-video or reverse-any-video → hyperframes / motion-graphics |
 | Stats, charts, process or maths explainer | manim-explainer; data-heavy reels: graph, map-route (third_party) |

@@ -42,6 +42,7 @@ for s in ["So welcome back.", "Why do most brands waste half their budget?", "It
     t += 0.5
 json.dump({"words": w}, open("lts_words.json", "w"))
 PY
+t hyperframes-build bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfb --format 1:1 && test -s hfb/index.html && ! grep -q 'data-var-text=\"s1_text' hfb/compositions/s1-hook.html"
 t shorts-find bash -c "python3 '$S/longform-to-shorts/scripts/shorts.py' find lts_words.json --count 2 --min 5 --max 12 --out moments.json && python3 -c \"import json; m=json.load(open('moments.json')); assert m and not any('Thanks' in x['text'] or 'welcome' in x['text'] for x in m), m\""
 t sfx-library python3 -c "import json; d=json.load(open('$S/audio-post/sfx/library.json')); import os; assert len(d['sounds'])>=100 and all(os.path.exists(os.path.join('$S/audio-post/sfx', s['file'])) for s in d['sounds'])"
 t mcp-config python3 "$S/mcp-setup/scripts/check_mcp.py" "$S/mcp-setup/mcp.json.example"
@@ -66,6 +67,7 @@ if [[ "${1:-}" == "--full" ]]; then
   fi
   MPY=${MANIM_PYTHON:-$HOME/.venvs/manim/bin/python}
   [[ -x "$MPY" ]] && t manim-explainer $MPY "$S/manim-explainer/scripts/explainer.py" "$S/manim-explainer/examples/spec.json" --out manim.mp4 --quality l || skip manim-explainer "no manim venv (set MANIM_PYTHON)"
+  have npx && t hyperframes-house bash -c "python3 '$S/hyperframes-house/scripts/build.py' '$S/hyperframes-house/examples/promo.json' --out hfh && bash '$S/hyperframes-house/scripts/render.sh' hfh --quality draft --name t && ls hfh/renders/t_v1.mp4" || skip hyperframes-house "no node"
   have npx && t motion-graphics bash "$S/motion-graphics/scripts/render_promo.sh" "$S/motion-graphics/template/src/promo.json" promo.mp4 --frames=0-20 || skip motion-graphics "no node"
 fi
 echo; echo "passed $PASS, failed $FAIL, skipped $SKIP  (work dir $T)"

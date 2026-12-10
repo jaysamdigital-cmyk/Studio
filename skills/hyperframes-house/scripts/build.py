@@ -113,20 +113,30 @@ def fit_px(text, size, avail, k=0.6):   # keep long words/numbers inside the tit
 
 def hook(s, sid, dur, c, unit, W, portrait, logo, last):
     ws = s["text"].split(); acc = s.get("accent", len(ws) - 1)
-    size = round(unit * (0.13 if portrait else 0.1)); longest = max(ws, key=len)
+    size = round(unit * (0.13 if portrait else 0.115)); longest = max(ws, key=len)
     size = fit_px(longest, size, W * 0.8, 0.62)
     spans = " ".join(f'<span class="w" id="{sid}-w{j}" style="color:{c["accent_text"] if j == acc else c["ink"]}">{E(w)}</span>' for j, w in enumerate(ws))
     markup = f'''<div id="{sid}-box" class="box clip" data-start="0" data-duration="{dur}">
       <div id="{sid}-rule" class="rule" style="background:{c['accent']}"></div>
-      <h1 id="{sid}-text" class="big" style="font-size:{size}px;color:{c['ink']}" data-var-text="{sid}_text">{spans}</h1>
+      <h1 id="{sid}-text" class="big" style="font-size:{size}px;color:{c['ink']}">{spans}</h1>
     </div>'''
-    script = f'''tl.fromTo("#{sid}-rule", {{scaleX: 0}}, {{scaleX: 1, duration: 0.5, ease: "expo.out"}}, ENTER);
+    # data-var-text would replace the word spans, so an override rebuilds them here (before tweens bind)
+    rebuild = f'''// scene-scoped getVariables() omits top-level --variables overrides (hyperframes 0.10.x), so merge the global map too
+    const V{sid} = Object.assign({{}}, (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {{}}, window.__hfVariables || {{}});
+    if (typeof V{sid}["{sid}_text"] === "string" && V{sid}["{sid}_text"] !== {json.dumps(s["text"])}) {{
+      const h = document.querySelector("#{sid}-text"), ws = V{sid}["{sid}_text"].trim().split(/\\s+/);
+      h.textContent = "";
+      ws.forEach((w, j) => {{ const sp = document.createElement("span"); sp.className = "w"; sp.textContent = w;
+        sp.style.color = j === ws.length - 1 ? "{c['accent_text']}" : "{c['ink']}"; h.appendChild(sp); h.appendChild(document.createTextNode(" ")); }});
+    }}
+    '''
+    script = rebuild + f'''tl.fromTo("#{sid}-rule", {{scaleX: 0}}, {{scaleX: 1, duration: 0.5, ease: "expo.out"}}, ENTER);
     tl.fromTo("#{sid}-text .w", {{opacity: 0, filter: "blur(10px)", y: 18}}, {{opacity: 1, filter: "blur(0px)", y: 0, duration: 0.4, ease: "expo.out", stagger: 0.067}}, ENTER + 0.05);'''
     return markup, script, [{"id": f"{sid}_text", "type": "string", "label": f"Scene {sid[1:]} hook", "default": s["text"]}]
 
 
 def points(s, sid, dur, c, unit, W, portrait, logo, last):
-    size = round(unit * (0.085 if portrait else 0.07)); title_size = round(unit * 0.045)
+    size = round(unit * (0.085 if portrait else 0.08)); title_size = round(unit * 0.045)
     items = "".join(f'''<li id="{sid}-i{j}" class="item"><span class="dot" style="background:{c['accent']}"></span><span>{E(x)}</span></li>''' for j, x in enumerate(s["items"]))
     title = f'<p id="{sid}-title" class="kicker" style="font-size:{title_size}px;color:{c["bg"]}">{E(s["title"])}</p>' if s.get("title") else ""
     markup = f'''<div id="{sid}-box" class="box clip" data-start="0" data-duration="{dur}">
@@ -180,7 +190,7 @@ SCENE_TPL = '''<template>
       display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }}
     #root .box.center {{ align-items: center; text-align: center; }}
     #root .big {{ margin: 0; font-weight: 900; line-height: 1.02; letter-spacing: -0.035em; }}
-    #root .w {{ display: inline-block; margin-right: 0.22em; }}
+    #root .w {{ display: inline-block; }}
     #root .rule {{ width: 22%; height: 10px; border-radius: 5px; margin-bottom: 0.6em; transform-origin: left center; }}
     #root .kicker {{ margin: 0 0 0.8em; font-weight: 700; opacity: 0.85; letter-spacing: 0.02em; }}
     #root .list {{ list-style: none; margin: 0; padding: 0; font-weight: 800; line-height: 1.12; }}
@@ -204,8 +214,6 @@ SCENE_TPL = '''<template>
     if (!FIRST) tl.fromTo("#{sid}-bg", {{clipPath: "inset(100% 0 0 0)"}}, {{clipPath: "inset(0% 0 0 0)", duration: {overlap}, ease: "power3.inOut"}}, 0);
     tl.set("#{sid}-box", {{opacity: 1}}, 0);
     {script}
-    // exit: content clears before the next wipe lands (last scene holds)
-    if (DUR > 3) tl.to("#{sid}-box", {{opacity: FIRST && false ? 1 : 1}}, DUR - 0.01);
     window.__timelines = window.__timelines || {{}};
     window.__timelines["{sid}"] = tl;
     }})();
