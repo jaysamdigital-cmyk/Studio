@@ -1,0 +1,13 @@
+# Indicative USD per image at ~1 megapixel. AS OF 2026-12-10, from third-party price trackers that disagree with each other.
+# Check the provider's own pricing page before quoting a client, and update `as_of` when you do.
+as_of: 2026-12-10
+verified: false
+models:
+  flux-schnell:        {provider: bfl / hosts,  low: 0.003, high: 0.004, licence: "Apache-2.0 weights"}
+  flux-2-klein-4b:     {provider: self-host,    low: 0.0,   high: 0.0,   licence: "Apache-2.0 weights (GPU time only)"}
+  flux-2-pro:          {provider: bfl api,      low: 0.03,  high: 0.06,  licence: "BFL API terms"}
+  gpt-image-low:       {provider: openai,       low: 0.005, high: 0.02,  licence: "OpenAI terms; output assigned to you"}
+  gpt-image-high:      {provider: openai,       low: 0.15,  high: 0.25,  licence: "OpenAI terms; output assigned to you"}
+  gemini-flash-image:  {provider: google,       low: 0.04,  high: 0.10,  licence: "Google terms; Vertex indemnity for GA models"}
+  gemini-pro-image:    {provider: google,       low: 0.13,  high: 0.24,  licence: "Google terms; Vertex indemnity for GA models"}
+  firefly:             {provider: adobe,        low: 0.0,   high: 0.0,   licence: "Creative Cloud credits; enterprise indemnity only"}

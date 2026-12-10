@@ -11,7 +11,7 @@ Priority: P1 next session · P2 soon · P3 later. Move items to CATALOG.md when 
 | P2 | Audio | Voice cloning / expressive TTS (consented voices only) | Qwen3-TTS, Voicebox (GPU); Kokoro covers drafts |
 | P2 | 3D | Image-to-3D for props | TripoSR (MIT; weights on Hugging Face, blocked in sandbox) |
 | P2 | Leads | PageSpeed Insights API per lead; Playwright mode for JS sites | free Google API key |
-| P2 | Image gen | Image generation APIs (paid): when/how, licensing, client disclosure | Flux, Imagen, GPT-image; ComfyUI local (GPL) |
+| P3 | Image gen | Live test one provider with a client key (gpt-image or Gemini) + c2patool signature check; ComfyUI workflow on a GPU box | needs keys / GPU / install approval |
 | P2 | Adobe | Test Adobe MCP / adb-mcp with Photoshop + Premiere | needs CC subscription + desktop |
 | P2 | Design | Figma MCP workflow: pull frames → social-graphics templates | figma-developer-mcp (MIT) |
 | P2 | Video | GPU encode presets (NVENC/VideoToolbox); vid.stab stabilising on a full ffmpeg build | local machine |

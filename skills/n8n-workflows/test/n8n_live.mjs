@@ -72,7 +72,15 @@ mkdirSync(join(work, 'wf'));
 variants.forEach(v => writeFileSync(join(work, 'wf', `${v.id}.json`), JSON.stringify(v)));
 
 let server, log = '';
-const cleanup = () => { server?.kill('SIGTERM'); mock.close(); rmSync(work, { recursive: true, force: true }); };
+// n8n can outlive SIGTERM (and holds GBs of RAM): wait for exit, then SIGKILL; also kill on any process exit
+const stopServer = async () => {
+  if (!server || server.exitCode !== null || server.signalCode) return;
+  const gone = new Promise(r => server.once('exit', r));
+  server.kill('SIGTERM');
+  if (await Promise.race([gone.then(() => true), new Promise(r => setTimeout(() => r(false), 15000))]) === false) { server.kill('SIGKILL'); await gone; }
+};
+process.on('exit', () => { try { server?.kill('SIGKILL'); } catch {} });
+const cleanup = async () => { await stopServer(); mock.close(); rmSync(work, { recursive: true, force: true }); };
 try {
   let r = await n8n(['import:workflow', '--separate', `--input=${join(work, 'wf')}`]);
   assert.equal(r.status, 0, 'import failed:\n' + r.stdout + r.stderr);
@@ -153,4 +161,4 @@ try {
 } catch (e) {
   const keep = join(tmpdir(), `n8n-live-server-${Date.now()}.log`); writeFileSync(keep, log);
   console.error(`--- n8n log tail (full log: ${keep}) ---\n` + log.slice(-4000)); throw e;
-} finally { cleanup(); }
+} finally { await cleanup(); }

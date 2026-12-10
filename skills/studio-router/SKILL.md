@@ -44,6 +44,7 @@ description: Start here for any agency job described in plain words ("make an ad
 | Email campaign / newsletter / welcome flow / "emails go to spam" | email-marketing (build → lint → preview; auth for the domain) → ESP draft (approval to send) |
 | Organic social | social-publishing calendar → social-graphics / longform-to-shorts → lint → Postiz drafts |
 | Reporting | analytics-report (+ seo-audit for SEO clients) |
+| AI image / "generate an image" | image-gen (should it be AI? → estimate + approval → generate → finish → log → check) |
 | New business | lead-gen → business-ops proposal/quote |
 | Automation: leads → CRM/Slack, scheduled reports, approvals | n8n-workflows (import → credentials → lint --ready → Test URL → publish) |
 | New tool / MCP / third-party skill | mcp-setup vetting first |

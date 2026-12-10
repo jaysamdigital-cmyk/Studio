@@ -36,7 +36,8 @@
         "./skills/social-graphics",
         "./skills/cutout",
         "./skills/print-ready",
-        "./skills/illustration"
+        "./skills/illustration",
+        "./skills/image-gen"
       ]
     },
     {

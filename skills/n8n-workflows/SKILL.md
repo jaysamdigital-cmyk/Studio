@@ -34,7 +34,8 @@ N8N_HOME=<dir> node test/n8n_live.mjs                     # real n8n: import, pu
 - **Linting other workflows:** use `lint_workflow.py` on any workflow from a client or the community before importing it, and on any export before sharing it, because exports can carry credential ids.
 - **What the live test covers:** it swaps HubSpot, Slack, SMTP and GA4 for HTTP calls to a local mock. Every expression, branch and Code node then runs inside n8n, and the mock records what each service would have received.
 - **What it doesn't cover:** the real APIs and the Slack button callback. Test those in the client's workspace with the Test URL.
-- **Telemetry:** the live test turns it off (`N8N_DIAGNOSTICS_ENABLED=false`, and templates, banners and AI off). Do the same on agency instances.
+- **Telemetry:** the live test turns it off (`N8N_DIAGNOSTICS_ENABLED=false`, and templates, banners and AI off). Do the same on agency instances. n8n 2.50.9 still fetched `api.n8n.io/api/mcp-servers` with all of those off (refused here and harmless). Block it at the firewall if a client needs zero outbound calls.
+- **Memory:** a running n8n used about 6 GB in the test sandbox. The live test now waits for n8n to exit and force-kills it if needed.
 
 ## Notes
 - **Personal data:** successful executions aren't saved (`saveDataSuccessExecution: none`), so lead details don't build up in n8n. Failed executions are kept so they can be retried; prune them under the client's retention policy. Name n8n and HubSpot in the privacy notice (web-build `legal`).
